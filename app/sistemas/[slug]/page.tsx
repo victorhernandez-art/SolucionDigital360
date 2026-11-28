@@ -272,6 +272,33 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
             </h2>
             <span className="text-xs text-slate-500">Canal Oficial de YouTube</span>
           </div>
+
+          {isGymSystem && (
+            <div className="max-w-4xl mx-auto rounded-2xl border border-indigo-200 bg-gradient-to-r from-indigo-50/90 via-sky-50/80 to-emerald-50/70 p-4 sm:p-5 shadow-sm">
+              <div className="flex flex-col sm:flex-row sm:items-start gap-3.5">
+                <div className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-indigo-600 text-white shrink-0 shadow-sm">
+                  <Sparkles className="w-5 h-5" />
+                </div>
+                <div className="space-y-1.5 text-sm leading-relaxed text-slate-700">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-extrabold text-indigo-950 text-sm sm:text-base">
+                      Nota Importante sobre la Versión Actual
+                    </span>
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300">
+                      Versión Actual: V.2.6.6
+                    </span>
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-200/80 text-slate-700">
+                      Video Demo: V.2.5
+                    </span>
+                  </div>
+                  <p>
+                    La demostración mostrada en este video fue grabada en la versión <strong className="text-slate-900 font-bold">V.2.5</strong>. Desde entonces, el sistema ha recibido constantes actualizaciones con muchas mejoras y nuevas herramientas; actualmente ya se encuentra en la versión <strong className="text-indigo-700 font-extrabold">V.2.6.6</strong> (incluyendo nuevo Dashboard con gráficas interactivas, lector de huella USB en modo continuo, renovación automática de membresías, descuentos / mes gratis y reportes Excel personalizables).
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
+
           <YoutubeEmbed
             videoId={sistema.videoYoutubeId}
             channelUrl={sistema.canalYoutubeUrl}
