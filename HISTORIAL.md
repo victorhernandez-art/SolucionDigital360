@@ -1,9 +1,9 @@
 # 📜 Historial de Cambios y Registro de Versiones (Changelog)
 ## Solución Digital 360 — Plataforma Web SaaS
 
-## 📌 Versión 1.5.11 — Noviembre 2026: Nota Importante de Actualización a Versión V.2.6.6 sobre el Video Demo de GymWeb
-- **✨ Aviso Destacado de Evolución de Versión en GymWeb (`app/sistemas/[slug]/page.tsx`):**
-  - Se incorporó un banner informativo justo encima del reproductor de YouTube en `/sistemas/sistema-gestion-gimnasios` con insignias visibles (`Versión Actual: V.2.6.6` y `Video Demo: V.2.5`).
+## 📌 Versión 1.5.11 — Noviembre 2026: Nota Importante de Actualización a Versión V.2.6.6 con Pesa Animada 3D sobre el Video Demo de GymWeb
+- **✨ Aviso Destacado de Evolución de Versión en GymWeb (`app/sistemas/[slug]/page.tsx` y `app/globals.css`):**
+  - Se incorporó un banner informativo justo encima del reproductor de YouTube en `/sistemas/sistema-gestion-gimnasios` con insignias visibles (`Versión Actual: V.2.6.6` y `Video Demo: V.2.5`) e icono SVG volumétrico de **pesa con animación 3D en perspectiva** (`animate-dumbbell-3d`).
   - Aclara a los prospectos que la demostración en video corresponde a la versión `V.2.5` y que actualmente el sistema ya cuenta con múltiples actualizaciones y mejoras en su versión `V.2.6.6`.
 
 ## 📌 Versión 1.5.10 — Noviembre 2026: Botones de Descarga Superior en FixPOS Pro y GymWeb & Depuración de Leyendas de Pie

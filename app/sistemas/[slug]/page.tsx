@@ -275,9 +275,61 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
 
           {isGymSystem && (
             <div className="max-w-4xl mx-auto rounded-2xl border border-indigo-200 bg-gradient-to-r from-indigo-50/90 via-sky-50/80 to-emerald-50/70 p-4 sm:p-5 shadow-sm">
-              <div className="flex flex-col sm:flex-row sm:items-start gap-3.5">
-                <div className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-indigo-600 text-white shrink-0 shadow-sm">
-                  <Sparkles className="w-5 h-5" />
+              <div className="flex flex-col sm:flex-row sm:items-start gap-4">
+                <div
+                  className="relative inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 border border-cyan-400/40 shrink-0 shadow-[0_8px_20px_-4px_rgba(79,70,229,0.4),inset_0_1px_1px_rgba(255,255,255,0.25)] overflow-hidden"
+                  aria-hidden="true"
+                >
+                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_25%,rgba(34,211,238,0.28),transparent_65%)] pointer-events-none" />
+                  <svg
+                    viewBox="0 0 64 64"
+                    className="w-8 h-8 animate-dumbbell-3d"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <defs>
+                      <linearGradient id="dbPlateOuter" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stopColor="#67e8f9" />
+                        <stop offset="45%" stopColor="#06b6d4" />
+                        <stop offset="100%" stopColor="#1e40af" />
+                      </linearGradient>
+                      <linearGradient id="dbPlateSide" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="#0e7490" />
+                        <stop offset="100%" stopColor="#1e1b4b" />
+                      </linearGradient>
+                      <linearGradient id="dbChromeBar" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="#f8fafc" />
+                        <stop offset="45%" stopColor="#94a3b8" />
+                        <stop offset="100%" stopColor="#334155" />
+                      </linearGradient>
+                    </defs>
+                    {/* Tope izquierdo exterior 3D */}
+                    <rect x="4" y="27" width="5" height="10" rx="2" fill="url(#dbChromeBar)" />
+                    {/* Disco exterior izquierdo (con bisel 3D) */}
+                    <rect x="9" y="18" width="7" height="28" rx="3" fill="url(#dbPlateSide)" />
+                    <rect x="8" y="18" width="6" height="28" rx="3" fill="url(#dbPlateOuter)" />
+                    <rect x="9.5" y="20" width="1.8" height="10" rx="0.9" fill="#cffafe" opacity="0.75" />
+                    {/* Disco interior izquierdo (más grande, volumen 3D) */}
+                    <rect x="16" y="13" width="8" height="38" rx="3.5" fill="url(#dbPlateSide)" />
+                    <rect x="15" y="13" width="7" height="38" rx="3.5" fill="url(#dbPlateOuter)" />
+                    <rect x="16.5" y="16" width="2" height="14" rx="1" fill="#ecfeff" opacity="0.85" />
+                    {/* Barra central cromada con moleteado */}
+                    <rect x="22" y="28" width="20" height="8" rx="2" fill="url(#dbChromeBar)" />
+                    <line x1="27" y1="28.5" x2="27" y2="35.5" stroke="#475569" strokeWidth="1" opacity="0.55" />
+                    <line x1="30" y1="28.5" x2="30" y2="35.5" stroke="#475569" strokeWidth="1" opacity="0.55" />
+                    <line x1="34" y1="28.5" x2="34" y2="35.5" stroke="#475569" strokeWidth="1" opacity="0.55" />
+                    <line x1="37" y1="28.5" x2="37" y2="35.5" stroke="#475569" strokeWidth="1" opacity="0.55" />
+                    {/* Disco interior derecho (volumen 3D) */}
+                    <rect x="41" y="13" width="8" height="38" rx="3.5" fill="url(#dbPlateSide)" />
+                    <rect x="40" y="13" width="7" height="38" rx="3.5" fill="url(#dbPlateOuter)" />
+                    <rect x="41.5" y="16" width="2" height="14" rx="1" fill="#ecfeff" opacity="0.85" />
+                    {/* Disco exterior derecho */}
+                    <rect x="49" y="18" width="7" height="28" rx="3" fill="url(#dbPlateSide)" />
+                    <rect x="48" y="18" width="6" height="28" rx="3" fill="url(#dbPlateOuter)" />
+                    <rect x="49.5" y="20" width="1.8" height="10" rx="0.9" fill="#cffafe" opacity="0.75" />
+                    {/* Tope derecho exterior 3D */}
+                    <rect x="55" y="27" width="5" height="10" rx="2" fill="url(#dbChromeBar)" />
+                  </svg>
                 </div>
                 <div className="space-y-1.5 text-sm leading-relaxed text-slate-700">
                   <div className="flex flex-wrap items-center gap-2">
