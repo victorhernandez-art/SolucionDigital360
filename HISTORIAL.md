@@ -1,6 +1,10 @@
 # 📜 Historial de Cambios y Registro de Versiones (Changelog)
 ## Solución Digital 360 — Plataforma Web SaaS
 
+## 📌 Versión 1.5.14 — Diciembre 2026: Video Tutorial Oficial Conectado en Office 2016 y 2013
+- **🎬 Integración de Video Tutorial de YouTube (`app/herramientas/office-2016/page.tsx`):**
+  - Se reemplazó el aviso de *"Próximamente en YouTube"* por el reproductor embebido oficial `<YoutubeEmbed>` conectado al video `https://www.youtube.com/watch?v=kqnh0MMU-9E`.
+
 ## 📌 Versión 1.5.13 — Diciembre 2026: Nueva Herramienta Gratuita TechKit v1.0.0
 - **🛠️ Nueva Tarjeta en Catálogo de Herramientas Gratuitas (`components/HerramientasGratuitas.tsx`):**
   - Se agregó la tarjeta de **TechKit — Optimización & Reparación de Windows** completando el grid simétrico de 6 herramientas gratuitas.

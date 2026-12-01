@@ -156,7 +156,11 @@ Cualquier desarrollador o agente que retome el proyecto puede añadir un nuevo s
 
 ## 📝 Control de Modificaciones del Sistema (Changelog)
 
-### 📌 Versión 1.5.13 — Diciembre 2026 (Actualización Reciente)
+### 📌 Versión 1.5.14 — Diciembre 2026 (Actualización Reciente)
+- **🎬 Video Tutorial en Office 2016 y 2013 (`app/herramientas/office-2016/page.tsx`):**
+  - Se conectó el video tutorial oficial de YouTube (`https://www.youtube.com/watch?v=kqnh0MMU-9E`) reemplazando el bloque de *"Próximamente en YouTube"*.
+
+### 📌 Versión 1.5.13 — Diciembre 2026
 - **🛠️ Nueva Herramienta Gratuita — TechKit v1.0.0:**
   - Tarjeta en el catálogo de Herramientas Gratuitas y página dedicada `/herramientas/techkit` con video tutorial oficial en YouTube (`zowaBGRYz4s`), guía de los 9 módulos de optimización/reparación de Windows y descarga oficial de `TechKit.exe` (GitHub Releases con hash SHA-256 verificado).
   - Doble botón de descarga sincronizado en tiempo real con el contador persistente `techkit_downloads` en `/api/downloads` y Supabase, más inclusión en `/sitemap.xml`.

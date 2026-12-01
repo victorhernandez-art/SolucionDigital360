@@ -4,19 +4,10 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import OfficeDualDownloadBox from '@/components/OfficeDualDownloadBox';
 import HeaderDownloadButton from '@/components/HeaderDownloadButton';
+import YoutubeEmbed from '@/components/YoutubeEmbed';
 import {
-  CheckCircle2,
   ArrowLeft,
-  Sparkles,
   Check,
-  FileSpreadsheet,
-  FileText,
-  Presentation,
-  Mail,
-  Database,
-  Youtube,
-  PlayCircle,
-  Laptop,
 } from 'lucide-react';
 
 export const metadata: Metadata = {
@@ -90,9 +81,9 @@ export default function Office2016And2013Page() {
           </p>
         </div>
 
-        {/* Sección de Video Tutorial (Próximamente / Canal Oficial) */}
+        {/* Sección de Video Tutorial Oficial en YouTube */}
         <section aria-labelledby="video-tutorial-title" className="space-y-4">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 id="video-tutorial-title" className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
               Video Tutorial Oficial en YouTube
             </h2>
@@ -101,35 +92,10 @@ export default function Office2016And2013Page() {
             </span>
           </div>
 
-          <div className="bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white rounded-3xl p-8 sm:p-12 text-center space-y-6 shadow-xl border border-slate-700/60 relative overflow-hidden">
-            <div className="w-16 h-16 sm:w-20 sm:h-20 mx-auto rounded-3xl bg-red-600/20 border-2 border-red-500/40 flex items-center justify-center text-red-400">
-              <PlayCircle className="w-10 h-10 sm:w-12 sm:h-12" />
-            </div>
-
-            <div className="space-y-2 max-w-xl mx-auto">
-              <span className="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-red-500/20 text-red-300 border border-red-500/30">
-                Próximamente en YouTube
-              </span>
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-                Video Tutorial de Instalación Paso a Paso (Office 2016 / 2013)
-              </h3>
-              <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-                Estamos preparando el tutorial definitivo donde aprenderás a instalar y dejar operativo tu paquete Office de forma legal y segura. Suscríbete para ser el primero en verlo.
-              </p>
-            </div>
-
-            <div className="pt-2">
-              <a
-                href="https://www.youtube.com/@SolucionDigital360?sub_confirmation=1"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-red-600 hover:bg-red-700 active:bg-red-800 text-white font-bold text-sm sm:text-base transition-all shadow-lg shadow-red-600/30"
-              >
-                <Youtube className="w-5 h-5" />
-                <span>Suscribirme al Canal Oficial</span>
-              </a>
-            </div>
-          </div>
+          <YoutubeEmbed
+            videoId="kqnh0MMU-9E"
+            title="Video Tutorial Oficial de Instalación Microsoft Office 2016 y 2013 — Solución Digital 360"
+          />
         </section>
 
         {/* Componente Dual de Descarga con 2 Botones y Sub2Unlock */}
