@@ -156,7 +156,14 @@ Cualquier desarrollador o agente que retome el proyecto puede añadir un nuevo s
 
 ## 📝 Control de Modificaciones del Sistema (Changelog)
 
-### 📌 Versión 1.5.10 — Noviembre 2026 (Actualización Reciente)
+### 📌 Versión 1.5.12 — Diciembre 2026 (Actualización Reciente)
+- **🚀 Producción en DigitalOcean (`https://solucion360.viccom.com.mx`):**
+  - Migración del entorno principal de producción a Droplet de DigitalOcean (Nginx + HTTPS Certbot + PM2 en puerto `3005`), actualizando `AGENTS.md` y `.agents/rules/despliegue.md`.
+- **🔎 SEO y Protección contra Bots (`app/sitemap.ts`, `app/robots.ts`, `app/layout.tsx`):**
+  - Generación automática de `/sitemap.xml` y `/robots.txt` con bloqueo de bots rastreadores/scrapers agresivos y exclusión de `/api/`.
+  - Configuración de `metadataBase`, `canonical`, `openGraph` y directivas de indexación para Google en `app/layout.tsx`.
+
+### 📌 Versión 1.5.10 — Noviembre 2026
 - **⚡ Botón Superior de Descarga en FixPOS Pro y GymWeb:**
   - Integración del botón de descarga superior junto al bloque de precio en `/sistemas/sistema-gestion-tecnicos` y `/sistemas/sistema-gestion-gimnasios`.
   - Sincronización en tiempo real del contador de descargas: pulsar cualquiera de los dos botones (arriba o abajo) incrementa inmediatamente el marcador numérico en vivo (+1).

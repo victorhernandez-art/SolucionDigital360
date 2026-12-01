@@ -4,22 +4,22 @@ Este archivo establece las directivas operativas obligatorias para cualquier age
 
 ---
 
-## 🔒 Regla Obligatoria: Proceso de Despliegue a GitHub y Vercel
+## 🔒 Regla Obligatoria: Proceso de Despliegue a GitHub y Producción (DigitalOcean)
 
 Cualquier agente que realice modificaciones en el código o contenido de este proyecto debe conocer y ejecutar el mecanismo estandarizado de despliegue, **con una condición crítica de seguridad**:
 
 > ⚠️ **SOLICITUD DE AUTORIZACIÓN OBLIGATORIA:**
-> **NUNCA ejecutes el despliegue a producción de manera automática o silenciosa.** 
-> Una vez completados y validados los cambios locales, debes presentar un resumen de lo realizado y **solicitar confirmación explícita al usuario** antes de proceder a subir a GitHub y desplegar en Vercel.
+> **NUNCA ejecutes el despliegue a producción de manera automática o silenciosa.**
+> Una vez completados y validados los cambios locales, debes presentar un resumen de lo realizado y **solicitar confirmación explícita al usuario** antes de proceder a subir a GitHub y actualizar producción.
 
 ---
 
 ### 📋 Flujo de Trabajo Estandarizado (Paso a Paso)
 
-Una vez que el usuario otorgue su autorización, el agente debe ejecutar de forma autónoma el siguiente protocolo:
+Una vez que el usuario otorgue su autorización, el agente debe ejecutar el siguiente protocolo:
 
 #### 1. Verificación del Build Local
-Antes de tocar Git o Vercel, validar que el proyecto compile limpiamente y sin errores de TypeScript ni rutas:
+Antes de tocar Git o producción, validar que el proyecto compile limpiamente y sin errores de TypeScript ni rutas:
 ```powershell
 npm run build
 ```
@@ -39,22 +39,26 @@ git push origin main
 ```
 *Repositorio remoto:* `https://github.com/victorhernandez-art/SolucionDigital360.git` (rama `main`).
 
-#### 4. Despliegue Directo a Producción en Vercel
-Desplegar la versión de producción directamente con Vercel CLI en modo no interactivo:
-```powershell
-npx vercel --prod --yes
+#### 4. Despliegue a Producción Principal (DigitalOcean Droplet)
+El entorno de producción principal está alojado en el Droplet de DigitalOcean (`192.241.130.145`) bajo Nginx + Certbot HTTPS + PM2:
+- **Dominio de producción activo:** `https://solucion360.viccom.com.mx`
+- **Directorio en servidor:** `/var/www/solucion-digital-360`
+- **Proceso PM2:** `solucion360` (puerto interno `3005`, Next.js directo)
+- **Archivo Nginx:** `/etc/nginx/sites-available/solucion360`
+
+Comando de actualización en el Droplet (vía SSH o consola de DigitalOcean):
+```bash
+cd /var/www/solucion-digital-360 && git pull && npm run build && pm2 restart solucion360
 ```
-*Detalles del proyecto en Vercel:*
-- **Proyecto:** `solucion-digital360`
-- **Framework Preset:** `Next.js` (No cambiar a Other).
-- **Dominio de producción activo:** `https://solucion-digital360.vercel.app`
+
+*(Nota: Vercel `https://solucion-digital360.vercel.app` queda únicamente como respaldo opcional y NO es el entorno principal activo).*
 
 #### 5. Verificación de Disponibilidad en Vivo
 Confirmar que el sitio en producción responda con código 200:
 ```powershell
-try { $res = Invoke-WebRequest -Uri "https://solucion-digital360.vercel.app" -UseBasicParsing; "Status: " + $res.StatusCode } catch { $_.Exception.Message }
+try { $res = Invoke-WebRequest -Uri "https://solucion360.viccom.com.mx" -UseBasicParsing; "Status: " + $res.StatusCode } catch { $_.Exception.Message }
 ```
 
 #### 6. Notificación Final al Usuario
-Informar al usuario que el despliegue concluyó exitosamente, proporcionando el enlace directo a la plataforma:
-👉 **https://solucion-digital360.vercel.app**
+Informar al usuario que la sincronización/despliegue concluyó exitosamente, proporcionando el enlace directo a la plataforma:
+👉 **https://solucion360.viccom.com.mx**

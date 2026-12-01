@@ -1,6 +1,15 @@
 # 📜 Historial de Cambios y Registro de Versiones (Changelog)
 ## Solución Digital 360 — Plataforma Web SaaS
 
+## 📌 Versión 1.5.12 — Diciembre 2026: Migración a DigitalOcean (`solucion360.viccom.com.mx`), Optimización SEO y Bloqueo de Bots Rastreadores
+- **🚀 Migración a Producción en DigitalOcean:**
+  - Nuevo dominio principal de producción con HTTPS (Certbot / Nginx + PM2 en puerto `3005`): `https://solucion360.viccom.com.mx`.
+  - Actualización de las reglas operativas de despliegue en `AGENTS.md` y `.agents/rules/despliegue.md` apuntando al entorno principal de DigitalOcean.
+- **🔎 SEO Técnico Completo (`app/sitemap.ts`, `app/robots.ts` y `app/layout.tsx`):**
+  - Se creó `app/sitemap.ts` generando automáticamente `/sitemap.xml` con todas las rutas del catálogo, sistemas activos (`FixPOS Pro`, `GymWeb`, `Cotizador`), herramientas gratuitas y páginas institucionales bajo `https://solucion360.viccom.com.mx`.
+  - Se creó `app/robots.ts` generando `/robots.txt` permitiendo la indexación a buscadores legítimos (Google, Bing, etc.), protegiendo `/api/` y bloqueando bots rastreadores/scrapers agresivos (`GPTBot`, `CCBot`, `Bytespider`, `ClaudeBot`, `AhrefsBot`, `SemrushBot`, `PetalBot`, etc.).
+  - Se configuró `metadataBase`, `alternates.canonical`, `openGraph` (`es_MX`) y directivas `robots` en `app/layout.tsx`.
+
 ## 📌 Versión 1.5.11 — Noviembre 2026: Nota Importante de Actualización a Versión V.2.6.6 con Pesa Animada 3D sobre el Video Demo de GymWeb
 - **✨ Aviso Destacado de Evolución de Versión en GymWeb (`app/sistemas/[slug]/page.tsx` y `app/globals.css`):**
   - Se incorporó un banner informativo justo encima del reproductor de YouTube en `/sistemas/sistema-gestion-gimnasios` con insignias visibles (`Versión Actual: V.2.6.6` y `Video Demo: V.2.5`) e icono SVG volumétrico de **pesa con animación 3D en perspectiva** (`animate-dumbbell-3d`).
