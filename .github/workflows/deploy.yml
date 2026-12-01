@@ -1,0 +1,57 @@
+name: Deploy to DigitalOcean
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - 'WinToolBox/**'
+      - '*.md'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-digitalocean
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build & Restart on DigitalOcean Droplet
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@v1.2.2
+        with:
+          host: ${{ secrets.DO_HOST }}
+          username: ${{ secrets.DO_USER }}
+          key: ${{ secrets.DO_SSH_KEY }}
+          port: 22
+          command_timeout: 10m
+          script: |
+            set -e
+
+            # Cargar Node.js, npm y pm2 instalados con NVM
+            export NVM_DIR="$HOME/.nvm"
+            if [ -s "$NVM_DIR/nvm.sh" ]; then
+              . "$NVM_DIR/nvm.sh"
+            elif [ -d "$HOME/.nvm/versions/node" ]; then
+              NODE_BIN="$HOME/.nvm/versions/node/$(ls -1 "$HOME/.nvm/versions/node" | sort -V | tail -n 1)/bin"
+              export PATH="$NODE_BIN:$PATH"
+            fi
+
+            cd /var/www/solucion-digital-360
+
+            PREV_LOCK=$(md5sum package-lock.json 2>/dev/null || true)
+            git pull origin main
+            NEW_LOCK=$(md5sum package-lock.json 2>/dev/null || true)
+
+            if [ "$PREV_LOCK" != "$NEW_LOCK" ]; then
+              echo "Cambios detectados en dependencias; ejecutando npm install..."
+              npm install --no-audit --no-fund
+            fi
+
+            npm run build
+            pm2 restart solucion360
+            pm2 save
+
+            echo "Despliegue completado exitosamente en https://solucion360.viccom.com.mx"

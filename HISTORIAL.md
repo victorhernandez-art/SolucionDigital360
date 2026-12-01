@@ -1,6 +1,11 @@
 # 📜 Historial de Cambios y Registro de Versiones (Changelog)
 ## Solución Digital 360 — Plataforma Web SaaS
 
+## 📌 Versión 1.5.15 — Diciembre 2026: Despliegue Automático (CI/CD) a DigitalOcean con GitHub Actions
+- **🤖 Automatización de Despliegue (`.github/workflows/deploy.yml`):**
+  - Se creó el flujo de GitHub Actions que se conecta por SSH al Droplet de DigitalOcean en cada `git push origin main` (o ejecución manual `workflow_dispatch`), carga Node/NVM, actualiza dependencias solo si cambió `package-lock.json`, compila Next.js (`npm run build`) y reinicia `pm2 restart solucion360`.
+  - Protegido con `concurrency` para evitar compilaciones simultáneas en el Droplet de 1 GB RAM.
+
 ## 📌 Versión 1.5.14 — Diciembre 2026: Video Tutorial Oficial Conectado en Office 2016 y 2013
 - **🎬 Integración de Video Tutorial de YouTube (`app/herramientas/office-2016/page.tsx`):**
   - Se reemplazó el aviso de *"Próximamente en YouTube"* por el reproductor embebido oficial `<YoutubeEmbed>` conectado al video `https://www.youtube.com/watch?v=kqnh0MMU-9E`.

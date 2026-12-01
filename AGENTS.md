@@ -39,14 +39,15 @@ git push origin main
 ```
 *Repositorio remoto:* `https://github.com/victorhernandez-art/SolucionDigital360.git` (rama `main`).
 
-#### 4. Despliegue a Producción Principal (DigitalOcean Droplet)
-El entorno de producción principal está alojado en el Droplet de DigitalOcean (`192.241.130.145`) bajo Nginx + Certbot HTTPS + PM2:
+#### 4. Despliegue Automático a Producción Principal (DigitalOcean Droplet)
+El entorno de producción principal está alojado en el Droplet de DigitalOcean (`192.241.130.145`) bajo Nginx + Certbot HTTPS + PM2 y se actualiza **automáticamente vía GitHub Actions** (`.github/workflows/deploy.yml`) en cada `git push origin main`:
 - **Dominio de producción activo:** `https://solucion360.viccom.com.mx`
 - **Directorio en servidor:** `/var/www/solucion-digital-360`
 - **Proceso PM2:** `solucion360` (puerto interno `3005`, Next.js directo)
 - **Archivo Nginx:** `/etc/nginx/sites-available/solucion360`
+- **Workflow CI/CD:** `.github/workflows/deploy.yml` (Secrets requeridos en GitHub: `DO_HOST`, `DO_USER`, `DO_SSH_KEY`)
 
-Comando de actualización en el Droplet (vía SSH o consola de DigitalOcean):
+Comando manual de respaldo en el Droplet (solo si se requiere intervención manual):
 ```bash
 cd /var/www/solucion-digital-360 && git pull && npm run build && pm2 restart solucion360
 ```

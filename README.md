@@ -156,7 +156,11 @@ Cualquier desarrollador o agente que retome el proyecto puede añadir un nuevo s
 
 ## 📝 Control de Modificaciones del Sistema (Changelog)
 
-### 📌 Versión 1.5.14 — Diciembre 2026 (Actualización Reciente)
+### 📌 Versión 1.5.15 — Diciembre 2026 (Actualización Reciente)
+- **🤖 Despliegue Automático CI/CD a DigitalOcean (`.github/workflows/deploy.yml`):**
+  - Automatización vía GitHub Actions por SSH en cada `git push` a `main`: carga NVM, compila Next.js y reinicia PM2 (`solucion360`) sin intervención manual en el servidor.
+
+### 📌 Versión 1.5.14 — Diciembre 2026
 - **🎬 Video Tutorial en Office 2016 y 2013 (`app/herramientas/office-2016/page.tsx`):**
   - Se conectó el video tutorial oficial de YouTube (`https://www.youtube.com/watch?v=kqnh0MMU-9E`) reemplazando el bloque de *"Próximamente en YouTube"*.
 
