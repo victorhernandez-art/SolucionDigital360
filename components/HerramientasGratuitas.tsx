@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { FileCheck2, LayoutGrid, Film, ArrowUpRight, Youtube } from 'lucide-react';
+import { FileCheck2, LayoutGrid, Film, ArrowUpRight, Youtube, Wrench } from 'lucide-react';
 
 interface HerramientaGratuita {
   id: string;
@@ -89,6 +89,20 @@ const herramientas: HerramientaGratuita[] = [
       'Descarga tus canciones y videos favoritos de YouTube en alta fidelidad y sin publicidad molesta. Soporte para descargas simultáneas y temas estilo neón.',
     labelBoton: 'Ver herramienta y descarga',
     href: '/herramientas/yt-downloader',
+  },
+  {
+    id: 'techkit',
+    icono: Wrench,
+    imagen: '/icon.png',
+    colorIcono: 'text-blue-600',
+    bgIcono: 'bg-blue-50/90',
+    glowIcono: 'bg-blue-500',
+    ringIcono: 'border-blue-200/80',
+    nombre: 'TechKit — Optimización & Reparación de Windows',
+    descripcion:
+      'Suite de herramientas para diagnóstico, limpieza, privacidad, rendimiento, reparación de Windows y recuperación de memorias USB con virus desde un solo lugar y sin usar comandos.',
+    labelBoton: 'Ver herramienta y descarga',
+    href: '/herramientas/techkit',
   },
 ];
 

@@ -156,7 +156,12 @@ Cualquier desarrollador o agente que retome el proyecto puede añadir un nuevo s
 
 ## 📝 Control de Modificaciones del Sistema (Changelog)
 
-### 📌 Versión 1.5.12 — Diciembre 2026 (Actualización Reciente)
+### 📌 Versión 1.5.13 — Diciembre 2026 (Actualización Reciente)
+- **🛠️ Nueva Herramienta Gratuita — TechKit v1.0.0:**
+  - Tarjeta en el catálogo de Herramientas Gratuitas y página dedicada `/herramientas/techkit` con video tutorial oficial en YouTube (`zowaBGRYz4s`), guía de los 9 módulos de optimización/reparación de Windows y descarga oficial de `TechKit.exe` (GitHub Releases con hash SHA-256 verificado).
+  - Doble botón de descarga sincronizado en tiempo real con el contador persistente `techkit_downloads` en `/api/downloads` y Supabase, más inclusión en `/sitemap.xml`.
+
+### 📌 Versión 1.5.12 — Diciembre 2026
 - **🚀 Producción en DigitalOcean (`https://solucion360.viccom.com.mx`):**
   - Migración del entorno principal de producción a Droplet de DigitalOcean (Nginx + HTTPS Certbot + PM2 en puerto `3005`), actualizando `AGENTS.md` y `.agents/rules/despliegue.md`.
 - **🔎 SEO y Protección contra Bots (`app/sitemap.ts`, `app/robots.ts`, `app/layout.tsx`):**

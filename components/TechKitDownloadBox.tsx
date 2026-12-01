@@ -1,0 +1,471 @@
+'use client';
+
+import { useState, useEffect } from 'react';
+import Link from 'next/link';
+import {
+  Download,
+  MessageSquare,
+  ShieldCheck,
+  Laptop,
+  Check,
+  CheckCircle2,
+  Youtube,
+  ArrowRight,
+  X,
+  Sparkles,
+  Lock,
+  Loader2,
+  Wrench,
+} from 'lucide-react';
+
+interface TechKitDownloadBoxProps {
+  downloadUrl: string;
+}
+
+const SHA256_HASH = '4a05342e6038944c91773276f31e576b729426dea71eba335429fe50272c3a03';
+
+export default function TechKitDownloadBox({ downloadUrl }: TechKitDownloadBoxProps) {
+  const baseCount = 0;
+  const storageKey = 'sd360_downloads_techkit';
+
+  const [downloadCount, setDownloadCount] = useState<number>(baseCount);
+  const [isDownloading, setIsDownloading] = useState<boolean>(false);
+  const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
+
+  // Estados de Desbloqueo (Sub2Unlock) - Siempre inicia bloqueado al abrir el modal
+  const [isUnlocked, setIsUnlocked] = useState<boolean>(false);
+  const [isCounting, setIsCounting] = useState<boolean>(false);
+  const [countdown, setCountdown] = useState<number>(10);
+
+  // Cerrar modal al presionar tecla ESC
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && isModalOpen) {
+        setIsModalOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isModalOpen]);
+
+  // Contador regresivo de 10 segundos al hacer clic en Paso 1
+  useEffect(() => {
+    if (!isCounting) return;
+
+    const interval = setInterval(() => {
+      setCountdown((prev) => {
+        if (prev <= 1) {
+          clearInterval(interval);
+          setIsCounting(false);
+          setIsUnlocked(true);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, [isCounting]);
+
+  // Escuchar evento para abrir modal desde el botón del encabezado
+  useEffect(() => {
+    const handleTriggerModal = () => {
+      setIsUnlocked(false);
+      setIsCounting(false);
+      setCountdown(10);
+      setIsModalOpen(true);
+    };
+    window.addEventListener('sd360_open_modal_techkit', handleTriggerModal);
+    return () => window.removeEventListener('sd360_open_modal_techkit', handleTriggerModal);
+  }, []);
+
+  // Escuchar eventos globales de incremento para actualizar el marcador en tiempo real
+  useEffect(() => {
+    const handleExternalIncrement = (e: Event) => {
+      const customEvent = e as CustomEvent<{ sistema?: string; count?: number }>;
+      if (!customEvent.detail?.sistema || customEvent.detail.sistema === 'techkit') {
+        setDownloadCount((prev) => {
+          const updated = customEvent.detail?.count ? Math.max(prev + 1, customEvent.detail.count) : prev + 1;
+          try {
+            localStorage.setItem(storageKey, updated.toString());
+          } catch {}
+          return updated;
+        });
+      }
+    };
+    window.addEventListener('sd360_download_incremented', handleExternalIncrement);
+    return () => window.removeEventListener('sd360_download_incremented', handleExternalIncrement);
+  }, [storageKey]);
+
+  // Sincronizar contador de descargas con servidor (Supabase)
+  useEffect(() => {
+    let localSavedVal = baseCount;
+    try {
+      const stored = localStorage.getItem(storageKey);
+      if (stored) {
+        const parsed = parseInt(stored, 10);
+        if (!isNaN(parsed) && parsed >= baseCount) {
+          localSavedVal = parsed;
+          setDownloadCount(parsed);
+        }
+      }
+    } catch {}
+
+    fetch('/api/downloads?sistema=techkit')
+      .then((res) => res.json())
+      .then((data) => {
+        if (data && typeof data.count === 'number') {
+          const highest = Math.max(data.count, localSavedVal);
+          setDownloadCount(highest);
+          try {
+            localStorage.setItem(storageKey, highest.toString());
+          } catch {}
+        }
+      })
+      .catch((err) => console.error('Error al sincronizar descargas de TechKit:', err));
+  }, [baseCount, storageKey]);
+
+  // Abrir Modal reiniciando siempre el candado de suscripción
+  const handleOpenModal = () => {
+    setIsUnlocked(false);
+    setIsCounting(false);
+    setCountdown(10);
+    setIsModalOpen(true);
+  };
+
+  // Paso 1: Clic en Suscripción YouTube
+  const handleSubscribeClick = () => {
+    window.open(
+      'https://www.youtube.com/@SolucionDigital360?sub_confirmation=1',
+      '_blank',
+      'noopener,noreferrer'
+    );
+
+    if (!isUnlocked && !isCounting) {
+      setCountdown(10);
+      setIsCounting(true);
+    }
+  };
+
+  // Paso 2: Ejecución Real de la Descarga
+  const handleExecuteDownload = async () => {
+    if (isDownloading) return;
+    setIsDownloading(true);
+
+    // 1. Abrir la descarga en nueva pestaña
+    window.open(downloadUrl, '_blank', 'noopener,noreferrer');
+
+    // 2. Incremento visual inmediato del contador y notificación global
+    const nextCount = downloadCount + 1;
+    setDownloadCount(nextCount);
+    try {
+      localStorage.setItem(storageKey, nextCount.toString());
+    } catch {}
+
+    window.dispatchEvent(
+      new CustomEvent('sd360_download_incremented', {
+        detail: { sistema: 'techkit', count: nextCount },
+      })
+    );
+
+    // 3. Registrar en backend
+    try {
+      const res = await fetch('/api/downloads', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sistema: 'techkit' }),
+      });
+      const data = await res.json();
+      if (data && typeof data.count === 'number') {
+        const finalCount = Math.max(data.count, nextCount);
+        setDownloadCount(finalCount);
+        try {
+          localStorage.setItem(storageKey, finalCount.toString());
+        } catch {}
+      }
+    } catch (err) {
+      console.error('Error al registrar descarga en servidor:', err);
+    } finally {
+      setTimeout(() => {
+        setIsDownloading(false);
+      }, 1500);
+    }
+  };
+
+  return (
+    <div className="space-y-6">
+      {/* Tarjeta Principal de Descarga */}
+      <section className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-sm space-y-6">
+        <div className="flex flex-col lg:flex-row items-center justify-between gap-6">
+          <div className="space-y-2 text-center lg:text-left">
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-600">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+              </span>
+              <span>Ejecutable Oficial Verificado · TechKit v1.0.0 (26.2 MB)</span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+              Obtén TechKit v1.0.0 para Windows
+            </h2>
+            <p className="text-slate-600 text-sm max-w-xl">
+              Suite completa de diagnóstico, limpieza, privacidad, reparación de Windows y recuperación de memorias USB. Alojado en GitHub Releases,{' '}
+              <strong className="text-slate-800">100% gratuito, sin anuncios y listo para ejecutar sin comandos</strong>.
+            </p>
+          </div>
+
+          <div className="flex flex-col sm:flex-row items-center gap-3 w-full lg:w-auto">
+            {/* Marcador Dinámico de Descargas */}
+            <div className="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-100 text-slate-800 shadow-sm border border-slate-200 shrink-0 w-full sm:w-auto justify-center">
+              <div className="relative flex h-2.5 w-2.5 shrink-0">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
+              </div>
+              <div className="text-left">
+                <span className="font-extrabold text-sm sm:text-base text-blue-600 font-mono tracking-tight block leading-none">
+                  +{downloadCount}
+                </span>
+                <span className="text-[10px] text-slate-500 font-medium tracking-wider uppercase block mt-0.5">
+                  Descargas
+                </span>
+              </div>
+            </div>
+
+            {/* Botón Principal: Abre el modal de desbloqueo */}
+            <button
+              type="button"
+              onClick={handleOpenModal}
+              className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold text-sm transition-all shadow-lg shadow-blue-600/25 w-full sm:w-auto cursor-pointer"
+            >
+              <Download className="w-4 h-4" />
+              <span>Descargar TechKit (.EXE)</span>
+            </button>
+
+            {/* Botón de Asistencia WhatsApp */}
+            <a
+              href="https://wa.me/529611209361?text=Hola,%20tengo%20una%20duda%20sobre%20la%20herramienta%20TechKit%20v1.0.0"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-sm transition-colors w-full sm:w-auto"
+            >
+              <MessageSquare className="w-4 h-4 text-emerald-600" />
+              <span>Pedir Asistencia</span>
+            </a>
+          </div>
+        </div>
+
+        {/* Garantías y Requisitos */}
+        <div className="pt-6 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-slate-500">
+          <div className="flex items-center gap-2">
+            <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" />
+            <span>Descarga directa desde GitHub Releases (26.2 MB)</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <Laptop className="w-4 h-4 text-blue-500 shrink-0" />
+            <span>Compatible con Windows 10 y 11 (64 bits)</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <Check className="w-4 h-4 text-emerald-500 shrink-0" />
+            <span>9 módulos integrados + Modo Claro / Oscuro</span>
+          </div>
+        </div>
+
+        {/* Verificación SHA-256 y Autoría Propia */}
+        <div className="p-4 rounded-2xl bg-blue-50/70 border border-blue-200/80 flex items-start gap-3.5">
+          <div className="p-2 rounded-xl bg-blue-100 text-blue-700 shrink-0 mt-0.5">
+            <Wrench className="w-5 h-5" />
+          </div>
+          <div className="space-y-1 min-w-0">
+            <h3 className="font-extrabold text-slate-900 text-sm tracking-wide uppercase">
+              Desarrollado por Solución Digital 360 · Integridad Verificada
+            </h3>
+            <p className="text-slate-600 text-xs leading-relaxed">
+              Software propio 100% gratuito sin publicidad, suscripciones ni programas adicionales ocultos. Se recomienda ejecutarlo como <strong>Administrador</strong> en Windows para habilitar las funciones de reparación del sistema y registro.
+            </p>
+            <p className="text-[11px] font-mono text-slate-500 break-all pt-1">
+              SHA-256: <span className="text-slate-700 font-semibold">{SHA256_HASH}</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================================= */}
+      {/* MODAL DE DESBLOQUEO POR SUSCRIPCIÓN (SUB2UNLOCK) Y VENTA CRUZADA          */}
+      {/* ========================================================================= */}
+      {isModalOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="modal-techkit-titulo"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-950/75 backdrop-blur-sm animate-in fade-in duration-200"
+          onClick={() => setIsModalOpen(false)}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-md bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl border border-slate-200 max-h-[88vh] overflow-y-auto space-y-3.5 animate-in zoom-in-95 duration-200 my-auto"
+          >
+            {/* Botón de Cierre */}
+            <button
+              type="button"
+              onClick={() => setIsModalOpen(false)}
+              className="absolute top-3.5 right-3.5 p-1.5 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
+              aria-label="Cerrar ventana"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            {/* Encabezado Dinámico según Estado de Desbloqueo */}
+            <div className="text-center space-y-1.5">
+              <div
+                className={`w-11 h-11 mx-auto rounded-xl flex items-center justify-center shadow-inner transition-colors ${
+                  isUnlocked
+                    ? 'bg-emerald-100 text-emerald-600'
+                    : 'bg-blue-100 text-blue-600'
+                }`}
+              >
+                {isUnlocked ? (
+                  <CheckCircle2 className="w-6 h-6" />
+                ) : (
+                  <Lock className="w-5 h-5" />
+                )}
+              </div>
+              <h3
+                id="modal-techkit-titulo"
+                className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight"
+              >
+                {isUnlocked ? '¡Enlace desbloqueado!' : '¡Casi listo para descargar!'}
+              </h3>
+            </div>
+
+            {/* Subtexto Informativo */}
+            <p className="text-center text-slate-600 text-xs sm:text-[13px] leading-snug px-1">
+              {isUnlocked
+                ? 'Gracias por apoyar nuestro canal de YouTube. Ya puedes descargar el ejecutable oficial de TechKit v1.0.0.'
+                : 'Para mantener estas herramientas gratuitas, suscríbete a nuestro canal de YouTube para desbloquear tu enlace de descarga.'}
+            </p>
+
+            {/* Llamado de Suscripción: Meta Office 2021 */}
+            <div className="p-3 rounded-xl bg-gradient-to-br from-red-50 via-amber-50 to-red-50 border border-red-200/90 text-center space-y-1 shadow-sm">
+              <div className="inline-flex items-center gap-1 text-[11px] font-black uppercase tracking-wider text-red-700">
+                <span className="text-sm">🚀</span>
+                <span>¡Ayúdanos a llegar a la meta!</span>
+              </div>
+              <p className="text-xs font-medium text-slate-800 leading-snug">
+                Suscríbete y comparte para que estés enterado de las herramientas y programas que estaré publicando. Si este canal sube a más suscriptores estaré subiendo{' '}
+                <strong className="text-red-600 font-extrabold">Office 2021 totalmente gratis Licencia original</strong>.
+              </p>
+            </div>
+
+            {/* FLUJO SUB2UNLOCK EN 2 PASOS */}
+            <div className="space-y-2">
+              {!isUnlocked ? (
+                <button
+                  type="button"
+                  onClick={handleSubscribeClick}
+                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:py-3 rounded-xl bg-[#FF0000] hover:bg-[#D90000] active:scale-[0.98] text-white font-extrabold text-xs sm:text-sm transition-all shadow-md shadow-red-500/25 group cursor-pointer"
+                >
+                  <Youtube className="w-4 h-4 sm:w-5 sm:h-5 transition-transform group-hover:scale-110 shrink-0" />
+                  <span>1. Suscribirme en YouTube para desbloquear</span>
+                </button>
+              ) : (
+                <div className="w-full inline-flex items-center justify-between px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
+                  <span className="flex items-center gap-1.5">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <span>Paso 1: Suscripción confirmada</span>
+                  </span>
+                  <a
+                    href="https://www.youtube.com/@SolucionDigital360?sub_confirmation=1"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[11px] text-red-600 hover:underline font-bold inline-flex items-center gap-1"
+                  >
+                    <Youtube className="w-3.5 h-3.5" />
+                    <span>Canal oficial</span>
+                  </a>
+                </div>
+              )}
+
+              {!isUnlocked ? (
+                isCounting ? (
+                  <button
+                    type="button"
+                    disabled
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:py-3 rounded-xl bg-amber-50 border-2 border-amber-300 text-amber-800 font-bold text-xs sm:text-sm cursor-wait transition-all shadow-sm animate-pulse"
+                  >
+                    <Loader2 className="w-4 h-4 animate-spin text-amber-600 shrink-0" />
+                    <span>Verificando suscripción... ({countdown}s)</span>
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    disabled
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:py-3 rounded-xl bg-slate-100 border border-slate-200 text-slate-400 font-bold text-xs sm:text-sm cursor-not-allowed transition-all"
+                  >
+                    <Lock className="w-4 h-4 text-slate-400 shrink-0" />
+                    <span>2. Descargar TechKit.exe (Bloqueado)</span>
+                  </button>
+                )
+              ) : (
+                <button
+                  type="button"
+                  onClick={handleExecuteDownload}
+                  disabled={isDownloading}
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white font-extrabold text-xs sm:text-sm transition-all shadow-lg shadow-emerald-600/30 ring-2 ring-emerald-500/30 cursor-pointer animate-in zoom-in-95 duration-200"
+                >
+                  <Download className={`w-4 h-4 sm:w-5 sm:h-5 ${isDownloading ? 'animate-bounce' : ''} shrink-0`} />
+                  <span>
+                    {isDownloading
+                      ? 'Iniciando descarga...'
+                      : '✅ ¡Enlace desbloqueado! Descargar TechKit.exe'}
+                  </span>
+                </button>
+              )}
+            </div>
+
+            {/* SECCIÓN DE VENTA CRUZADA (CROSS-SELLING) */}
+            <div className="pt-3 border-t border-slate-100 space-y-2.5">
+              <div className="flex items-center justify-between">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                  ¿Tienes un negocio o emprendimiento?
+                </span>
+                <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-full border border-indigo-200">
+                  <Sparkles className="w-3 h-3" />
+                  SaaS Premium
+                </span>
+              </div>
+
+              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-blue-300 transition-colors flex items-center justify-between gap-3">
+                <div className="space-y-0.5">
+                  <h4 className="font-bold text-slate-900 text-xs sm:text-sm">
+                    Sistemas de Gestión Comercial
+                  </h4>
+                  <p className="text-[11px] text-slate-500 leading-snug">
+                    Plataformas para Talleres Técnicos y Gimnasios con prueba gratis.
+                  </p>
+                </div>
+                <Link
+                  href="/#sistemas"
+                  onClick={() => setIsModalOpen(false)}
+                  className="inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-slate-900 hover:bg-blue-600 text-white font-semibold text-xs transition-colors shrink-0 shadow-sm"
+                >
+                  <span>Ver Sistemas</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            </div>
+
+            <div className="text-center">
+              <button
+                type="button"
+                onClick={() => setIsModalOpen(false)}
+                className="text-xs font-semibold text-slate-400 hover:text-slate-600 transition-colors"
+              >
+                Volver a la página
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

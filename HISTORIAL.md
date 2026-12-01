@@ -1,6 +1,16 @@
 # 📜 Historial de Cambios y Registro de Versiones (Changelog)
 ## Solución Digital 360 — Plataforma Web SaaS
 
+## 📌 Versión 1.5.13 — Diciembre 2026: Nueva Herramienta Gratuita TechKit v1.0.0
+- **🛠️ Nueva Tarjeta en Catálogo de Herramientas Gratuitas (`components/HerramientasGratuitas.tsx`):**
+  - Se agregó la tarjeta de **TechKit — Optimización & Reparación de Windows** completando el grid simétrico de 6 herramientas gratuitas.
+- **📄 Página Dedicada y Descarga Oficial (`app/herramientas/techkit/page.tsx` y `components/TechKitDownloadBox.tsx`):**
+  - Integración del video tutorial oficial de YouTube (`https://www.youtube.com/watch?v=zowaBGRYz4s`).
+  - Desglose de los 9 módulos incluidos: Info del Sistema, Rendimiento, Limpieza, Registro, Privacidad, Diagnóstico de Red, Windows Update, Reparación de Windows y Reparar USB.
+  - Enlace oficial verificado en GitHub Releases (`TechKit.exe`, 26.22 MB, SHA-256 verificado).
+  - Doble botón de descarga (encabezado superior y tarjeta principal) con modal Sub2Unlock y contador dinámico sincronizado en tiempo real con Supabase (`techkit_downloads` en `app/api/downloads/route.ts`).
+  - Incorporación automática de `/herramientas/techkit` al mapa del sitio (`app/sitemap.ts`).
+
 ## 📌 Versión 1.5.12 — Diciembre 2026: Migración a DigitalOcean (`solucion360.viccom.com.mx`), Optimización SEO y Bloqueo de Bots Rastreadores
 - **🚀 Migración a Producción en DigitalOcean:**
   - Nuevo dominio principal de producción con HTTPS (Certbot / Nginx + PM2 en puerto `3005`): `https://solucion360.viccom.com.mx`.

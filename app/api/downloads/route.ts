@@ -17,11 +17,15 @@ const INITIAL_COUNTS: Record<string, number> = {
   office_2013_downloads: 150,
   filmora_downloads: 195,
   yt_downloader_downloads: 245,
+  techkit_downloads: 0,
 };
 
 function getSystemKey(slugOrKey?: string | null): string {
   if (!slugOrKey) return 'taller_demo_downloads';
   const clean = slugOrKey.toLowerCase();
+  if (clean.includes('techkit') || clean.includes('wintoolbox')) {
+    return 'techkit_downloads';
+  }
   if (clean.includes('cotiza') || clean.includes('presupuesto')) {
     return 'cotizador_downloads';
   }
@@ -63,6 +67,7 @@ function getLocalCounts(): Record<string, number> {
         office_2013_downloads: typeof data.office_2013_downloads === 'number' ? data.office_2013_downloads : INITIAL_COUNTS.office_2013_downloads,
         filmora_downloads: typeof data.filmora_downloads === 'number' ? data.filmora_downloads : INITIAL_COUNTS.filmora_downloads,
         yt_downloader_downloads: typeof data.yt_downloader_downloads === 'number' ? data.yt_downloader_downloads : INITIAL_COUNTS.yt_downloader_downloads,
+        techkit_downloads: typeof data.techkit_downloads === 'number' ? data.techkit_downloads : INITIAL_COUNTS.techkit_downloads,
       };
     }
   } catch (error) {
