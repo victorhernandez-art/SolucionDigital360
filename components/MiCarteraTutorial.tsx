@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ChevronLeft,
   ChevronRight,
@@ -12,6 +12,8 @@ import {
   CheckCircle2,
   Film,
   Layers,
+  Volume2,
+  VolumeX,
 } from 'lucide-react';
 
 interface TutorialStep {
@@ -121,6 +123,37 @@ export default function MiCarteraTutorial({ downloadUrl }: { downloadUrl?: strin
   const [mode, setMode] = useState<'video' | 'steps'>('video');
   const [idx, setIdx] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const [audioOn, setAudioOn] = useState(false);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  const toggleAudio = () => {
+    const v = videoRef.current;
+    const a = audioRef.current;
+    if (!v || !a) return;
+    if (audioOn) {
+      a.pause();
+      setAudioOn(false);
+    } else {
+      // Reinicia desde 0:00 si estaba cerca del final para escuchar la explicación completa desde el inicio
+      if (v.currentTime > 20 || v.paused) {
+        v.currentTime = 0;
+        a.currentTime = 0;
+      } else {
+        a.currentTime = Math.min(v.currentTime, a.duration || v.currentTime);
+      }
+      void v.play().catch(() => undefined);
+      void a.play().catch(() => undefined);
+      setAudioOn(true);
+    }
+  };
+
+  useEffect(() => {
+    if (mode !== 'video') {
+      audioRef.current?.pause();
+      setAudioOn(false);
+    }
+  }, [mode]);
 
   useEffect(() => {
     if (mode !== 'steps' || !playing) return;
@@ -172,25 +205,53 @@ export default function MiCarteraTutorial({ downloadUrl }: { downloadUrl?: strin
 
       {mode === 'video' ? (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          {/* Marco de celular con el VIDEO REAL de la app */}
-          <div className="lg:col-span-5 flex justify-center">
+          {/* Marco de celular con el VIDEO REAL de la app + audio narrado sincronizado */}
+          <div className="lg:col-span-5 flex flex-col items-center gap-3">
             <div className="w-full max-w-[310px] rounded-[36px] border-[8px] border-slate-900 bg-slate-950 shadow-2xl overflow-hidden relative">
               <div className="h-5 bg-slate-900 flex items-center justify-center">
                 <div className="w-16 h-1.5 rounded-full bg-slate-700" />
               </div>
               <video
+                ref={videoRef}
                 className="w-full h-auto block bg-slate-950"
                 controls
                 autoPlay
                 muted
                 loop
                 playsInline
-                poster="/mi-cartera/step-2-inicio.png"
+                poster="/mi-cartera/step-1-bienvenida.png"
+                onPlay={() => {
+                  if (audioOn && audioRef.current && videoRef.current) {
+                    audioRef.current.currentTime = videoRef.current.currentTime;
+                    void audioRef.current.play().catch(() => undefined);
+                  }
+                }}
+                onPause={() => {
+                  audioRef.current?.pause();
+                }}
+                onSeeked={() => {
+                  if (audioRef.current && videoRef.current) {
+                    audioRef.current.currentTime = videoRef.current.currentTime;
+                  }
+                }}
               >
-                <source src="/mi-cartera/demo-mi-cartera.mp4" type="video/mp4" />
                 <source src="/mi-cartera/demo-mi-cartera.webm" type="video/webm" />
               </video>
+              <audio ref={audioRef} src="/mi-cartera/demo-mi-cartera-audio.mp3" loop preload="auto" />
             </div>
+
+            <button
+              type="button"
+              onClick={toggleAudio}
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all shadow-sm cursor-pointer ${
+                audioOn
+                  ? 'bg-emerald-600 text-white hover:bg-emerald-700'
+                  : 'bg-indigo-600 text-white hover:bg-indigo-700'
+              }`}
+            >
+              {audioOn ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
+              {audioOn ? 'Audio narrado activo (Silenciar)' : 'Activar explicación con audio'}
+            </button>
           </div>
 
           {/* Explicación y accesos rápidos */}
