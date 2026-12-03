@@ -402,11 +402,13 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
             </div>
           )}
 
-          <YoutubeEmbed
-            videoId={sistema.videoYoutubeId}
-            channelUrl={sistema.canalYoutubeUrl}
-            title={`Demostración y Canal de YouTube de ${sistema.nombre}`}
-          />
+          {!isMiCartera && (
+            <YoutubeEmbed
+              videoId={sistema.videoYoutubeId}
+              channelUrl={sistema.canalYoutubeUrl}
+              title={`Demostración y Canal de YouTube de ${sistema.nombre}`}
+            />
+          )}
         </section>
 
         {/* TABLA COMPARATIVA ESTRATÉGICA: FIXPOS PRO VS SAAS (SOLO TALLER) */}
