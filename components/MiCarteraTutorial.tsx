@@ -119,64 +119,78 @@ const STEPS: TutorialStep[] = [
   },
 ];
 
+function formatSec(sec: number): string {
+  if (!Number.isFinite(sec) || sec < 0) return '0:00';
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return `${m}:${String(s).padStart(2, '0')}`;
+}
+
 export default function MiCarteraTutorial({ downloadUrl }: { downloadUrl?: string }) {
   const [mode, setMode] = useState<'video' | 'steps'>('video');
   const [idx, setIdx] = useState(0);
   const [playing, setPlaying] = useState(false);
-  const [videoPlaying, setVideoPlaying] = useState(true);
-  const [audioOn, setAudioOn] = useState(false);
-  const [progress, setProgress] = useState(0);
+  const [videoPlaying, setVideoPlaying] = useState(false);
+  const [muted, setMuted] = useState(false);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const audioOnRef = useRef(false);
-  audioOnRef.current = audioOn;
-
-  const toggleAudio = () => {
-    const v = videoRef.current;
-    const a = audioRef.current;
-    if (!v || !a) return;
-    if (audioOn) {
-      a.pause();
-      setAudioOn(false);
-    } else {
-      a.muted = false;
-      a.volume = 1;
-      // Iniciar reproducción directamente dentro del evento de clic del usuario
-      v.currentTime = 0;
-      a.currentTime = 0;
-      const playPromise = a.play();
-      if (playPromise) {
-        playPromise.then(() => setAudioOn(true)).catch(() => setAudioOn(false));
-      } else {
-        setAudioOn(true);
-      }
-      void v.play().catch(() => undefined);
-      setVideoPlaying(true);
-    }
-  };
 
   const toggleVideoPlay = () => {
     const v = videoRef.current;
     const a = audioRef.current;
-    if (!v) return;
+    if (!v || !a) return;
     if (v.paused) {
-      void v.play().catch(() => undefined);
-      if (audioOnRef.current && a) {
+      if (v.duration && v.currentTime >= v.duration - 0.3) {
+        v.currentTime = 0;
+        a.currentTime = 0;
+      } else {
         a.currentTime = v.currentTime;
-        void a.play().catch(() => undefined);
       }
+      a.muted = muted;
+      a.volume = 1;
+      // Al dar Play, siempre arranca el audio automáticamente junto con el video
+      void a.play().catch(() => undefined);
+      void v.play().catch(() => undefined);
       setVideoPlaying(true);
     } else {
       v.pause();
-      a?.pause();
+      a.pause();
       setVideoPlaying(false);
     }
   };
 
+  const toggleMute = () => {
+    const a = audioRef.current;
+    const next = !muted;
+    setMuted(next);
+    if (a) {
+      a.muted = next;
+      if (!next && videoPlaying && a.paused && videoRef.current) {
+        a.currentTime = videoRef.current.currentTime;
+        void a.play().catch(() => undefined);
+      }
+    }
+  };
+
+  const handleSeek = (e: React.MouseEvent<HTMLDivElement>) => {
+    const v = videoRef.current;
+    const a = audioRef.current;
+    if (!v || !v.duration) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const frac = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    const nextTime = frac * v.duration;
+    v.currentTime = nextTime;
+    if (a) a.currentTime = nextTime;
+    setCurrentTime(nextTime);
+  };
+
   useEffect(() => {
     if (mode !== 'video') {
+      videoRef.current?.pause();
       audioRef.current?.pause();
-      setAudioOn(false);
+      setVideoPlaying(false);
     }
   }, [mode]);
 
@@ -230,7 +244,7 @@ export default function MiCarteraTutorial({ downloadUrl }: { downloadUrl?: strin
 
       {mode === 'video' ? (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          {/* Marco de celular con el VIDEO REAL de la app + audio narrado sincronizado */}
+          {/* Marco de celular con el VIDEO REAL de la app + audio automático al dar Play */}
           <div className="lg:col-span-5 flex flex-col items-center gap-3">
             <div className="w-full max-w-[310px] rounded-[36px] border-[8px] border-slate-900 bg-slate-950 shadow-2xl overflow-hidden relative">
               <div className="h-5 bg-slate-900 flex items-center justify-center">
@@ -240,33 +254,44 @@ export default function MiCarteraTutorial({ downloadUrl }: { downloadUrl?: strin
                 <video
                   ref={videoRef}
                   className="w-full h-auto block bg-slate-950 cursor-pointer"
-                  autoPlay
                   muted
-                  loop
                   playsInline
+                  preload="metadata"
                   poster="/mi-cartera/step-1-bienvenida.png"
                   onClick={toggleVideoPlay}
+                  onLoadedMetadata={() => {
+                    if (videoRef.current?.duration) setDuration(videoRef.current.duration);
+                  }}
                   onTimeUpdate={() => {
-                    const v = videoRef.current;
-                    if (v && v.duration) setProgress((v.currentTime / v.duration) * 100);
+                    if (videoRef.current) setCurrentTime(videoRef.current.currentTime);
+                  }}
+                  onEnded={() => {
+                    audioRef.current?.pause();
+                    setVideoPlaying(false);
                   }}
                 >
                   <source src="/mi-cartera/demo-mi-cartera.webm" type="video/webm" />
                 </video>
 
-                {!audioOn && (
+                {!videoPlaying && (
                   <button
                     type="button"
-                    onClick={toggleAudio}
-                    className="absolute bottom-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-600/95 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-lg backdrop-blur-sm whitespace-nowrap cursor-pointer"
+                    onClick={toggleVideoPlay}
+                    aria-label="Reproducir demostración con audio"
+                    className="absolute inset-0 flex flex-col items-center justify-center bg-slate-950/35 hover:bg-slate-950/45 transition-colors cursor-pointer"
                   >
-                    <Volume2 className="w-4 h-4" /> Escuchar narración
+                    <span className="w-16 h-16 rounded-full bg-indigo-600 text-white flex items-center justify-center shadow-2xl ring-4 ring-white/30">
+                      <Play className="w-7 h-7 ml-1" />
+                    </span>
+                    <span className="mt-3 px-3.5 py-1.5 rounded-full bg-slate-950/80 text-white text-xs font-bold">
+                      Ver video tutorial con audio
+                    </span>
                   </button>
                 )}
               </div>
 
-              {/* Controles unificados (Play/Pausa + Progreso + Volumen) */}
-              <div className="bg-slate-900 px-3 py-2.5 flex items-center gap-2.5 text-white">
+              {/* Controles unificados (Play/Pausa + Progreso clicable + Tiempo + Volumen) */}
+              <div className="bg-slate-900 px-3 py-2.5 flex items-center gap-2 text-white">
                 <button
                   type="button"
                   onClick={toggleVideoPlay}
@@ -275,35 +300,32 @@ export default function MiCarteraTutorial({ downloadUrl }: { downloadUrl?: strin
                 >
                   {videoPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
                 </button>
-                <div className="flex-1 h-1.5 bg-white/20 rounded-full overflow-hidden">
-                  <div className="h-full bg-indigo-400 transition-all duration-150" style={{ width: `${progress}%` }} />
+                <div
+                  onClick={handleSeek}
+                  className="flex-1 h-2 bg-white/20 rounded-full overflow-hidden cursor-pointer"
+                  title="Saltar a este punto"
+                >
+                  <div
+                    className="h-full bg-indigo-400 transition-all duration-150"
+                    style={{ width: `${duration > 0 ? (currentTime / duration) * 100 : 0}%` }}
+                  />
                 </div>
+                <span className="text-[10px] font-mono text-slate-300 shrink-0">
+                  {formatSec(currentTime)}/{formatSec(duration)}
+                </span>
                 <button
                   type="button"
-                  onClick={toggleAudio}
-                  aria-label={audioOn ? 'Silenciar' : 'Activar audio'}
+                  onClick={toggleMute}
+                  aria-label={muted ? 'Activar audio' : 'Silenciar'}
                   className={`p-1.5 rounded-lg cursor-pointer ${
-                    audioOn ? 'bg-emerald-500 text-white' : 'bg-white/10 hover:bg-white/20 text-white'
+                    !muted ? 'bg-emerald-500 text-white' : 'bg-white/10 hover:bg-white/20 text-white'
                   }`}
                 >
-                  {audioOn ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
+                  {!muted ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
                 </button>
               </div>
-              <audio ref={audioRef} src="/mi-cartera/demo-mi-cartera-audio.mp3" loop preload="auto" />
+              <audio ref={audioRef} src="/mi-cartera/demo-mi-cartera-audio.mp3" preload="auto" />
             </div>
-
-            <button
-              type="button"
-              onClick={toggleAudio}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all shadow-sm cursor-pointer ${
-                audioOn
-                  ? 'bg-emerald-600 text-white hover:bg-emerald-700'
-                  : 'bg-indigo-600 text-white hover:bg-indigo-700'
-              }`}
-            >
-              {audioOn ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
-              {audioOn ? 'Audio narrado activo (Silenciar)' : 'Activar explicación con audio'}
-            </button>
           </div>
 
           {/* Explicación y accesos rápidos */}
