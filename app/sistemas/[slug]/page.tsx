@@ -34,6 +34,7 @@ import DemoDownloadButton from '@/components/DemoDownloadButton';
 import HeaderDownloadButton from '@/components/HeaderDownloadButton';
 import Gym3DFeatureCards from '@/components/Gym3DFeatureCards';
 import FixPosVsSaasComparison from '@/components/FixPosVsSaasComparison';
+import MiCarteraTutorial from '@/components/MiCarteraTutorial';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 
@@ -78,6 +79,7 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
 
   const isTallerSystem = sistema.slug === 'sistema-gestion-tecnicos';
   const isGymSystem = sistema.slug === 'sistema-gestion-gimnasios';
+  const isMiCartera = sistema.slug === 'mi-cartera-prestamos-android';
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 antialiased selection:bg-indigo-500 selection:text-white flex flex-col justify-between">
@@ -122,6 +124,20 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
                 </span>
               </>
             )}
+
+            {isMiCartera && (
+              <>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  <WifiOff className="w-3.5 h-3.5" /> 100% Offline
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                  <ShieldCheck className="w-3.5 h-3.5" /> App Android (.apk)
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-purple-50 text-purple-700 border border-purple-200">
+                  <Lock className="w-3.5 h-3.5" /> 30 Días Gratis · Licencia Vitalicia
+                </span>
+              </>
+            )}
           </div>
 
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-1">
@@ -137,8 +153,20 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
                     downloadUrl={sistema.downloadUrl}
                     sistemaSlug={sistema.slug}
                     sistemaNombre={sistema.nombre}
-                    label={isTallerSystem ? "Descargar FixPOS Pro Demo" : "Descargar GymWeb Demo"}
-                    sublabel={isTallerSystem ? "Instalador Windows (.exe) · Prueba 7 Días" : "Instalador Windows (.zip) · Prueba 7 Días"}
+                    label={
+                      isTallerSystem
+                        ? "Descargar FixPOS Pro Demo"
+                        : isMiCartera
+                        ? "Descargar Mi cartera APK"
+                        : "Descargar GymWeb Demo"
+                    }
+                    sublabel={
+                      isTallerSystem
+                        ? "Instalador Windows (.exe) · Prueba 7 Días"
+                        : isMiCartera
+                        ? "App Android (.apk) · Prueba 30 Días Gratis"
+                        : "Instalador Windows (.zip) · Prueba 7 Días"
+                    }
                     color="indigo"
                   />
                 )}
@@ -207,6 +235,25 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
                   La gran ventaja es que <strong className="text-slate-900 font-semibold">todo viene listo para usar</strong>: no necesitas configurar servidores, instalar bases de datos ni realizar procesos técnicos complicados. Simplemente instalas el sistema, ingresas tu clave de prueba y comienzas a trabajar de inmediato.
                 </p>
               </>
+            ) : isMiCartera ? (
+              <>
+                <div className="p-4 sm:p-5 rounded-2xl bg-indigo-50/70 border border-indigo-200/80 space-y-2">
+                  <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">
+                    Prueba Mi cartera Gratis por 30 Días con todas sus funciones activas.
+                  </h3>
+                  <p className="text-slate-700 text-sm sm:text-base font-medium">
+                    Sin tarjeta de crédito, sin claves iniciales y conservando el 100% de tus clientes, préstamos, pagos y configuraciones al activar tu licencia vitalicia de $800.00 MXN (pago único).
+                  </p>
+                </div>
+
+                <p>
+                  Evalúa la aplicación directamente desde tu teléfono Android durante <strong className="text-slate-900 font-semibold">30 días completos totalmente gratis</strong>: registra tus préstamos a rédito con porcentaje modificable (10%, 8%, 15% o personalizado), cobra mensual o en 2 quincenas, elige entre 3 modalidades de mora diaria, envía comprobantes con tu logo por WhatsApp y revisa tus ganancias en gráficas de pastel.
+                </p>
+
+                <p>
+                  Funciona <strong className="text-slate-900 font-semibold">100% offline</strong> directamente en tu celular, sin rentas mensuales ni servidores externos, con PIN de privacidad, foto de INE/Pagaré y respaldos ZIP portables.
+                </p>
+              </>
             ) : (
               <>
                 <p>
@@ -233,7 +280,7 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-bold text-white bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 shadow-lg shadow-emerald-600/20 transition-all text-sm"
               >
                 <MessageSquare className="w-4 h-4" />
-                <span>Solicitar Prueba de 7 Días</span>
+                <span>{isMiCartera ? 'Activar o Consultar por WhatsApp' : 'Solicitar Prueba de 7 Días'}</span>
               </a>
               <a
                 href="#adquirir"
@@ -263,15 +310,19 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
           </>
         )}
 
-        {/* DEMOSTRACIÓN EN VIDEO Y CANAL OFICIAL */}
+        {/* DEMOSTRACIÓN Y TUTORIALES */}
         <section className="space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
               <Zap className="w-5 h-5 text-indigo-600" />
-              Demostraciones y Tutoriales en Video
+              {isMiCartera ? 'Demostración y Tutorial Interactivo Paso a Paso' : 'Demostraciones y Tutoriales en Video'}
             </h2>
-            <span className="text-xs text-slate-500">Canal Oficial de YouTube</span>
+            <span className="text-xs text-slate-500">
+              {isMiCartera ? 'Guía completa de instalación y uso' : 'Canal Oficial de YouTube'}
+            </span>
           </div>
+
+          {isMiCartera && <MiCarteraTutorial downloadUrl={sistema.downloadUrl} />}
 
           {isGymSystem && (
             <div className="max-w-4xl mx-auto rounded-2xl border border-indigo-200 bg-gradient-to-r from-indigo-50/90 via-sky-50/80 to-emerald-50/70 p-4 sm:p-5 shadow-sm">

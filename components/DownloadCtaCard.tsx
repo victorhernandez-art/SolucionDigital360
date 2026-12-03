@@ -36,8 +36,15 @@ export default function DownloadCtaCard({
 }: DownloadCtaCardProps) {
   const isGym = sistemaSlug?.includes('gimnasio') || sistemaNombre.toLowerCase().includes('gimnasio') || sistemaNombre.toLowerCase().includes('gym');
   const isCotizador = sistemaSlug?.includes('cotiza') || sistemaNombre.toLowerCase().includes('cotiza');
-  const baseCount = isGym ? 375 : (isCotizador ? 0 : 30);
-  const storageKey = isGym ? 'sd360_downloads_gym' : (isCotizador ? 'sd360_downloads_cotizador' : 'sd360_downloads_taller');
+  const isMiCartera = sistemaSlug === 'mi-cartera-prestamos-android' || sistemaNombre.toLowerCase().includes('mi cartera');
+  const baseCount = isGym ? 375 : (isCotizador || isMiCartera ? 0 : 30);
+  const storageKey = isGym
+    ? 'sd360_downloads_gym'
+    : isCotizador
+    ? 'sd360_downloads_cotizador'
+    : isMiCartera
+    ? 'sd360_downloads_micartera'
+    : 'sd360_downloads_taller';
 
   // Estado para el contador de descargas (inicia en baseCount o valor guardado)
   const [downloadCount, setDownloadCount] = useState<number>(baseCount);
@@ -54,7 +61,7 @@ export default function DownloadCtaCard({
           localStorage.removeItem(storageKey);
           localSavedVal = 0;
           setDownloadCount(0);
-        } else if (!isGym && !isCotizador && (parsed > 100 || isNaN(parsed) || parsed < 30)) {
+        } else if (!isGym && !isCotizador && !isMiCartera && (parsed > 100 || isNaN(parsed) || parsed < 30)) {
           // Limpiar caché vieja de 540 para FixPOS Pro e inicializar en la base oficial de 30
           localStorage.setItem(storageKey, '30');
           localSavedVal = 30;
@@ -160,6 +167,8 @@ export default function DownloadCtaCard({
   const whatsappPruebaMsg = encodeURIComponent(
     esGratis 
       ? `Hola, acabo de descargar el "${sistemaNombre}". Quisiera consultarles una duda / soporte sobre el sistema.`
+      : isMiCartera
+      ? `Hola, descargué "Mi cartera" (App Android) y quiero información para activar mi licencia vitalicia ($800.00 MXN pago único).`
       : `Hola, acabo de descargar el "${sistemaNombre}". Quisiera solicitar mi clave de prueba gratuita por 7 días para comenzar a evaluar el sistema en mi ${isGym ? 'gimnasio' : 'taller'}.`
   );
   const whatsappPruebaUrl = `https://wa.me/529611209361?text=${whatsappPruebaMsg}`;
@@ -252,16 +261,22 @@ export default function DownloadCtaCard({
               <h4 className="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight">
                 {isTallerSystem 
                   ? "Prueba FixPOS Pro Gratis por 7 Días con todas sus funciones habilitadas."
+                  : isMiCartera
+                  ? "Prueba Gratuita de 30 Días con Todas las Funciones Activas"
                   : "Prueba Gratuita de 7 Días con Todas las Funciones Activas"}
               </h4>
               <span className="text-xs font-bold text-blue-700 bg-blue-100/90 px-2.5 py-0.5 rounded-full border border-blue-200 font-mono flex items-center gap-1">
-                <Clock className="w-3.5 h-3.5" /> Acceso Total 7 Días
+                <Clock className="w-3.5 h-3.5" /> {isMiCartera ? 'Acceso Total 30 Días' : 'Acceso Total 7 Días'}
               </span>
             </div>
             <p className="text-slate-700 text-xs sm:text-sm leading-relaxed">
               {isTallerSystem ? (
                 <>
                   Sin tarjeta de crédito, sin compromisos y con la posibilidad de conservar todos tus registros al activar tu licencia definitiva. <strong className="text-slate-900 font-semibold">Puedes registrar órdenes reales, capturar clientes, probar el cobro en caja e imprimir tickets</strong> para comprobar con total tranquilidad que se adapta al 100% a tu taller antes de adquirir la licencia vitalicia.
+                </>
+              ) : isMiCartera ? (
+                <>
+                  Prueba la aplicación completa en tu celular Android durante <strong className="text-slate-900 font-semibold">30 días totalmente gratis</strong> sin ingresar clave ni tarjeta. <strong className="text-slate-900 font-semibold">Registra clientes, otorga préstamos a rédito (mensual o quincenal), cobra pagos, envía comprobantes con tu logo por WhatsApp y revisa tus ganancias en reportes PDF</strong> conservando el 100% de tus datos al activar tu licencia vitalicia de $800.00 MXN.
                 </>
               ) : (
                 <>
@@ -284,7 +299,9 @@ export default function DownloadCtaCard({
               className="flex-1 sm:flex-initial min-w-[220px] sm:min-w-[250px] min-h-[58px] inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl font-bold text-white bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 disabled:opacity-80 shadow-lg shadow-indigo-600/25 hover:shadow-indigo-600/35 transition-all text-sm sm:text-base group cursor-pointer text-center"
             >
               <Download className={`w-5 h-5 shrink-0 ${isDownloading ? 'animate-bounce' : 'group-hover:translate-y-0.5'} transition-transform`} />
-              <span className="leading-tight">{esGratis ? "Descargar Cotizador Gratis" : "Descargar Instalador"}</span>
+              <span className="leading-tight">
+                {esGratis ? "Descargar Cotizador Gratis" : isMiCartera ? "Descargar Mi cartera APK" : "Descargar Instalador"}
+              </span>
             </button>
           )}
 
@@ -319,7 +336,15 @@ export default function DownloadCtaCard({
             className="flex-1 sm:flex-initial min-w-[220px] sm:min-w-[250px] min-h-[58px] inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl font-bold text-white bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 shadow-lg shadow-emerald-600/25 hover:shadow-emerald-600/35 transition-all text-sm sm:text-base text-center"
           >
             <MessageSquare className="w-5 h-5 shrink-0" />
-            <span className="leading-tight">{esGratis ? "Soporte por WhatsApp" : (isTallerSystem ? "Solicitar Clave de Prueba" : "Solicitar Prueba o Demo")}</span>
+            <span className="leading-tight">
+              {esGratis
+                ? "Soporte por WhatsApp"
+                : isMiCartera
+                ? "Activar Licencia por WhatsApp"
+                : isTallerSystem
+                ? "Solicitar Clave de Prueba"
+                : "Solicitar Prueba o Demo"}
+            </span>
           </a>
         </div>
       </div>
