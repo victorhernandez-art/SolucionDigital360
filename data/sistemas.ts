@@ -190,6 +190,56 @@ export const sistemas: Sistema[] = [
     proximamente: false
   },
   {
+    slug: "mi-cartera-prestamos-android",
+    nombre: "Mi cartera — App Android de Control de Préstamos y Réditos",
+    precio: "$800.00 MXN",
+    etiquetaPrecio: "Licencia Vitalicia · 30 días gratis",
+    descripcionCorta: "Aplicación móvil Android 100% Offline para prestamistas y control de dinero a rédito. Porcentaje mensual modificable (10%, 8%, 15% o personalizado), cobro mensual/quincenal/semanal, 3 modalidades de mora diaria automática, comprobantes y estados de cuenta en imagen PNG con tu logo para WhatsApp, reportes PDF con gráficas, foto de INE/Pagaré, PIN de privacidad y respaldos ZIP.",
+    videoYoutubeId: "",
+    canalYoutubeUrl: "https://www.youtube.com/@Soluci%C3%B3nDigital360",
+    downloadUrl: "https://github.com/victorhernandez-art/mi-cartera/releases/download/v1.0.0/Mi-Cartera-v1.0.0.apk",
+    problemaQueResuelve: "Llevar el control de préstamos a rédito en libretas o notas del celular provoca olvidos de cobro, errores al calcular quincenas o días de atraso, discusiones con clientes por falta de comprobantes claros y pérdida total de registros si se daña el teléfono. Mi cartera resuelve esto directamente desde tu celular Android, 100% sin internet y sin rentas mensuales: calcula automáticamente capital, réditos y mora diaria según tu criterio, envía comprobantes profesionales con tu logotipo por WhatsApp, genera estados de cuenta en imagen y PDF, y protege toda tu información con PIN de privacidad y respaldos ZIP.",
+    funciones: [
+      "Módulo 1 — Préstamos a Rédito con Tasa Modificable: Porcentaje mensual base configurable (inicia en 10%, editable globalmente y en cada préstamo individual) con formas de cobro Mensual, Quincenal (2 pagos al mes), Semanal o Diario, tanto en modalidad de rédito periódico sobre saldo como en plazo fijo por cuotas.",
+      "Módulo 2 — 3 Modalidades de Mora por Atraso Configurables: Elige en Configuración el criterio que mejor se adapte a tu negocio: Interés diario sobre rédito vencido (interés sobre interés), Interés diario proporcional sobre capital pendiente, o Sin mora (solo cobrar el rédito atrasado).",
+      "Módulo 3 — Pagos Flexibles y Anulación Atómica: Registra abonos en modo Automático (primero mora y rédito, resto a capital), Solo rédito, Solo capital o Personalizado. Si cometes un error de captura, puedes anular un pago y los saldos se restauran automáticamente.",
+      "Módulo 4 — Comprobantes y Estados de Cuenta con tu Logo para WhatsApp: Genera tarjetas PNG profesionales del préstamo otorgado, recibo de pago individual y estado de cuenta consolidado del cliente con tu logotipo, dirección y teléfono, además de exportación en PDF y botón rápido de Recordatorio de cobro por WhatsApp.",
+      "Módulo 5 — Expediente de Clientes y Foto de INE / Pagaré: Directorio con filtros (Todos, Con saldo, Vencidos, Sin adeudo), avales/referencias y captura directa con cámara o galería de la foto del INE, pagaré o garantía dentro de cada préstamo.",
+      "Módulo 6 — Reportes Financieros con Gráficas de Pastel: Analiza tu cartera por periodo (Hoy, 7 días, Este mes, Mes anterior o personalizado) con gráficas visuales de Saldo al corriente vs. Mora y Ganancia en réditos vs. Capital recuperado, exportables a PDF y CSV/Excel.",
+      "Módulo 7 — Multi-cartera, PIN de Privacidad y Respaldos ZIP: Administra varias carteras desde un mismo celular, protege el acceso con PIN de 4 a 6 dígitos, exporta/restaura copias completas en archivo ZIP y recibe avisos de nuevas versiones desde GitHub Releases."
+    ],
+    requisitos: [
+      "Dispositivo: Teléfono o Tablet con Android 8.0 o superior.",
+      "Espacio libre: 40 MB disponibles para la app y su base de datos SQLite local.",
+      "Operación: 100% Offline (No requiere internet para registrar préstamos, pagos ni reportes; solo para enviar comprobantes por WhatsApp).",
+      "Instalación directa por archivo APK oficial firmado por Solución Digital 360."
+    ],
+    faq: [
+      {
+        pregunta: "¿Puedo probar Mi cartera antes de pagar?",
+        respuesta: "Sí. Al instalar el APK tienes 30 días de prueba totalmente gratis con todas las funciones activas. Si te gusta, la activas de por vida con un pago único de $800.00 MXN y conservas el 100% de tus clientes, préstamos, pagos y configuraciones sin perder nada."
+      },
+      {
+        pregunta: "¿Cómo instalo el archivo APK si Android muestra un aviso de seguridad?",
+        respuesta: "Es completamente normal en cualquier app descargada fuera de Play Store. Solo toca el archivo Mi-Cartera-v1.0.0.apk descargado, permite la instalación desde tu navegador (Chrome) si Android lo solicita, y si aparece el aviso de Play Protect toca 'Más detalles' → 'Instalar de todas formas'. El APK está firmado oficialmente por Solución Digital 360."
+      },
+      {
+        pregunta: "¿El costo de $800.00 MXN es pago único o mensualidad?",
+        respuesta: "Es un único pago definitivo por Licencia Permanente Vitalicia. No existen rentas mensuales, anualidades ni comisiones por cliente o préstamo."
+      },
+      {
+        pregunta: "¿Cómo se actualizan las nuevas versiones sin perder mis datos?",
+        respuesta: "Cuando haya una versión nueva disponible, la propia app te mostrará un aviso con el botón 'Actualizar'. Como todas las versiones están firmadas con la misma llave oficial de Solución Digital 360, se instala encima conservando intactos todos tus préstamos y clientes."
+      },
+      {
+        pregunta: "¿Qué pasa si cambio de teléfono?",
+        respuesta: "Entra a Más → Respaldos ZIP y guarda tu copia en WhatsApp o Google Drive. Al instalar Mi cartera en tu nuevo teléfono, restauras ese archivo ZIP y recuperas toda tu cartera en segundos."
+      }
+    ],
+    esGratis: false,
+    proximamente: false
+  },
+  {
     slug: "sistema-gestion-citas",
     nombre: "Sistema de Gestión de Citas y Agendamiento Online",
     precio: "$1,500.00 MXN",
