@@ -123,9 +123,13 @@ export default function MiCarteraTutorial({ downloadUrl }: { downloadUrl?: strin
   const [mode, setMode] = useState<'video' | 'steps'>('video');
   const [idx, setIdx] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const [videoPlaying, setVideoPlaying] = useState(true);
   const [audioOn, setAudioOn] = useState(false);
+  const [progress, setProgress] = useState(0);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const audioOnRef = useRef(false);
+  audioOnRef.current = audioOn;
 
   const toggleAudio = () => {
     const v = videoRef.current;
@@ -135,16 +139,37 @@ export default function MiCarteraTutorial({ downloadUrl }: { downloadUrl?: strin
       a.pause();
       setAudioOn(false);
     } else {
-      // Reinicia desde 0:00 si estaba cerca del final para escuchar la explicación completa desde el inicio
-      if (v.currentTime > 20 || v.paused) {
-        v.currentTime = 0;
-        a.currentTime = 0;
+      a.muted = false;
+      a.volume = 1;
+      // Iniciar reproducción directamente dentro del evento de clic del usuario
+      v.currentTime = 0;
+      a.currentTime = 0;
+      const playPromise = a.play();
+      if (playPromise) {
+        playPromise.then(() => setAudioOn(true)).catch(() => setAudioOn(false));
       } else {
-        a.currentTime = Math.min(v.currentTime, a.duration || v.currentTime);
+        setAudioOn(true);
       }
       void v.play().catch(() => undefined);
-      void a.play().catch(() => undefined);
-      setAudioOn(true);
+      setVideoPlaying(true);
+    }
+  };
+
+  const toggleVideoPlay = () => {
+    const v = videoRef.current;
+    const a = audioRef.current;
+    if (!v) return;
+    if (v.paused) {
+      void v.play().catch(() => undefined);
+      if (audioOnRef.current && a) {
+        a.currentTime = v.currentTime;
+        void a.play().catch(() => undefined);
+      }
+      setVideoPlaying(true);
+    } else {
+      v.pause();
+      a?.pause();
+      setVideoPlaying(false);
     }
   };
 
@@ -211,32 +236,59 @@ export default function MiCarteraTutorial({ downloadUrl }: { downloadUrl?: strin
               <div className="h-5 bg-slate-900 flex items-center justify-center">
                 <div className="w-16 h-1.5 rounded-full bg-slate-700" />
               </div>
-              <video
-                ref={videoRef}
-                className="w-full h-auto block bg-slate-950"
-                controls
-                autoPlay
-                muted
-                loop
-                playsInline
-                poster="/mi-cartera/step-1-bienvenida.png"
-                onPlay={() => {
-                  if (audioOn && audioRef.current && videoRef.current) {
-                    audioRef.current.currentTime = videoRef.current.currentTime;
-                    void audioRef.current.play().catch(() => undefined);
-                  }
-                }}
-                onPause={() => {
-                  audioRef.current?.pause();
-                }}
-                onSeeked={() => {
-                  if (audioRef.current && videoRef.current) {
-                    audioRef.current.currentTime = videoRef.current.currentTime;
-                  }
-                }}
-              >
-                <source src="/mi-cartera/demo-mi-cartera.webm" type="video/webm" />
-              </video>
+              <div className="relative">
+                <video
+                  ref={videoRef}
+                  className="w-full h-auto block bg-slate-950 cursor-pointer"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  poster="/mi-cartera/step-1-bienvenida.png"
+                  onClick={toggleVideoPlay}
+                  onTimeUpdate={() => {
+                    const v = videoRef.current;
+                    if (v && v.duration) setProgress((v.currentTime / v.duration) * 100);
+                  }}
+                >
+                  <source src="/mi-cartera/demo-mi-cartera.webm" type="video/webm" />
+                </video>
+
+                {!audioOn && (
+                  <button
+                    type="button"
+                    onClick={toggleAudio}
+                    className="absolute bottom-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-600/95 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-lg backdrop-blur-sm whitespace-nowrap cursor-pointer"
+                  >
+                    <Volume2 className="w-4 h-4" /> Escuchar narración
+                  </button>
+                )}
+              </div>
+
+              {/* Controles unificados (Play/Pausa + Progreso + Volumen) */}
+              <div className="bg-slate-900 px-3 py-2.5 flex items-center gap-2.5 text-white">
+                <button
+                  type="button"
+                  onClick={toggleVideoPlay}
+                  aria-label={videoPlaying ? 'Pausar' : 'Reproducir'}
+                  className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 cursor-pointer"
+                >
+                  {videoPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+                </button>
+                <div className="flex-1 h-1.5 bg-white/20 rounded-full overflow-hidden">
+                  <div className="h-full bg-indigo-400 transition-all duration-150" style={{ width: `${progress}%` }} />
+                </div>
+                <button
+                  type="button"
+                  onClick={toggleAudio}
+                  aria-label={audioOn ? 'Silenciar' : 'Activar audio'}
+                  className={`p-1.5 rounded-lg cursor-pointer ${
+                    audioOn ? 'bg-emerald-500 text-white' : 'bg-white/10 hover:bg-white/20 text-white'
+                  }`}
+                >
+                  {audioOn ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
+                </button>
+              </div>
               <audio ref={audioRef} src="/mi-cartera/demo-mi-cartera-audio.mp3" loop preload="auto" />
             </div>
 
