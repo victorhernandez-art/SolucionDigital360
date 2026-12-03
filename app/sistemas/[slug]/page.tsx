@@ -242,7 +242,7 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
                     Prueba Mi cartera Gratis por 30 Días con todas sus funciones activas.
                   </h3>
                   <p className="text-slate-700 text-sm sm:text-base font-medium">
-                    Sin tarjeta de crédito, sin claves iniciales y conservando el 100% de tus clientes, préstamos, pagos y configuraciones al activar tu licencia vitalicia de $800.00 MXN (pago único).
+                    Sin tarjeta de crédito, sin claves iniciales y conservando el 100% de tus clientes, préstamos, pagos y configuraciones al activar tu licencia vitalicia de $1,500.00 MXN (pago único).
                   </p>
                 </div>
 

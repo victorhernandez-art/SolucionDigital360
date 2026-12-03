@@ -113,7 +113,7 @@ const STEPS: TutorialStep[] = [
     bullets: [
       '3 modalidades de mora configurables según el criterio de cada prestamista.',
       'PIN de privacidad opcional (4 a 6 dígitos) y Respaldos ZIP portables.',
-      'Al terminar tus 30 días gratis, activas tu licencia vitalicia ($800.00 MXN pago único) sin perder ningún dato.',
+      'Al terminar tus 30 días gratis, activas tu licencia vitalicia ($1,500.00 MXN pago único) sin perder ningún dato.',
     ],
     image: '/mi-cartera/step-7-configuracion.png',
   },

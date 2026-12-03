@@ -192,7 +192,7 @@ export const sistemas: Sistema[] = [
   {
     slug: "mi-cartera-prestamos-android",
     nombre: "Mi cartera — App Android de Control de Préstamos y Réditos",
-    precio: "$800.00 MXN",
+    precio: "$1,500.00 MXN",
     etiquetaPrecio: "Licencia Vitalicia · 30 días gratis",
     descripcionCorta: "Aplicación móvil Android 100% Offline para prestamistas y control de dinero a rédito. Porcentaje mensual modificable (10%, 8%, 15% o personalizado), cobro mensual/quincenal/semanal, 3 modalidades de mora diaria automática, comprobantes y estados de cuenta en imagen PNG con tu logo para WhatsApp, reportes PDF con gráficas, foto de INE/Pagaré, PIN de privacidad y respaldos ZIP.",
     videoYoutubeId: "",
@@ -217,14 +217,14 @@ export const sistemas: Sistema[] = [
     faq: [
       {
         pregunta: "¿Puedo probar Mi cartera antes de pagar?",
-        respuesta: "Sí. Al instalar el APK tienes 30 días de prueba totalmente gratis con todas las funciones activas. Si te gusta, la activas de por vida con un pago único de $800.00 MXN y conservas el 100% de tus clientes, préstamos, pagos y configuraciones sin perder nada."
+        respuesta: "Sí. Al instalar el APK tienes 30 días de prueba totalmente gratis con todas las funciones activas. Si te gusta, la activas de por vida con un pago único de $1,500.00 MXN y conservas el 100% de tus clientes, préstamos, pagos y configuraciones sin perder nada."
       },
       {
         pregunta: "¿Cómo instalo el archivo APK si Android muestra un aviso de seguridad?",
         respuesta: "Es completamente normal en cualquier app descargada fuera de Play Store. Solo toca el archivo Mi-Cartera-v1.0.0.apk descargado, permite la instalación desde tu navegador (Chrome) si Android lo solicita, y si aparece el aviso de Play Protect toca 'Más detalles' → 'Instalar de todas formas'. El APK está firmado oficialmente por Solución Digital 360."
       },
       {
-        pregunta: "¿El costo de $800.00 MXN es pago único o mensualidad?",
+        pregunta: "¿El costo de $1,500.00 MXN es pago único o mensualidad?",
         respuesta: "Es un único pago definitivo por Licencia Permanente Vitalicia. No existen rentas mensuales, anualidades ni comisiones por cliente o préstamo."
       },
       {

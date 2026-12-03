@@ -168,7 +168,7 @@ export default function DownloadCtaCard({
     esGratis 
       ? `Hola, acabo de descargar el "${sistemaNombre}". Quisiera consultarles una duda / soporte sobre el sistema.`
       : isMiCartera
-      ? `Hola, descargué "Mi cartera" (App Android) y quiero información para activar mi licencia vitalicia ($800.00 MXN pago único).`
+      ? `Hola, descargué "Mi cartera" (App Android) y quiero información para activar mi licencia vitalicia ($1,500.00 MXN pago único).`
       : `Hola, acabo de descargar el "${sistemaNombre}". Quisiera solicitar mi clave de prueba gratuita por 7 días para comenzar a evaluar el sistema en mi ${isGym ? 'gimnasio' : 'taller'}.`
   );
   const whatsappPruebaUrl = `https://wa.me/529611209361?text=${whatsappPruebaMsg}`;
@@ -276,7 +276,7 @@ export default function DownloadCtaCard({
                 </>
               ) : isMiCartera ? (
                 <>
-                  Prueba la aplicación completa en tu celular Android durante <strong className="text-slate-900 font-semibold">30 días totalmente gratis</strong> sin ingresar clave ni tarjeta. <strong className="text-slate-900 font-semibold">Registra clientes, otorga préstamos a rédito (mensual o quincenal), cobra pagos, envía comprobantes con tu logo por WhatsApp y revisa tus ganancias en reportes PDF</strong> conservando el 100% de tus datos al activar tu licencia vitalicia de $800.00 MXN.
+                  Prueba la aplicación completa en tu celular Android durante <strong className="text-slate-900 font-semibold">30 días totalmente gratis</strong> sin ingresar clave ni tarjeta. <strong className="text-slate-900 font-semibold">Registra clientes, otorga préstamos a rédito (mensual o quincenal), cobra pagos, envía comprobantes con tu logo por WhatsApp y revisa tus ganancias en reportes PDF</strong> conservando el 100% de tus datos al activar tu licencia vitalicia de $1,500.00 MXN.
                 </>
               ) : (
                 <>
