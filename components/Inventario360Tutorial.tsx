@@ -31,7 +31,7 @@ const STEPS: TutorialStep[] = [
     tag: 'Descarga y Bienvenida',
     title: 'Instala el APK y configura tu negocio en 1 minuto',
     summary:
-      'Descarga inventario360-1.1.7.apk en tu celular Android, acepta la instalación oficial de Solución Digital 360 y crea tu primer negocio o explora con un Negocio DEMO que puedes eliminar cuando quieras.',
+      'Descarga inventario360-1.1.8.apk en tu celular Android, acepta la instalación oficial de Solución Digital 360 y crea tu primer negocio o explora con un Negocio DEMO que puedes eliminar cuando quieras.',
     bullets: [
       '100% gratuito, sin registro de cuentas, sin publicidad y sin rentas mensuales.',
       'Incluye botón "Explorar con un negocio DEMO" con productos y ventas de ejemplo, eliminable sin afectar tus datos reales.',
