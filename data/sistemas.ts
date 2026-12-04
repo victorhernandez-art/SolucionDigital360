@@ -194,7 +194,7 @@ export const sistemas: Sistema[] = [
     nombre: "Mi cartera — App Android de Control de Préstamos y Réditos",
     precio: "$1,500.00 MXN",
     etiquetaPrecio: "Licencia Vitalicia · 30 días gratis",
-    descripcionCorta: "Aplicación móvil Android 100% Offline para prestamistas y control de dinero a rédito. Porcentaje mensual modificable (10%, 8%, 15% o personalizado), cobro mensual/quincenal/semanal, 3 modalidades de mora diaria automática, comprobantes y estados de cuenta en imagen PNG con tu logo para WhatsApp, reportes PDF con gráficas, foto de INE/Pagaré, PIN de privacidad y respaldos ZIP.",
+    descripcionCorta: "Aplicación móvil Android 100% Offline para prestamistas y control de dinero a rédito. Porcentaje mensual modificable (10%, 8%, 15% o personalizado), cobro mensual/quincenal/semanal, 3 modalidades de mora diaria automática, comprobantes y estados de cuenta en imagen PNG con tu logo para WhatsApp, reportes PDF con gráficas, foto de INE/Pagaré, PIN de privacidad, respaldos ZIP y actualizaciones automáticas de mejora.",
     videoYoutubeId: "",
     canalYoutubeUrl: "https://www.youtube.com/@Soluci%C3%B3nDigital360",
     downloadUrl: "https://github.com/victorhernandez-art/mi-cartera/releases/download/v1.0.0/Mi-Cartera-v1.0.0.apk",
@@ -206,7 +206,8 @@ export const sistemas: Sistema[] = [
       "Módulo 4 — Comprobantes y Estados de Cuenta con tu Logo para WhatsApp: Genera tarjetas PNG profesionales del préstamo otorgado, recibo de pago individual y estado de cuenta consolidado del cliente con tu logotipo, dirección y teléfono, además de exportación en PDF y botón rápido de Recordatorio de cobro por WhatsApp.",
       "Módulo 5 — Expediente de Clientes y Foto de INE / Pagaré: Directorio con filtros (Todos, Con saldo, Vencidos, Sin adeudo), avales/referencias y captura directa con cámara o galería de la foto del INE, pagaré o garantía dentro de cada préstamo.",
       "Módulo 6 — Reportes Financieros con Gráficas de Pastel: Analiza tu cartera por periodo (Hoy, 7 días, Este mes, Mes anterior o personalizado) con gráficas visuales de Saldo al corriente vs. Mora y Ganancia en réditos vs. Capital recuperado, exportables a PDF y CSV/Excel.",
-      "Módulo 7 — Multi-cartera, PIN de Privacidad y Respaldos ZIP: Administra varias carteras desde un mismo celular, protege el acceso con PIN de 4 a 6 dígitos, exporta/restaura copias completas en archivo ZIP y recibe avisos de nuevas versiones desde GitHub Releases."
+      "Módulo 7 — Multi-cartera, PIN de Privacidad y Respaldos ZIP: Administra varias carteras desde un mismo celular, protege el acceso con PIN de 4 a 6 dígitos y exporta o restaura copias completas en archivo ZIP.",
+      "Módulo 8 — Actualizaciones Automáticas de Mejora: La app detecta automáticamente cuando publicamos nuevas funciones o mejoras y te muestra el botón 'Actualizar' dentro de la misma aplicación para instalar la nueva versión en 1 toque, sin perder tus clientes, préstamos ni licencia."
     ],
     requisitos: [
       "Dispositivo: Teléfono o Tablet con Android 8.0 o superior.",
@@ -228,8 +229,8 @@ export const sistemas: Sistema[] = [
         respuesta: "Es un único pago definitivo por Licencia Permanente Vitalicia. No existen rentas mensuales, anualidades ni comisiones por cliente o préstamo."
       },
       {
-        pregunta: "¿Cómo se actualizan las nuevas versiones sin perder mis datos?",
-        respuesta: "Cuando haya una versión nueva disponible, la propia app te mostrará un aviso con el botón 'Actualizar'. Como todas las versiones están firmadas con la misma llave oficial de Solución Digital 360, se instala encima conservando intactos todos tus préstamos y clientes."
+        pregunta: "¿Recibe actualizaciones automáticas de mejora sin perder mis datos?",
+        respuesta: "Sí. La app incluye actualizaciones automáticas de mejora: cada vez que publicamos nuevas funciones o mejoras, la propia aplicación te avisa con el botón 'Actualizar'. Como todas las versiones están firmadas con la misma llave oficial de Solución Digital 360, se instala encima conservando el 100% de tus clientes, préstamos, pagos y tu licencia vitalicia intactos."
       },
       {
         pregunta: "¿Qué pasa si cambio de teléfono?",
@@ -247,7 +248,7 @@ export const sistemas: Sistema[] = [
     descripcionCorta: "Aplicación móvil Android 100% Offline para controlar inventario, punto de venta rápido sin códigos (cuadrícula con fotos), escáner de barras/QR con pitido, ventas a crédito y abonos por dependencia/área, tickets y estados de cuenta en imagen PNG con logotipo y datos bancarios para WhatsApp, reportes PDF/Excel y respaldos portables.",
     videoYoutubeId: "",
     canalYoutubeUrl: "https://www.youtube.com/@Soluci%C3%B3nDigital360",
-    downloadUrl: "https://github.com/victorhernandez-art/inventario360/releases/download/v1.1.6/inventario360-1.1.6.apk",
+    downloadUrl: "https://github.com/victorhernandez-art/inventario360/releases/download/v1.1.7/inventario360-1.1.7.apk",
     problemaQueResuelve: "Llevar el inventario, las ventas del día y las cuentas fiadas en libretas provoca pérdidas de mercancía, errores al cobrar abonos, falta de comprobantes claros para el cliente y desorden al vender en escuelas, oficinas o mostrador. INVENTARIO 360 resuelve todo desde tu celular Android, 100% sin internet y sin mensualidades: vende con un toque desde su cuadrícula rápida o escáner, descuenta existencias automáticamente, manda tickets y estados de cuenta vistosos en imagen PNG por WhatsApp (con tu logo y datos bancarios para transferencia) y controla créditos hasta saldo $0.00.",
     funciones: [
       "Módulo 1 — Punto de Venta Rápido sin Códigos y Escáner con Pitido: Cuadrícula visual con foto, filtros por categoría y productos más vendidos primero para vender botanas, abarrotes o papelería en 1 toque; además de escáner de cámara (barras y QR propio) con pitido de confirmación y protección anti-duplicados.",
@@ -262,16 +263,16 @@ export const sistemas: Sistema[] = [
       "Dispositivo: Teléfono o Tablet con Android 7.0 (API 24) o superior.",
       "Espacio libre: 45 MB disponibles para la app y su base de datos SQLite local.",
       "Operación: 100% Offline (No requiere internet para vender, cobrar ni consultar inventario; solo para enviar comprobantes por WhatsApp o buscar actualizaciones).",
-      "APK oficial firmado por Solución Digital 360 (v1.1.6 · SHA-256: b7b6e864e91e1ed6eeac69416ede85971675825d444fa3f070d1af2104f117f2)."
+      "APK oficial firmado por Solución Digital 360 (v1.1.7 · SHA-256: bdb8cfc0e6ef14da0c0ae16bd905a41e97e606866a240a8e8a1dcb54206cfb53)."
     ],
     faq: [
       {
         pregunta: "¿INVENTARIO 360 es realmente gratuita y sin mensualidades?",
-        respuesta: "Sí. Esta versión oficial v1.1.6 es 100% gratuita, sin registro de cuentas, sin suscripciones y sin publicidad, desarrollada por Solución Digital 360 para impulsar a emprendedores y comerciantes."
+        respuesta: "Sí. Esta versión oficial v1.1.7 es 100% gratuita, sin registro de cuentas, sin suscripciones y sin publicidad, desarrollada por Solución Digital 360 para impulsar a emprendedores y comerciantes."
       },
       {
         pregunta: "¿Cómo instalo el archivo APK si Android muestra un aviso de seguridad?",
-        respuesta: "Es normal al instalar una app oficial descargada fuera de Play Store. Toca el archivo inventario360-1.1.6.apk descargado, permite instalar desde tu navegador (Chrome) si Android lo pide, y si aparece Play Protect elige 'Más detalles' → 'Instalar de todas formas'."
+        respuesta: "Es normal al instalar una app oficial descargada fuera de Play Store. Toca el archivo inventario360-1.1.7.apk descargado, permite instalar desde tu navegador (Chrome) si Android lo pide, y si aparece Play Protect elige 'Más detalles' → 'Instalar de todas formas'."
       },
       {
         pregunta: "¿Necesito pegar códigos de barras a todos mis productos?",
