@@ -20,7 +20,8 @@ import {
   CheckCircle2,
   PhoneCall,
   Download,
-  ExternalLink
+  ExternalLink,
+  RefreshCw
 } from 'lucide-react';
 import { sistemas, getSistemaBySlug } from '@/data/sistemas';
 import FaqAccordion from '@/components/FaqAccordion';
@@ -137,6 +138,9 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-purple-50 text-purple-700 border border-purple-200">
                   <Lock className="w-3.5 h-3.5" /> 30 Días Gratis · Licencia Vitalicia
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-sky-50 text-sky-700 border border-sky-200">
+                  <RefreshCw className="w-3.5 h-3.5" /> Actualizaciones Automáticas
                 </span>
               </>
             )}
@@ -286,7 +290,7 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
                 </p>
 
                 <p>
-                  Funciona <strong className="text-slate-900 font-semibold">100% offline</strong> directamente en tu celular, sin rentas mensuales ni servidores externos, con PIN de privacidad, foto de INE/Pagaré y respaldos ZIP portables.
+                  Funciona <strong className="text-slate-900 font-semibold">100% offline</strong> directamente en tu celular, sin rentas mensuales ni servidores externos, con PIN de privacidad, foto de INE/Pagaré, respaldos ZIP portables y <strong className="text-slate-900 font-semibold">actualizaciones automáticas de mejora</strong> que te avisan dentro de la propia app para actualizar en 1 toque conservando todos tus datos intactos.
                 </p>
               </>
             ) : (
