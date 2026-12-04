@@ -240,6 +240,56 @@ export const sistemas: Sistema[] = [
     proximamente: false
   },
   {
+    slug: "inventario-360-android",
+    nombre: "INVENTARIO 360 — App Android de Inventario, Ventas y Créditos",
+    precio: "Gratis",
+    etiquetaPrecio: "Descarga Gratuita · App Android",
+    descripcionCorta: "Aplicación móvil Android 100% Offline para controlar inventario, punto de venta rápido sin códigos (cuadrícula con fotos), escáner de barras/QR con pitido, ventas a crédito y abonos por dependencia/área, tickets y estados de cuenta en imagen PNG con logotipo y datos bancarios para WhatsApp, reportes PDF/Excel y respaldos portables.",
+    videoYoutubeId: "",
+    canalYoutubeUrl: "https://www.youtube.com/@Soluci%C3%B3nDigital360",
+    downloadUrl: "https://github.com/victorhernandez-art/inventario360/releases/download/v1.1.6/inventario360-1.1.6.apk",
+    problemaQueResuelve: "Llevar el inventario, las ventas del día y las cuentas fiadas en libretas provoca pérdidas de mercancía, errores al cobrar abonos, falta de comprobantes claros para el cliente y desorden al vender en escuelas, oficinas o mostrador. INVENTARIO 360 resuelve todo desde tu celular Android, 100% sin internet y sin mensualidades: vende con un toque desde su cuadrícula rápida o escáner, descuenta existencias automáticamente, manda tickets y estados de cuenta vistosos en imagen PNG por WhatsApp (con tu logo y datos bancarios para transferencia) y controla créditos hasta saldo $0.00.",
+    funciones: [
+      "Módulo 1 — Punto de Venta Rápido sin Códigos y Escáner con Pitido: Cuadrícula visual con foto, filtros por categoría y productos más vendidos primero para vender botanas, abarrotes o papelería en 1 toque; además de escáner de cámara (barras y QR propio) con pitido de confirmación y protección anti-duplicados.",
+      "Módulo 2 — Comprobantes Modernos en Imagen PNG para WhatsApp: Genera tickets muy legibles con tu logotipo, teléfono y datos bancarios para transferencia (Banco, Cuenta/Tarjeta/CLABE y Titular) que el cliente ve directo en su chat sin abrir archivos PDF, además de guardado en PDF.",
+      "Módulo 3 — Ventas a Crédito, Dependencias/Áreas y Abonos: Registra clientes por dependencia o área (escuelas, oficinas, departamentos), vende a crédito con o sin pago inicial, aplica abonos parciales automáticamente a las compras más antiguas hasta $0.00 y envía recibos de abono o estados de cuenta detallados en imagen PNG.",
+      "Módulo 4 — Control Real de Inventario y Alertas: Registra entradas, salidas, ajustes y devoluciones con historial inmutable, alertas automáticas de stock bajo, productos agotados y artículos sin movimiento.",
+      "Módulo 5 — Catálogo de Productos, Fotos y QR Propio: Alta rápida con fotografía desde cámara o galería, múltiples códigos de barras por producto, categorías y código QR propio descargable para etiquetar mercancía sin código de fábrica.",
+      "Módulo 6 — Reportes Ejecutivos PDF y Excel (CSV): Analiza ventas, ganancia bruta estimada con costo histórico, métodos de pago, crédito otorgado, abonos cobrados y valoración del inventario por Hoy, 7 días, Este mes o fechas personalizadas.",
+      "Módulo 7 — Multi-negocio, Modo DEMO, Respaldos y Actualizaciones: Administra varios negocios separados en el mismo teléfono, prueba con un negocio DEMO eliminable, crea respaldos completos (.i360bak) con fotos y recibe avisos automáticos de nuevas versiones desde GitHub Releases."
+    ],
+    requisitos: [
+      "Dispositivo: Teléfono o Tablet con Android 7.0 (API 24) o superior.",
+      "Espacio libre: 45 MB disponibles para la app y su base de datos SQLite local.",
+      "Operación: 100% Offline (No requiere internet para vender, cobrar ni consultar inventario; solo para enviar comprobantes por WhatsApp o buscar actualizaciones).",
+      "APK oficial firmado por Solución Digital 360 (v1.1.6 · SHA-256: b7b6e864e91e1ed6eeac69416ede85971675825d444fa3f070d1af2104f117f2)."
+    ],
+    faq: [
+      {
+        pregunta: "¿INVENTARIO 360 es realmente gratuita y sin mensualidades?",
+        respuesta: "Sí. Esta versión oficial v1.1.6 es 100% gratuita, sin registro de cuentas, sin suscripciones y sin publicidad, desarrollada por Solución Digital 360 para impulsar a emprendedores y comerciantes."
+      },
+      {
+        pregunta: "¿Cómo instalo el archivo APK si Android muestra un aviso de seguridad?",
+        respuesta: "Es normal al instalar una app oficial descargada fuera de Play Store. Toca el archivo inventario360-1.1.6.apk descargado, permite instalar desde tu navegador (Chrome) si Android lo pide, y si aparece Play Protect elige 'Más detalles' → 'Instalar de todas formas'."
+      },
+      {
+        pregunta: "¿Necesito pegar códigos de barras a todos mis productos?",
+        respuesta: "No. Puedes vender con un toque desde la cuadrícula de venta rápida filtrada por categorías, buscar por nombre, o imprimir el código QR propio que la app genera para cada producto."
+      },
+      {
+        pregunta: "¿Cómo funcionan las ventas a crédito y los abonos?",
+        respuesta: "Al cobrar eliges 'A crédito', filtras o buscas a tu cliente por dependencia/área y opcionalmente capturas un pago inicial. Después registras sus abonos parciales hasta dejar el saldo en $0.00 y le mandas su comprobante o estado de cuenta con productos en imagen PNG por WhatsApp."
+      },
+      {
+        pregunta: "¿Cómo se actualiza la app sin perder mis datos?",
+        respuesta: "La app revisa automáticamente si hay una nueva versión en GitHub Releases (y también puedes comprobarlo en Más → Acerca de → Buscar actualizaciones). Al actualizar encima sin desinstalar, conservas el 100% de tus negocios, productos, ventas y clientes."
+      }
+    ],
+    esGratis: true,
+    proximamente: false
+  },
+  {
     slug: "sistema-gestion-citas",
     nombre: "Sistema de Gestión de Citas y Agendamiento Online",
     precio: "$1,500.00 MXN",

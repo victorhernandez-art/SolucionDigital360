@@ -1,6 +1,13 @@
 # 📜 Historial de Cambios y Registro de Versiones (Changelog)
 ## Solución Digital 360 — Plataforma Web SaaS
 
+## 📌 Versión 1.5.16 — Diciembre 2026: Publicación de INVENTARIO 360 (App Android Gratuita) con Tutorial Interactivo y Video Real
+- **📱 Catálogo y Página de Detalle (`/sistemas/inventario-360-android`):**
+  - Se incorporó **INVENTARIO 360 — App Android de Inventario, Ventas y Créditos** en `data/sistemas.ts`, `app/sistemas/[slug]/page.tsx` y `components/DownloadCtaCard.tsx` con enlace directo al APK oficial `v1.1.6` en GitHub Releases (SHA-256 verificado) y contador de descargas dedicado (`inventario360_downloads`).
+- **🎬 Tutorial Interactivo con Video Real y 7 Capturas HD (`components/Inventario360Tutorial.tsx`):**
+  - Video real grabado en navegador con intro oficial, recorrido completo de los 7 módulos (incluyendo comprobante PNG real para WhatsApp y personalización de datos bancarios) y narración sincronizada 1:1 con voz `es-MX-JorgeNeural`.
+  - Modo paso a paso interactivo con 7 capturas HD reales en `public/inventario-360/`.
+
 ## 📌 Versión 1.5.15 — Diciembre 2026: Despliegue Automático (CI/CD) a DigitalOcean con GitHub Actions
 - **🤖 Automatización de Despliegue (`.github/workflows/deploy.yml`):**
   - Se creó el flujo de GitHub Actions que se conecta por SSH al Droplet de DigitalOcean en cada `git push origin main` (o ejecución manual `workflow_dispatch`), carga Node/NVM, actualiza dependencias solo si cambió `package-lock.json`, compila Next.js (`npm run build`) y reinicia `pm2 restart solucion360`.

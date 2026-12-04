@@ -35,6 +35,7 @@ import HeaderDownloadButton from '@/components/HeaderDownloadButton';
 import Gym3DFeatureCards from '@/components/Gym3DFeatureCards';
 import FixPosVsSaasComparison from '@/components/FixPosVsSaasComparison';
 import MiCarteraTutorial from '@/components/MiCarteraTutorial';
+import Inventario360Tutorial from '@/components/Inventario360Tutorial';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 
@@ -80,6 +81,7 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
   const isTallerSystem = sistema.slug === 'sistema-gestion-tecnicos';
   const isGymSystem = sistema.slug === 'sistema-gestion-gimnasios';
   const isMiCartera = sistema.slug === 'mi-cartera-prestamos-android';
+  const isInventario360 = sistema.slug === 'inventario-360-android';
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 antialiased selection:bg-indigo-500 selection:text-white flex flex-col justify-between">
@@ -138,6 +140,20 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
                 </span>
               </>
             )}
+
+            {isInventario360 && (
+              <>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  <WifiOff className="w-3.5 h-3.5" /> 100% Offline
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+                  <ShieldCheck className="w-3.5 h-3.5" /> App Android (.apk)
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                  <QrCode className="w-3.5 h-3.5" /> Ventas, Inventario y Créditos
+                </span>
+              </>
+            )}
           </div>
 
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-1">
@@ -193,8 +209,8 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
                   downloadUrl={sistema.downloadUrl}
                   sistemaSlug={sistema.slug}
                   sistemaNombre={sistema.nombre}
-                  label="Descargar Cotizador Gratis"
-                  sublabel="Instalador Windows (.exe) · 100% Sin Costo"
+                  label={isInventario360 ? "Descargar INVENTARIO 360 APK" : "Descargar Cotizador Gratis"}
+                  sublabel={isInventario360 ? "App Android (.apk) · 100% Gratis" : "Instalador Windows (.exe) · 100% Sin Costo"}
                 />
               </div>
             ) : null}
@@ -202,7 +218,26 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
 
           {/* Texto Informativo de Prueba Gratuita & Listo para Usar */}
           <div className="space-y-4 my-6 text-slate-700 text-base leading-relaxed max-w-4xl">
-            {sistema.esGratis ? (
+            {isInventario360 ? (
+              <>
+                <div className="p-4 sm:p-5 rounded-2xl bg-blue-50/70 border border-blue-200/80 space-y-2">
+                  <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">
+                    App Android 100% Gratuita y Sin Internet para tu Negocio.
+                  </h3>
+                  <p className="text-slate-700 text-sm sm:text-base font-medium">
+                    Sin suscripciones, sin registro de cuentas y sin publicidad. Descarga el APK oficial de Solución Digital 360 y comienza a vender y controlar tu inventario en menos de 1 minuto.
+                  </p>
+                </div>
+
+                <p>
+                  <strong className="text-slate-900 font-semibold">INVENTARIO 360</strong> está diseñada para comerciantes, tienditas, papelerías, botanas, abarrotes y vendedores en oficinas o escuelas: vende en un toque desde su <strong className="text-slate-900 font-semibold">cuadrícula rápida con fotos</strong> o con el escáner de cámara, descuenta existencias al instante, controla <strong className="text-slate-900 font-semibold">ventas a crédito y abonos por dependencia</strong> y comparte tickets y estados de cuenta en imagen PNG directamente por WhatsApp con tu logotipo y datos bancarios para transferencia.
+                </p>
+
+                <p>
+                  Funciona <strong className="text-slate-900 font-semibold">100% offline</strong> con base de datos SQLite local en tu teléfono, soporta múltiples negocios independientes, reportes PDF y Excel, respaldos portables y avisos automáticos de nuevas versiones.
+                </p>
+              </>
+            ) : sistema.esGratis ? (
               <>
                 <p>
                   <strong className="text-slate-900 font-semibold">{sistema.nombre}</strong> es un software profesional <strong className="text-slate-900 font-semibold">100% gratuito y sin costo</strong> desarrollado como un obsequio exclusivo por <strong className="text-slate-900 font-semibold">Solución Digital 360</strong> para ayudar a negocios, talleres y profesionales a formalizar sus presupuestos comerciales sin pagar costosas mensualidades.
@@ -315,14 +350,15 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
           <div className="flex items-center justify-between">
             <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
               <Zap className="w-5 h-5 text-indigo-600" />
-              {isMiCartera ? 'Demostración y Tutorial Interactivo Paso a Paso' : 'Demostraciones y Tutoriales en Video'}
+              {isMiCartera || isInventario360 ? 'Demostración y Tutorial Interactivo Paso a Paso' : 'Demostraciones y Tutoriales en Video'}
             </h2>
             <span className="text-xs text-slate-500">
-              {isMiCartera ? 'Guía completa de instalación y uso' : 'Canal Oficial de YouTube'}
+              {isMiCartera || isInventario360 ? 'Guía completa de instalación y uso' : 'Canal Oficial de YouTube'}
             </span>
           </div>
 
           {isMiCartera && <MiCarteraTutorial downloadUrl={sistema.downloadUrl} />}
+          {isInventario360 && <Inventario360Tutorial downloadUrl={sistema.downloadUrl} />}
 
           {isGymSystem && (
             <div className="max-w-4xl mx-auto rounded-2xl border border-indigo-200 bg-gradient-to-r from-indigo-50/90 via-sky-50/80 to-emerald-50/70 p-4 sm:p-5 shadow-sm">
@@ -402,7 +438,7 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
             </div>
           )}
 
-          {!isMiCartera && (
+          {!isMiCartera && !isInventario360 && (
             <YoutubeEmbed
               videoId={sistema.videoYoutubeId}
               channelUrl={sistema.canalYoutubeUrl}

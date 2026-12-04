@@ -156,7 +156,13 @@ Cualquier desarrollador o agente que retome el proyecto puede añadir un nuevo s
 
 ## 📝 Control de Modificaciones del Sistema (Changelog)
 
-### 📌 Versión 1.5.15 — Diciembre 2026 (Actualización Reciente)
+### 📌 Versión 1.5.16 — Diciembre 2026 (Actualización Reciente)
+- **📱 Nueva App Android en Catálogo: INVENTARIO 360 (`sistemas.ts`, `Inventario360Tutorial.tsx`, `app/sistemas/[slug]/page.tsx`):**
+  - Se publicó **INVENTARIO 360 — App Android de Inventario, Ventas y Créditos** (`/sistemas/inventario-360-android`) como descarga gratuita oficial (`v1.1.6`, SHA-256 verificado en GitHub Releases).
+  - Componente interactivo con **Video Real narrado en español (`es-MX-JorgeNeural`, 2 min 28 s)** y modo **Paso a Paso con 7 capturas HD reales**, mostrando comprobante PNG real para WhatsApp, cuadrícula de venta rápida, créditos por dependencia/abonos y datos bancarios.
+  - Contador de descargas dedicado (`inventario360_downloads` en `app/api/downloads/route.ts`).
+
+### 📌 Versión 1.5.15 — Diciembre 2026
 - **🤖 Despliegue Automático CI/CD a DigitalOcean (`.github/workflows/deploy.yml`):**
   - Automatización vía GitHub Actions por SSH en cada `git push` a `main`: carga NVM, compila Next.js y reinicia PM2 (`solucion360`) sin intervención manual en el servidor.
 

@@ -18,11 +18,19 @@ const INITIAL_COUNTS: Record<string, number> = {
   filmora_downloads: 195,
   yt_downloader_downloads: 245,
   techkit_downloads: 0,
+  micartera_downloads: 0,
+  inventario360_downloads: 0,
 };
 
 function getSystemKey(slugOrKey?: string | null): string {
   if (!slugOrKey) return 'taller_demo_downloads';
   const clean = slugOrKey.toLowerCase();
+  if (clean.includes('inventario-360') || clean.includes('inventario360')) {
+    return 'inventario360_downloads';
+  }
+  if (clean.includes('mi-cartera') || clean.includes('micartera')) {
+    return 'micartera_downloads';
+  }
   if (clean.includes('techkit') || clean.includes('wintoolbox')) {
     return 'techkit_downloads';
   }

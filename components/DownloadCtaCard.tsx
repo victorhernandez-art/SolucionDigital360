@@ -37,13 +37,16 @@ export default function DownloadCtaCard({
   const isGym = sistemaSlug?.includes('gimnasio') || sistemaNombre.toLowerCase().includes('gimnasio') || sistemaNombre.toLowerCase().includes('gym');
   const isCotizador = sistemaSlug?.includes('cotiza') || sistemaNombre.toLowerCase().includes('cotiza');
   const isMiCartera = sistemaSlug === 'mi-cartera-prestamos-android' || sistemaNombre.toLowerCase().includes('mi cartera');
-  const baseCount = isGym ? 375 : (isCotizador || isMiCartera ? 0 : 30);
+  const isInventario360 = sistemaSlug === 'inventario-360-android' || sistemaNombre.toLowerCase().includes('inventario 360');
+  const baseCount = isGym ? 375 : (isCotizador || isMiCartera || isInventario360 ? 0 : 30);
   const storageKey = isGym
     ? 'sd360_downloads_gym'
     : isCotizador
     ? 'sd360_downloads_cotizador'
     : isMiCartera
     ? 'sd360_downloads_micartera'
+    : isInventario360
+    ? 'sd360_downloads_inventario360'
     : 'sd360_downloads_taller';
 
   // Estado para el contador de descargas (inicia en baseCount o valor guardado)
@@ -61,7 +64,7 @@ export default function DownloadCtaCard({
           localStorage.removeItem(storageKey);
           localSavedVal = 0;
           setDownloadCount(0);
-        } else if (!isGym && !isCotizador && !isMiCartera && (parsed > 100 || isNaN(parsed) || parsed < 30)) {
+        } else if (!isGym && !isCotizador && !isMiCartera && !isInventario360 && (parsed > 100 || isNaN(parsed) || parsed < 30)) {
           // Limpiar caché vieja de 540 para FixPOS Pro e inicializar en la base oficial de 30
           localStorage.setItem(storageKey, '30');
           localSavedVal = 30;
@@ -245,14 +248,24 @@ export default function DownloadCtaCard({
           <div className="bg-blue-50/80 border border-blue-200 rounded-2xl p-5 text-left space-y-2 shadow-sm mt-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h4 className="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight">
-                Instalador Autónomo para Windows (Listo para Cotizar)
+                {isInventario360
+                  ? 'App Android Oficial (.apk) — Lista para Vender sin Internet'
+                  : 'Instalador Autónomo para Windows (Listo para Cotizar)'}
               </h4>
               <span className="text-xs font-bold text-blue-700 bg-blue-100/90 px-2.5 py-0.5 rounded-full border border-blue-200 font-mono flex items-center gap-1">
                 <Clock className="w-3.5 h-3.5" /> Uso Permanente e Ilimitado
               </span>
             </div>
             <p className="text-slate-700 text-xs sm:text-sm leading-relaxed">
-              Descarga el instalador directamente en tu equipo. Incluye motor PHP portable y base de datos SQLite integrada; no requiere XAMPP, MySQL ni configuraciones de servidor. <strong className="text-slate-900 font-semibold">Emite cotizaciones en PDF con tu logo, exporta a Excel (.xlsx) con fórmulas dinámicas, controla clientes y cotiza desde tu teléfono móvil mediante código QR.</strong>
+              {isInventario360 ? (
+                <>
+                  Descarga el archivo APK oficial firmado por Solución Digital 360 directamente en tu celular Android. <strong className="text-slate-900 font-semibold">Controla inventario, vende en 1 toque sin códigos, lleva créditos y abonos por dependencia, y comparte tickets y estados de cuenta en imagen PNG con tu logotipo y datos bancarios por WhatsApp.</strong>
+                </>
+              ) : (
+                <>
+                  Descarga el instalador directamente en tu equipo. Incluye motor PHP portable y base de datos SQLite integrada; no requiere XAMPP, MySQL ni configuraciones de servidor. <strong className="text-slate-900 font-semibold">Emite cotizaciones en PDF con tu logo, exporta a Excel (.xlsx) con fórmulas dinámicas, controla clientes y cotiza desde tu teléfono móvil mediante código QR.</strong>
+                </>
+              )}
             </p>
           </div>
         ) : (
@@ -300,7 +313,13 @@ export default function DownloadCtaCard({
             >
               <Download className={`w-5 h-5 shrink-0 ${isDownloading ? 'animate-bounce' : 'group-hover:translate-y-0.5'} transition-transform`} />
               <span className="leading-tight">
-                {esGratis ? "Descargar Cotizador Gratis" : isMiCartera ? "Descargar Mi cartera APK" : "Descargar Instalador"}
+                {isInventario360
+                  ? "Descargar INVENTARIO 360 APK"
+                  : esGratis
+                  ? "Descargar Cotizador Gratis"
+                  : isMiCartera
+                  ? "Descargar Mi cartera APK"
+                  : "Descargar Instalador"}
               </span>
             </button>
           )}
