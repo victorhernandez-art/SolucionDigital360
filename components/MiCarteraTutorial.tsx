@@ -31,7 +31,7 @@ const STEPS: TutorialStep[] = [
     tag: 'Descarga y Bienvenida',
     title: 'Instala el APK y configura tu cartera en 1 minuto',
     summary:
-      'Descarga Mi-Cartera-v1.0.0.apk en tu celular Android, acepta la instalación oficial de Solución Digital 360 y comienza tus 30 días gratis definiendo tu tasa mensual base (10% por defecto, modificable) o probando la Cartera Demo.',
+      'Descarga Mi-Cartera-v1.0.1.apk en tu celular Android, acepta la instalación oficial de Solución Digital 360 y comienza tus 30 días gratis definiendo tu tasa mensual base (10% por defecto, modificable) o probando la Cartera Demo.',
     bullets: [
       'Al abrir el APK descargado, permite instalar desde Chrome si Android lo solicita y toca "Instalar de todas formas".',
       'Captura tu nombre de cartera, moneda, porcentaje de rédito mensual base y frecuencia.',

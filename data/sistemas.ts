@@ -197,7 +197,7 @@ export const sistemas: Sistema[] = [
     descripcionCorta: "Aplicación móvil Android 100% Offline para prestamistas y control de dinero a rédito. Porcentaje mensual modificable (10%, 8%, 15% o personalizado), cobro mensual/quincenal/semanal, 3 modalidades de mora diaria automática, comprobantes y estados de cuenta en imagen PNG con tu logo para WhatsApp, reportes PDF con gráficas, foto de INE/Pagaré, PIN de privacidad, respaldos ZIP y actualizaciones automáticas de mejora.",
     videoYoutubeId: "",
     canalYoutubeUrl: "https://www.youtube.com/@Soluci%C3%B3nDigital360",
-    downloadUrl: "https://github.com/victorhernandez-art/mi-cartera/releases/download/v1.0.0/Mi-Cartera-v1.0.0.apk",
+    downloadUrl: "https://github.com/victorhernandez-art/mi-cartera/releases/download/v1.0.1/Mi-Cartera-v1.0.1.apk",
     problemaQueResuelve: "Llevar el control de préstamos a rédito en libretas o notas del celular provoca olvidos de cobro, errores al calcular quincenas o días de atraso, discusiones con clientes por falta de comprobantes claros y pérdida total de registros si se daña el teléfono. Mi cartera resuelve esto directamente desde tu celular Android, 100% sin internet y sin rentas mensuales: calcula automáticamente capital, réditos y mora diaria según tu criterio, envía comprobantes profesionales con tu logotipo por WhatsApp, genera estados de cuenta en imagen y PDF, y protege toda tu información con PIN de privacidad y respaldos ZIP.",
     funciones: [
       "Módulo 1 — Préstamos a Rédito con Tasa Modificable: Porcentaje mensual base configurable (inicia en 10%, editable globalmente y en cada préstamo individual) con formas de cobro Mensual, Quincenal (2 pagos al mes), Semanal o Diario, tanto en modalidad de rédito periódico sobre saldo como en plazo fijo por cuotas.",
@@ -213,7 +213,7 @@ export const sistemas: Sistema[] = [
       "Dispositivo: Teléfono o Tablet con Android 8.0 o superior.",
       "Espacio libre: 40 MB disponibles para la app y su base de datos SQLite local.",
       "Operación: 100% Offline (No requiere internet para registrar préstamos, pagos ni reportes; solo para enviar comprobantes por WhatsApp).",
-      "Instalación directa por archivo APK oficial firmado por Solución Digital 360."
+      "Instalación directa por archivo APK oficial firmado por Solución Digital 360 (v1.0.1 · SHA-256: 751cf9124873a031c6eabe856d73f9ca368d039273a4daba302bd6bf011eff27)."
     ],
     faq: [
       {
@@ -222,7 +222,7 @@ export const sistemas: Sistema[] = [
       },
       {
         pregunta: "¿Cómo instalo el archivo APK si Android muestra un aviso de seguridad?",
-        respuesta: "Es completamente normal en cualquier app descargada fuera de Play Store. Solo toca el archivo Mi-Cartera-v1.0.0.apk descargado, permite la instalación desde tu navegador (Chrome) si Android lo solicita, y si aparece el aviso de Play Protect toca 'Más detalles' → 'Instalar de todas formas'. El APK está firmado oficialmente por Solución Digital 360."
+        respuesta: "Es completamente normal en cualquier app descargada fuera de Play Store. Solo toca el archivo Mi-Cartera-v1.0.1.apk descargado, permite la instalación desde tu navegador (Chrome) si Android lo solicita, y si aparece el aviso de Play Protect toca 'Más detalles' → 'Instalar de todas formas'. El APK está firmado oficialmente por Solución Digital 360."
       },
       {
         pregunta: "¿El costo de $1,500.00 MXN es pago único o mensualidad?",
