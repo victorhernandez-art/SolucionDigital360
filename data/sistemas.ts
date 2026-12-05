@@ -248,7 +248,7 @@ export const sistemas: Sistema[] = [
     descripcionCorta: "Aplicación móvil Android 100% Offline para controlar inventario, punto de venta rápido sin códigos (cuadrícula con fotos), escáner de barras/QR con pitido, ventas a crédito y abonos por dependencia/área, tickets y estados de cuenta en imagen PNG con logotipo y datos bancarios para WhatsApp, reportes PDF/Excel y respaldos portables.",
     videoYoutubeId: "",
     canalYoutubeUrl: "https://www.youtube.com/@Soluci%C3%B3nDigital360",
-    downloadUrl: "https://github.com/victorhernandez-art/inventario360/releases/download/v1.1.9/inventario360-1.1.9.apk",
+    downloadUrl: "https://github.com/victorhernandez-art/inventario360/releases/download/v1.1.10/inventario360-1.1.10.apk",
     problemaQueResuelve: "Llevar el inventario, las ventas del día y las cuentas fiadas en libretas provoca pérdidas de mercancía, errores al cobrar abonos, falta de comprobantes claros para el cliente y desorden al vender en escuelas, oficinas o mostrador. INVENTARIO 360 resuelve todo desde tu celular Android, 100% sin internet y sin mensualidades: vende con un toque desde su cuadrícula rápida o escáner, descuenta existencias automáticamente, manda tickets y estados de cuenta vistosos en imagen PNG por WhatsApp (con tu logo y datos bancarios para transferencia) y controla créditos hasta saldo $0.00.",
     funciones: [
       "Módulo 1 — Punto de Venta Rápido sin Códigos y Escáner con Pitido: Cuadrícula visual con foto, filtros por categoría y productos más vendidos primero para vender botanas, abarrotes o papelería en 1 toque; además de escáner de cámara (barras y QR propio) con pitido de confirmación y protección anti-duplicados.",
@@ -263,16 +263,16 @@ export const sistemas: Sistema[] = [
       "Dispositivo: Teléfono o Tablet con Android 7.0 (API 24) o superior.",
       "Espacio libre: 45 MB disponibles para la app y su base de datos SQLite local.",
       "Operación: 100% Offline (No requiere internet para vender, cobrar ni consultar inventario; solo para enviar comprobantes por WhatsApp o buscar actualizaciones).",
-      "APK oficial firmado por Solución Digital 360 (v1.1.9 · SHA-256: 272c7cda2ab7b73d41505952446540fe238c430d587c9a29a21d20d4c22fb81f)."
+      "APK oficial firmado por Solución Digital 360 (v1.1.10 · SHA-256: c07d387d8431d4940c2922c8482e059831de6f5d5711504ae057294c20685fcc)."
     ],
     faq: [
       {
         pregunta: "¿INVENTARIO 360 es realmente gratuita y sin mensualidades?",
-        respuesta: "Sí. Esta versión oficial v1.1.9 es 100% gratuita, sin registro de cuentas, sin suscripciones y sin publicidad, desarrollada por Solución Digital 360 para impulsar a emprendedores y comerciantes."
+        respuesta: "Sí. Esta versión oficial v1.1.10 es 100% gratuita, sin registro de cuentas, sin suscripciones y sin publicidad, desarrollada por Solución Digital 360 para impulsar a emprendedores y comerciantes."
       },
       {
         pregunta: "¿Cómo instalo el archivo APK si Android muestra un aviso de seguridad?",
-        respuesta: "Es normal al instalar una app oficial descargada fuera de Play Store. Toca el archivo inventario360-1.1.9.apk descargado, permite instalar desde tu navegador (Chrome) si Android lo pide, y si aparece Play Protect elige 'Más detalles' → 'Instalar de todas formas'."
+        respuesta: "Es normal al instalar una app oficial descargada fuera de Play Store. Toca el archivo inventario360-1.1.10.apk descargado, permite instalar desde tu navegador (Chrome) si Android lo pide, y si aparece Play Protect elige 'Más detalles' → 'Instalar de todas formas'."
       },
       {
         pregunta: "¿Necesito pegar códigos de barras a todos mis productos?",
