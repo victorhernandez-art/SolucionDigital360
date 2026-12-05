@@ -141,7 +141,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
   }
 
-  let rows: InstallRecord[] = [];
+  const supabaseRows: InstallRecord[] = [];
   let source: 'supabase' | 'local' = 'local';
 
   if (supabase) {
@@ -151,7 +151,7 @@ export async function GET(request: NextRequest) {
         .select('app, install_id, version, platform, first_seen_at, last_seen_at, opens_count')
         .limit(10000);
       if (!error && Array.isArray(data)) {
-        rows = data as InstallRecord[];
+        supabaseRows.push(...(data as InstallRecord[]));
         source = 'supabase';
       }
     } catch {
@@ -159,9 +159,15 @@ export async function GET(request: NextRequest) {
     }
   }
 
-  if (source === 'local') {
-    rows = readLocal();
+  // Combinar registros de Supabase con cualquier respaldo local (evita que se oculten pings guardados en local)
+  const merged = new Map<string, InstallRecord>();
+  for (const r of [...readLocal(), ...supabaseRows]) {
+    if (r.app === 'testdiag') continue;
+    const k = `${r.app}::${r.install_id}`;
+    const prev = merged.get(k);
+    if (!prev || r.last_seen_at > prev.last_seen_at) merged.set(k, r);
   }
+  const rows = Array.from(merged.values());
 
   const nowMs = Date.now();
   const dayMs = 24 * 60 * 60 * 1000;
