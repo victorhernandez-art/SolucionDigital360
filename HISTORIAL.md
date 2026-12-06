@@ -1,6 +1,13 @@
 # 📜 Historial de Cambios y Registro de Versiones (Changelog)
 ## Solución Digital 360 — Plataforma Web SaaS
 
+## 📌 Versión 1.5.17 — Diciembre 2026: Actualización del Instalador Oficial de GymWeb a v2.6.7 y Ajuste Responsivo del Encabezado
+- **📦 Nuevo Instalador Oficial de GymWeb (`data/sistemas.ts`):**
+  - Se actualizó `downloadUrl` del release antiguo `v2.6.1` al nuevo release **`v2.6.7`**: `https://github.com/victorhernandez-art/sistema-gimnasio/releases/download/v2.6.7/Instalador_GymWeb_Windows_v2.6.zip` (`189.85 MB`, HTTP 200 OK verificado).
+- **✨ Actualización de Aviso de Versión y Encabezado (`app/sistemas/[slug]/page.tsx`):**
+  - Se actualizó la insignia y descripción del banner de GymWeb de `V.2.6.6` a **`V.2.6.7`** (incluyendo balance mensual, control de gastos y ganancia neta) y el subtítulo del botón superior.
+  - Se ajustó el breakpoint responsivo del encabezado (`xl:flex-row`) para evitar el recorte horizontal de la tarjeta de precio en pantallas medianas.
+
 ## 📌 Versión 1.5.16 — Diciembre 2026: Publicación de INVENTARIO 360 (App Android Gratuita) con Tutorial Interactivo y Video Real
 - **📱 Catálogo y Página de Detalle (`/sistemas/inventario-360-android`):**
   - Se incorporó **INVENTARIO 360 — App Android de Inventario, Ventas y Créditos** en `data/sistemas.ts`, `app/sistemas/[slug]/page.tsx` y `components/DownloadCtaCard.tsx` con enlace directo al APK oficial `v1.1.6` en GitHub Releases (SHA-256 verificado) y contador de descargas dedicado (`inventario360_downloads`).

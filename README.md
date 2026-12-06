@@ -156,7 +156,12 @@ Cualquier desarrollador o agente que retome el proyecto puede añadir un nuevo s
 
 ## 📝 Control de Modificaciones del Sistema (Changelog)
 
-### 📌 Versión 1.5.16 — Diciembre 2026 (Actualización Reciente)
+### 📌 Versión 1.5.17 — Diciembre 2026 (Actualización Reciente)
+- **📦 Instalador Oficial de GymWeb Actualizado a `v2.6.7` (`data/sistemas.ts` y `app/sistemas/[slug]/page.tsx`):**
+  - Enlace de descarga directa actualizado al release `v2.6.7` (`Instalador_GymWeb_Windows_v2.6.zip`, 189.85 MB) y banner de versión actualizado a **`V.2.6.7`** (balance mensual, gastos y ganancia neta).
+  - Ajuste responsivo del encabezado (`xl:flex-row`) para evitar recorte de la tarjeta de precio en pantallas medianas.
+
+### 📌 Versión 1.5.16 — Diciembre 2026
 - **📱 Nueva App Android en Catálogo: INVENTARIO 360 (`sistemas.ts`, `Inventario360Tutorial.tsx`, `app/sistemas/[slug]/page.tsx`):**
   - Se publicó **INVENTARIO 360 — App Android de Inventario, Ventas y Créditos** (`/sistemas/inventario-360-android`) como descarga gratuita oficial (`v1.1.6`, SHA-256 verificado en GitHub Releases).
   - Componente interactivo con **Video Real narrado en español (`es-MX-JorgeNeural`, 2 min 28 s)** y modo **Paso a Paso con 7 capturas HD reales**, mostrando comprobante PNG real para WhatsApp, cuadrícula de venta rápida, créditos por dependencia/abonos y datos bancarios.

@@ -160,8 +160,8 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
             )}
           </div>
 
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-1">
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight max-w-3xl">
+          <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-6 pb-1">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight min-w-0">
               {sistema.nombre}
             </h1>
 
@@ -185,7 +185,7 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
                         ? "Instalador Windows (.exe) · Prueba 7 Días"
                         : isMiCartera
                         ? "App Android (.apk) · Prueba 30 Días Gratis"
-                        : "Instalador Windows (.zip) · Prueba 7 Días"
+                        : "Instalador Windows (.zip) · v2.6.7 · Prueba 7 Días"
                     }
                     color="indigo"
                   />
@@ -428,14 +428,14 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
                       Nota Importante sobre la Versión Actual
                     </span>
                     <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300">
-                      Versión Actual: V.2.6.6
+                      Versión Actual: V.2.6.7
                     </span>
                     <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-200/80 text-slate-700">
                       Video Demo: V.2.5
                     </span>
                   </div>
                   <p>
-                    La demostración mostrada en este video fue grabada en la versión <strong className="text-slate-900 font-bold">V.2.5</strong>. Desde entonces, el sistema ha recibido constantes actualizaciones con muchas mejoras y nuevas herramientas; actualmente ya se encuentra en la versión <strong className="text-indigo-700 font-extrabold">V.2.6.6</strong> (incluyendo nuevo Dashboard con gráficas interactivas, lector de huella USB en modo continuo, renovación automática de membresías, descuentos / mes gratis y reportes Excel personalizables).
+                    La demostración mostrada en este video fue grabada en la versión <strong className="text-slate-900 font-bold">V.2.5</strong>. Desde entonces, el sistema ha recibido constantes actualizaciones con muchas mejoras y nuevas herramientas; actualmente ya se encuentra en la versión <strong className="text-indigo-700 font-extrabold">V.2.6.7</strong> (incluyendo balance mensual con control de gastos y ganancia neta, Dashboard con gráficas interactivas, lector de huella USB en modo continuo, renovación automática de membresías, descuentos / mes gratis y reportes Excel personalizables).
                   </p>
                 </div>
               </div>
