@@ -213,7 +213,7 @@ export const sistemas: Sistema[] = [
       "Dispositivo: Teléfono o Tablet con Android 8.0 o superior.",
       "Espacio libre: 40 MB disponibles para la app y su base de datos SQLite local.",
       "Operación: 100% Offline (No requiere internet para registrar préstamos, pagos ni reportes; solo para enviar comprobantes por WhatsApp).",
-      "Instalación directa por archivo APK oficial firmado por Solución Digital 360 (v1.0.1 · SHA-256: 01a89924e42b9b655ed266f61bc935be4f2e32d202f93e523629747a37322795)."
+      "Instalación directa por archivo APK oficial firmado por Solución Digital 360 (v1.0.1 · SHA-256: 751cf9124873a031c6eabe856d73f9ca368d039273a4daba302bd6bf011eff27)."
     ],
     faq: [
       {

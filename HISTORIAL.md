@@ -1,6 +1,10 @@
 # 📜 Historial de Cambios y Registro de Versiones (Changelog)
 ## Solución Digital 360 — Plataforma Web SaaS
 
+## 📌 Versión 1.5.18 — Diciembre 2026: Actualización de Precio de GymWeb a $2,000.00 MXN
+- **💰 Actualización de Tarifa en Catálogo, Detalle y FAQ (`data/sistemas.ts`):**
+  - Se actualizó el precio vigente de **GymWeb — Sistema de Control y Gestión de Gimnasios** de `$1,500.00 MXN` a **`$2,000.00 MXN`** (pago único, licencia vitalicia), reflejándose en la tarjeta del catálogo principal, encabezado del detalle, tarjeta CTA inferior y sección de preguntas frecuentes.
+
 ## 📌 Versión 1.5.17 — Diciembre 2026: Actualización del Instalador Oficial de GymWeb a v2.6.7 y Ajuste Responsivo del Encabezado
 - **📦 Nuevo Instalador Oficial de GymWeb (`data/sistemas.ts`):**
   - Se actualizó `downloadUrl` del release antiguo `v2.6.1` al nuevo release **`v2.6.7`**: `https://github.com/victorhernandez-art/sistema-gimnasio/releases/download/v2.6.7/Instalador_GymWeb_Windows_v2.6.zip` (`189.85 MB`, HTTP 200 OK verificado).

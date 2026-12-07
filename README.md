@@ -156,7 +156,11 @@ Cualquier desarrollador o agente que retome el proyecto puede añadir un nuevo s
 
 ## 📝 Control de Modificaciones del Sistema (Changelog)
 
-### 📌 Versión 1.5.17 — Diciembre 2026 (Actualización Reciente)
+### 📌 Versión 1.5.18 — Diciembre 2026 (Actualización Reciente)
+- **💰 Actualización de Precio de GymWeb (`data/sistemas.ts`):**
+  - Se actualizó el precio de licencia vitalicia de **GymWeb** de `$1,500.00 MXN` a **`$2,000.00 MXN`** en catálogo principal, detalle de producto, tarjeta CTA y preguntas frecuentes.
+
+### 📌 Versión 1.5.17 — Diciembre 2026
 - **📦 Instalador Oficial de GymWeb Actualizado a `v2.6.7` (`data/sistemas.ts` y `app/sistemas/[slug]/page.tsx`):**
   - Enlace de descarga directa actualizado al release `v2.6.7` (`Instalador_GymWeb_Windows_v2.6.zip`, 189.85 MB) y banner de versión actualizado a **`V.2.6.7`** (balance mensual, gastos y ganancia neta).
   - Ajuste responsivo del encabezado (`xl:flex-row`) para evitar recorte de la tarjeta de precio en pantallas medianas.
