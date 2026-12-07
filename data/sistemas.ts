@@ -83,7 +83,7 @@ export const sistemas: Sistema[] = [
   {
     slug: "sistema-gestion-gimnasios",
     nombre: "GymWeb — Sistema de Control y Gestión de Gimnasios",
-    precio: "$1,500.00 MXN",
+    precio: "$2,000.00 MXN",
     precioAnterior: "$3,500.00 MXN",
     etiquetaPrecio: "Solo por este mes",
     descripcionCorta: "Software empresarial 100% Offline para gestión de membresías, control de asistencias, POS estilo e-commerce, envío de tickets por WhatsApp, ventas a crédito con reporte individual por socio y configuración multi-país automática (20 países con moneda local y LADA). Licencia vitalicia, sin mensualidades.",
@@ -112,7 +112,7 @@ export const sistemas: Sistema[] = [
     faq: [
       {
         pregunta: "¿El pago de la licencia es único o tendré que pagar mensualidades?",
-        respuesta: "Es un pago único definitivo (Licencia Vitalicia) en precio especial de $1,500.00 MXN solo por este mes. No cobramos anualidades, mensualidades ni comisiones por transacción. El software funciona de manera permanente en tu equipo sin depender de servidores externos ni conexión a internet."
+        respuesta: "Es un pago único definitivo (Licencia Vitalicia) en precio especial de $2,000.00 MXN solo por este mes. No cobramos anualidades, mensualidades ni comisiones por transacción. El software funciona de manera permanente en tu equipo sin depender de servidores externos ni conexión a internet."
       },
       {
         pregunta: "¿Cómo funciona la configuración de país, moneda y LADA para WhatsApp?",
@@ -213,7 +213,7 @@ export const sistemas: Sistema[] = [
       "Dispositivo: Teléfono o Tablet con Android 8.0 o superior.",
       "Espacio libre: 40 MB disponibles para la app y su base de datos SQLite local.",
       "Operación: 100% Offline (No requiere internet para registrar préstamos, pagos ni reportes; solo para enviar comprobantes por WhatsApp).",
-      "Instalación directa por archivo APK oficial firmado por Solución Digital 360 (v1.0.1 · SHA-256: 751cf9124873a031c6eabe856d73f9ca368d039273a4daba302bd6bf011eff27)."
+      "Instalación directa por archivo APK oficial firmado por Solución Digital 360 (v1.0.1 · SHA-256: 01a89924e42b9b655ed266f61bc935be4f2e32d202f93e523629747a37322795)."
     ],
     faq: [
       {
