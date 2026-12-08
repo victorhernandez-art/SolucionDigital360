@@ -12,6 +12,7 @@ import {
   Building2,
   StickyNote,
   AlertTriangle,
+  KeyRound,
 } from 'lucide-react';
 
 export interface GymCloudRecord {
@@ -53,6 +54,7 @@ interface GymCloudPanelProps {
   data: GymCloudResponse | null;
   adminKey: string;
   onRefresh: () => Promise<void>;
+  onOpenLicense?: (gym: { gymNombre: string; pcId: string }) => void;
 }
 
 function formatBytes(bytes: number | null): string {
@@ -90,7 +92,7 @@ function formatDateTime(iso: string | null): string {
   });
 }
 
-export default function GymCloudPanel({ data, adminKey, onRefresh }: GymCloudPanelProps) {
+export default function GymCloudPanel({ data, adminKey, onRefresh, onOpenLicense }: GymCloudPanelProps) {
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState<'todos' | 'activo' | 'gracia' | 'pausado'>('todos');
   const [busyKey, setBusyKey] = useState<string | null>(null);
@@ -490,6 +492,25 @@ export default function GymCloudPanel({ data, adminKey, onRefresh }: GymCloudPan
                           <CalendarPlus className="w-3.5 h-3.5" />
                           <span>{isAdding30 ? 'Guardando...' : '+30 días'}</span>
                         </button>
+
+                        {/* Botón 🔑 Licencia: abre Licencias GYMPRO con datos prellenados */}
+                        {onOpenLicense && (
+                          <button
+                            type="button"
+                            disabled={isBusy}
+                            onClick={() =>
+                              onOpenLicense({
+                                gymNombre: g.gym_nombre || '',
+                                pcId: g.pc_id,
+                              })
+                            }
+                            title="Generar licencia o módulo para este gimnasio"
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold transition-colors cursor-pointer disabled:opacity-50"
+                          >
+                            <KeyRound className="w-3.5 h-3.5 text-amber-600" />
+                            <span>Licencia</span>
+                          </button>
+                        )}
                       </div>
                     </td>
                   </tr>

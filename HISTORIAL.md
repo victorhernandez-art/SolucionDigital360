@@ -1,6 +1,16 @@
 # 📜 Historial de Cambios y Registro de Versiones (Changelog)
 ## Solución Digital 360 — Plataforma Web SaaS
 
+## 📌 Versión 1.5.23 — Diciembre 2026: Generador Oficial de Licencias GYMPRO en `/admin/metricas`
+- **🔑 Nuevo Backend Seguro de Licencias (`app/api/gym-licenses/route.ts`):**
+  - Protegido con la sesión de administrador (`METRICS_ADMIN_KEY`), sin exponer secretos en el navegador.
+  - **Licencia Vitalicia (`GYM-XXXX-XXXX-XXXX-XXXX`):** Limpieza automática del Hardware PC ID (`A-Z0-9` en mayúsculas) y firma exacta `HMAC-SHA256`.
+  - **Módulo Adicional (`GYMMOD1.<payload_b64url>.<firma_b64url>`):** Firma `RSASSA-PKCS1-v1_5` con `SHA-256` sobre el JSON oficial (`pc`, `module`, `edition`, y `exp` opcional según vigencia), soportando llave privada RSA en formato `.xml` (`<RSAKeyValue>`) cargada en el formulario o guardada en variable de entorno (`GYMPRO_RSA_PRIVATE_KEY_XML`).
+  - Historial persistente de licencias generadas para control de ventas (Supabase `gym_licenses_history` con respaldo local automático en `data/gym_licenses_history.json`).
+- **🖥️ Nueva Sección `Licencias GYMPRO` y Conexión con `GYMPRO Nube` (`components/GymLicensesPanel.tsx`, `components/GymCloudPanel.tsx`, `app/admin/metricas/page.tsx`):**
+  - Formulario con 2 pestañas (*Licencia Vitalicia* y *Módulo Adicional*), botones **Copiar Clave** y **Copiar mensaje para WhatsApp** con instrucciones breves, e historial buscable.
+  - Botón rápido `Licencia` en cada fila de **GYMPRO Nube** que cambia a `Licencias GYMPRO` rellenando automáticamente el Nombre del Gimnasio y el Hardware PC ID.
+
 ## 📌 Versión 1.5.22 — Diciembre 2026: Dashboard Rediseñado en `/admin/metricas` + Panel GYMPRO Respaldos en la Nube ($100/mes)
 - **☁️ Nueva API Segura Server-Side (`app/api/gym-cloud/route.ts`):**
   - Conexión exclusiva desde servidor con `SUPABASE_SERVICE_ROLE_KEY` (sin exponer la llave secreta al navegador) hacia `public.gym_cloud_subscriptions`, protegida con `METRICS_ADMIN_KEY`.

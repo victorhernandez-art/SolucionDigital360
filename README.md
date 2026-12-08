@@ -156,7 +156,12 @@ Cualquier desarrollador o agente que retome el proyecto puede añadir un nuevo s
 
 ## 📝 Control de Modificaciones del Sistema (Changelog)
 
-### 📌 Versión 1.5.22 — Diciembre 2026 (Actualización Reciente)
+### 📌 Versión 1.5.23 — Diciembre 2026 (Actualización Reciente)
+- **🔑 Generador de Licencias GYMPRO en `/admin/metricas` (`app/api/gym-licenses/route.ts`, `components/GymLicensesPanel.tsx`, `components/GymCloudPanel.tsx`):**
+  - Nueva sección **Licencias GYMPRO** con 2 pestañas: **Licencia Vitalicia** (`HMAC-SHA256` en backend) y **Módulo Adicional** (`GYMMOD1` firmado con `RSASSA-PKCS1-v1_5` SHA-256 desde llave RSA `.xml` local o variable de entorno del servidor).
+  - Copia rápida de clave y mensaje listo para WhatsApp, historial de licencias generadas y botón `Licencia` en cada fila de **GYMPRO Nube** con autorrelleno de Gimnasio y PC ID.
+
+### 📌 Versión 1.5.22 — Diciembre 2026
 - **📊 Dashboard `/admin/metricas` + Control de Respaldos en la Nube de GYMPRO (`app/api/gym-cloud/route.ts`, `components/GymCloudPanel.tsx`, `app/admin/metricas/page.tsx`):**
   - Nueva API server-side conectada a `public.gym_cloud_subscriptions` en Supabase (sin exponer la `service_role` key en el cliente) con acciones de interruptor `Activar / Pausar`, botón `+30 días` inteligente y notas.
   - Rediseño del panel en formato dashboard con barra lateral/pestañas, buscadores, filtros y vista compacta para **INVENTARIO 360** y **GYMPRO (Windows) — Control de Respaldos en la Nube ($100/mes)**.

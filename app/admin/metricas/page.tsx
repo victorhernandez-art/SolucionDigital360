@@ -8,6 +8,7 @@ import {
   CheckCircle2,
   Cloud,
   Database,
+  KeyRound,
   LayoutDashboard,
   Lock,
   LogOut,
@@ -20,6 +21,7 @@ import {
   ChevronRight,
 } from 'lucide-react';
 import GymCloudPanel, { GymCloudResponse } from '@/components/GymCloudPanel';
+import GymLicensesPanel, { LicensePrefill } from '@/components/GymLicensesPanel';
 
 interface DeviceRow {
   install_id: string;
@@ -69,10 +71,20 @@ export default function AdminMetricasPage() {
   const [busyId, setBusyId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  // Navegación compacta tipo Dashboard: 'resumen' | 'gym-cloud' | 'app:<slug>'
+  // Navegación compacta tipo Dashboard: 'resumen' | 'gym-cloud' | 'gym-licenses' | 'app:<slug>'
   const [activeTab, setActiveTab] = useState<string>('resumen');
+  const [licensePrefill, setLicensePrefill] = useState<LicensePrefill | null>(null);
   const [deviceSearch, setDeviceSearch] = useState('');
   const [deviceFilter, setDeviceFilter] = useState<'todos' | 'activo' | 'bloqueado'>('todos');
+
+  const handleOpenLicenseFromCloud = (gym: { gymNombre: string; pcId: string }) => {
+    setLicensePrefill({
+      gymNombre: gym.gymNombre,
+      pcId: gym.pcId,
+      nonce: Date.now(),
+    });
+    setActiveTab('gym-licenses');
+  };
 
   const loadAll = async (secret: string) => {
     setLoading(true);
@@ -249,6 +261,8 @@ export default function AdminMetricasPage() {
       ? 'Resumen General'
       : activeTab === 'gym-cloud'
       ? 'GYMPRO Nube ($100/mes)'
+      : activeTab === 'gym-licenses'
+      ? 'Licencias GYMPRO'
       : selectedApp
       ? APP_NAMES[selectedApp.app] ?? selectedApp.app
       : 'Panel de Control';
@@ -302,6 +316,21 @@ export default function AdminMetricasPage() {
               </span>
               <span className="px-2 py-0.5 rounded-md text-[11px] font-mono bg-slate-800 text-slate-200">
                 {gymKpis.total}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setActiveTab('gym-licenses')}
+              className={`w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-sm font-bold transition-colors cursor-pointer ${
+                activeTab === 'gym-licenses'
+                  ? 'bg-indigo-600 text-white shadow-sm'
+                  : 'text-slate-300 hover:bg-slate-900 hover:text-white'
+              }`}
+            >
+              <span className="flex items-center gap-2.5 truncate">
+                <KeyRound className="w-4 h-4 shrink-0 text-amber-400" />
+                <span className="truncate">Licencias GYMPRO</span>
               </span>
             </button>
 
@@ -432,6 +461,17 @@ export default function AdminMetricasPage() {
               }`}
             >
               GYMPRO Nube ({gymKpis.total})
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('gym-licenses')}
+              className={`shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold ${
+                activeTab === 'gym-licenses'
+                  ? 'bg-indigo-600 text-white'
+                  : 'bg-slate-100 text-slate-700'
+              }`}
+            >
+              Licencias GYMPRO
             </button>
             {apps.map((app) => {
               const tabKey = `app:${app.app}`;
@@ -573,6 +613,7 @@ export default function AdminMetricasPage() {
                 data={gymCloud}
                 adminKey={key}
                 onRefresh={() => loadAll(key)}
+                onOpenLicense={handleOpenLicenseFromCloud}
               />
             </div>
           )}
@@ -583,7 +624,13 @@ export default function AdminMetricasPage() {
               data={gymCloud}
               adminKey={key}
               onRefresh={() => loadAll(key)}
+              onOpenLicense={handleOpenLicenseFromCloud}
             />
+          )}
+
+          {/* VISTA 3: LICENCIAS GYMPRO */}
+          {activeTab === 'gym-licenses' && (
+            <GymLicensesPanel adminKey={key} prefill={licensePrefill} />
           )}
 
           {/* VISTA 3: DETALLE DE APP ESPECÍFICA (INVENTARIO 360, Mi Cartera, etc.) */}
