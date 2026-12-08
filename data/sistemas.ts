@@ -89,7 +89,7 @@ export const sistemas: Sistema[] = [
     descripcionCorta: "Evita que entren socios sin pagar: control con lector de huella USB, cobros y tickets por WhatsApp en 1 clic, corte de caja diario sin fugas y soporte para 20 países. Úsalo GRATIS hasta 20 socios sin fecha límite o adquiere tu Licencia Vitalicia ($2,000 MXN pago único, 100% offline).",
     videoYoutubeId: "bkRAztASgNY",
     canalYoutubeUrl: "https://www.youtube.com/@Soluci%C3%B3nDigital360",
-    downloadUrl: "https://github.com/victorhernandez-art/sistema-gimnasio/releases/download/v2.6.7/Instalador_GymWeb_Windows_v2.6.zip",
+    downloadUrl: "https://github.com/victorhernandez-art/sistema-gimnasio/releases/download/v2.6.8/Instalador_GymWeb_Windows_v2.6.8.zip",
     problemaQueResuelve: "Muchos gimnasios pierden miles de pesos al mes por socios que entrenan con la mensualidad vencida, cuentas en libreta y dinero que no cuadra al final del turno. GymWeb resuelve eso sin cobrarte rentas mensuales y sin depender de internet: controla entradas con lector de huella USB, envía cobros y comprobantes por WhatsApp en 1 clic y cuadra tu caja diaria con usuarios separados para dueño y recepción.",
     funciones: [
       "Módulo 1 — Control de Entradas con Lector de Huella USB: Cada socio registra su entrada poniendo su dedo en el lector USB (o con código/búsqueda). Al instante te indica en pantalla si está al corriente o vencido, evitando que entren socios sin pagar.",

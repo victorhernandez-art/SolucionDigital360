@@ -156,7 +156,11 @@ Cualquier desarrollador o agente que retome el proyecto puede añadir un nuevo s
 
 ## 📝 Control de Modificaciones del Sistema (Changelog)
 
-### 📌 Versión 1.5.23 — Diciembre 2026 (Actualización Reciente)
+### 📌 Versión 1.5.24 — Diciembre 2026 (Actualización Reciente)
+- **📦 Instalador Oficial de GymWeb Actualizado a `v2.6.8` (`data/sistemas.ts`, `app/sistemas/[slug]/page.tsx`):**
+  - Todos los botones de descarga y badges de versión en `/sistemas/sistema-gestion-gimnasios` ahora apuntan al release **`v2.6.8`** (`Instalador_GymWeb_Windows_v2.6.8.zip`, 206.55 MB, SHA-256 verificado).
+
+### 📌 Versión 1.5.23 — Diciembre 2026
 - **🔑 Generador de Licencias GYMPRO en `/admin/metricas` (`app/api/gym-licenses/route.ts`, `components/GymLicensesPanel.tsx`, `components/GymCloudPanel.tsx`):**
   - Nueva sección **Licencias GYMPRO** con 2 pestañas: **Licencia Vitalicia** (`HMAC-SHA256` en backend) y **Módulo Adicional** (`GYMMOD1` firmado con `RSASSA-PKCS1-v1_5` SHA-256 desde llave RSA `.xml` local o variable de entorno del servidor).
   - Copia rápida de clave y mensaje listo para WhatsApp, historial de licencias generadas y botón `Licencia` en cada fila de **GYMPRO Nube** con autorrelleno de Gimnasio y PC ID.

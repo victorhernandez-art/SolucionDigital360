@@ -1,6 +1,11 @@
 # 📜 Historial de Cambios y Registro de Versiones (Changelog)
 ## Solución Digital 360 — Plataforma Web SaaS
 
+## 📌 Versión 1.5.24 — Diciembre 2026: Actualización del Instalador Oficial de GymWeb a v2.6.8
+- **📦 Nuevo Instalador Oficial de GymWeb (`data/sistemas.ts` y `app/sistemas/[slug]/page.tsx`):**
+  - Actualizado `downloadUrl` al nuevo release **`v2.6.8`**: `https://github.com/victorhernandez-art/sistema-gimnasio/releases/download/v2.6.8/Instalador_GymWeb_Windows_v2.6.8.zip` (`206.55 MB`, SHA-256 `a9a962b0cf595d2ecf0f994e30914fe00463e0657f5f3aceea31ef2390603de2`, HTTP 200 OK verificado).
+  - Actualizadas todas las insignias y etiquetas de versión de GymWeb de `v2.6.7` a **`v2.6.8`** (encabezado, botón superior, tarjeta de Plan Gratis y bloque CTA inferior).
+
 ## 📌 Versión 1.5.23 — Diciembre 2026: Generador Oficial de Licencias GYMPRO en `/admin/metricas`
 - **🔑 Nuevo Backend Seguro de Licencias (`app/api/gym-licenses/route.ts`):**
   - Protegido con la sesión de administrador (`METRICS_ADMIN_KEY`), sin exponer secretos en el navegador.
