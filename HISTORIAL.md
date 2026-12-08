@@ -1,6 +1,15 @@
 # 📜 Historial de Cambios y Registro de Versiones (Changelog)
 ## Solución Digital 360 — Plataforma Web SaaS
 
+## 📌 Versión 1.5.22 — Diciembre 2026: Dashboard Rediseñado en `/admin/metricas` + Panel GYMPRO Respaldos en la Nube ($100/mes)
+- **☁️ Nueva API Segura Server-Side (`app/api/gym-cloud/route.ts`):**
+  - Conexión exclusiva desde servidor con `SUPABASE_SERVICE_ROLE_KEY` (sin exponer la llave secreta al navegador) hacia `public.gym_cloud_subscriptions`, protegida con `METRICS_ADMIN_KEY`.
+  - Cálculo automático de estados (`Activo`, `En gracia`, `Pausado` y alertas `Por vencer`) considerando `fecha_vencimiento` y `dias_gracia` (por defecto 5 días).
+  - Acciones `PATCH`: interruptor `Activar / Pausar` (`activo = true/false`), renovación rápida `+30 días` (sumando 30 días desde hoy o desde la fecha vigente si aún no vence y activando el servicio) y edición de notas.
+- **📊 Rediseño en Dashboard Compacto (`app/admin/metricas/page.tsx` y `components/GymCloudPanel.tsx`):**
+  - Sidebar lateral fija en escritorio y barra de pestañas en móvil para navegar al instante entre **Resumen General**, **GYMPRO Nube ($100/mes)** y cada app registrada (**INVENTARIO 360**, **Mi Cartera**, etc.) sin alargar la página verticalmente.
+  - Nueva tarjeta/sección **GYMPRO (Windows) — Control de Respaldos en la Nube ($100/mes)** con sus 4 KPIs (*Gimnasios registrados*, *Respaldos activos*, *En gracia / Por vencer*, *Pausados*), buscador, filtros por estado y tabla con scroll interno.
+
 ## 📌 Versión 1.5.21 — Diciembre 2026: Bloque de Lector de Huella Recomendado (HID DigitalPersona U.are.U 4500) bajo el Video de GymWeb
 - **👆 Especificación de Lector Biométrico (`app/sistemas/[slug]/page.tsx`):**
   - Se agregó debajo del video demostrativo en `/sistemas/sistema-gestion-gimnasios` la tarjeta de **Lector de Huella Recomendado (HID DigitalPersona U.are.U 4500 USB, luz azul)** con controlador oficial incluido y opción de arranque inmediato usando Clave PIN, código de barras o tarjeta RFID.

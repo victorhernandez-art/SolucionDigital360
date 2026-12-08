@@ -156,7 +156,12 @@ Cualquier desarrollador o agente que retome el proyecto puede añadir un nuevo s
 
 ## 📝 Control de Modificaciones del Sistema (Changelog)
 
-### 📌 Versión 1.5.21 — Diciembre 2026 (Actualización Reciente)
+### 📌 Versión 1.5.22 — Diciembre 2026 (Actualización Reciente)
+- **📊 Dashboard `/admin/metricas` + Control de Respaldos en la Nube de GYMPRO (`app/api/gym-cloud/route.ts`, `components/GymCloudPanel.tsx`, `app/admin/metricas/page.tsx`):**
+  - Nueva API server-side conectada a `public.gym_cloud_subscriptions` en Supabase (sin exponer la `service_role` key en el cliente) con acciones de interruptor `Activar / Pausar`, botón `+30 días` inteligente y notas.
+  - Rediseño del panel en formato dashboard con barra lateral/pestañas, buscadores, filtros y vista compacta para **INVENTARIO 360** y **GYMPRO (Windows) — Control de Respaldos en la Nube ($100/mes)**.
+
+### 📌 Versión 1.5.21 — Diciembre 2026
 - **👆 Lector de Huella Recomendado en GymWeb (`app/sistemas/[slug]/page.tsx`):**
   - Tarjeta destacada debajo del video especificando compatibilidad lista para usar con **HID DigitalPersona U.are.U 4500 (USB, luz azul)** y alternativa inmediata con Clave PIN, código de barras o tarjeta RFID.
 
