@@ -20,7 +20,8 @@ import {
   PhoneCall,
   Download,
   ExternalLink,
-  RefreshCw
+  RefreshCw,
+  Fingerprint
 } from 'lucide-react';
 import { sistemas, getSistemaBySlug } from '@/data/sistemas';
 import FaqAccordion from '@/components/FaqAccordion';
@@ -235,6 +236,26 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
                       </div>
                       <p>
                         Hoy ya incluye <strong className="text-slate-900">Lector de Huella USB continuo</strong>, <strong className="text-slate-900">renovación automática de membresías</strong>, gráficas interactivas y reportes Excel.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Lector de Huella Recomendado */}
+                <div className="rounded-2xl border border-blue-200/90 bg-white p-4 shadow-sm">
+                  <div className="flex items-start gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 text-blue-600 flex items-center justify-center shrink-0 mt-0.5">
+                      <Fingerprint className="w-5 h-5" />
+                    </div>
+                    <div className="space-y-1.5 text-xs sm:text-[13px] leading-relaxed text-slate-700 text-left">
+                      <h2 className="font-extrabold text-slate-900 text-sm">
+                        Lector de Huella Recomendado (Ya programado y listo para usar):
+                      </h2>
+                      <p>
+                        <strong className="text-blue-700 font-bold">HID DigitalPersona U.are.U 4500 (USB, luz azul)</strong> — El sistema ya incluye su controlador oficial y configuración lista para registrar huellas e identificar socios en recepción en menos de 1 segundo.
+                      </p>
+                      <p className="text-slate-600 pt-1 border-t border-slate-100">
+                        <strong className="text-slate-900">¿Aún no tienes lector?</strong> Puedes empezar hoy mismo usando <strong className="text-slate-800">Clave PIN, código de barras o tarjeta RFID</strong>, y conectar el lector cuando lo adquieras.
                       </p>
                     </div>
                   </div>

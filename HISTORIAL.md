@@ -1,6 +1,10 @@
 # 📜 Historial de Cambios y Registro de Versiones (Changelog)
 ## Solución Digital 360 — Plataforma Web SaaS
 
+## 📌 Versión 1.5.21 — Diciembre 2026: Bloque de Lector de Huella Recomendado (HID DigitalPersona U.are.U 4500) bajo el Video de GymWeb
+- **👆 Especificación de Lector Biométrico (`app/sistemas/[slug]/page.tsx`):**
+  - Se agregó debajo del video demostrativo en `/sistemas/sistema-gestion-gimnasios` la tarjeta de **Lector de Huella Recomendado (HID DigitalPersona U.are.U 4500 USB, luz azul)** con controlador oficial incluido y opción de arranque inmediato usando Clave PIN, código de barras o tarjeta RFID.
+
 ## 📌 Versión 1.5.20 — Diciembre 2026: Depuración Visual y Comercial de GymWeb (Sin Balance Mensual, Sin Carrusel 3D y Sin Iconos Sparkles)
 - **🧹 Claridad Comercial en Licencia Vitalicia (`app/sistemas/[slug]/page.tsx`, `components/GymPricingPlans.tsx`, `components/GymCoreBenefits.tsx`, `data/sistemas.ts`):**
   - Se eliminaron todas las menciones al módulo adicional *Balance Mensual* (y control de gastos/ganancia neta) de la página de GymWeb para mostrar únicamente funciones 100% incluidas dentro del pago único de `$2,000.00 MXN`.
