@@ -156,7 +156,13 @@ Cualquier desarrollador o agente que retome el proyecto puede añadir un nuevo s
 
 ## 📝 Control de Modificaciones del Sistema (Changelog)
 
-### 📌 Versión 1.5.18 — Diciembre 2026 (Actualización Reciente)
+### 📌 Versión 1.5.19 — Diciembre 2026 (Actualización Reciente)
+- **🎯 Rediseño de Conversión en Página de Venta de GymWeb (`/sistemas/sistema-gestion-gimnasios`):**
+  - H1 enfocado en el dolor del dueño, video demostrativo arriba del pliegue, reemplazo total de prueba de 7 días por **Plan Gratis hasta 20 socios sin fecha límite** con 2 CTA directos (*Descargar Gratis* + *Instalación gratis por WhatsApp en 10 min*).
+  - Nuevos componentes: `GymCoreBenefits.tsx` (3 beneficios clave), `GymPricingPlans.tsx` (Plan Gratis $0 vs. Licencia Vitalicia $2,000 MXN), `GymVsSaasComparison.tsx` (comparativa vs. rentas anuales) y `GymTestimonialsSection.tsx` (prueba social para 3 testimonios).
+  - Eliminación de jerga técnica en `Gym3DFeatureCards.tsx` y `data/sistemas.ts`, conservando intacto `CurrencySelector` (20 países).
+
+### 📌 Versión 1.5.18 — Diciembre 2026
 - **💰 Actualización de Precio de GymWeb (`data/sistemas.ts`):**
   - Se actualizó el precio de licencia vitalicia de **GymWeb** de `$1,500.00 MXN` a **`$2,000.00 MXN`** en catálogo principal, detalle de producto, tarjeta CTA y preguntas frecuentes.
 

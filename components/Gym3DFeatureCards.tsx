@@ -17,30 +17,30 @@ export interface GymFeatureCard {
 const gymFeatures: GymFeatureCard[] = [
   {
     id: 'login',
-    tag: 'UI & Acceso Moderno',
-    title: 'Pantalla de Acceso Glassmorphism',
-    badge: 'Nuevo Login v2.6.3',
-    description: 'Autenticación corporativa moderna con fondo fotográfico ambiental, diseño translúcido glassmorphism y seguridad encriptada multi-usuario.',
+    tag: 'Control por Usuario',
+    title: 'Acceso con Contraseña para Dueño y Recepción',
+    badge: 'Permisos y Cero Robos',
+    description: 'Cada empleado entra con su propio usuario y contraseña. Solo el dueño puede ver ganancias totales, editar cobros o eliminar movimientos en caja.',
     image: '/gym/gym-login.png',
-    alt: 'Pantalla de Acceso y Login Glassmorphism en GymWeb'
+    alt: 'Pantalla de acceso por usuario para dueño y recepcionistas en GymWeb'
   },
   {
     id: 'socios',
-    tag: 'Gestión Comercial & Cobranza',
-    title: 'Directorio y Control de Socios',
-    badge: 'WhatsApp & Deudores',
-    description: 'Panel de socios con filtro en vivo de cuentas por cobrar ($ saldo deudor), difusiones masivas por WhatsApp, estados de cuenta y exportación directa a Excel.',
+    tag: 'Cobranza y Deudores',
+    title: 'Directorio de Socios y Avisos por WhatsApp',
+    badge: 'WhatsApp en 1 Clic',
+    description: 'Filtra al instante quién está vencido o tiene saldo pendiente, manda recordatorios y comprobantes de pago por WhatsApp en 1 clic y exporta listas a Excel.',
     image: '/gym/gym-socios.png',
-    alt: 'Directorio y Control de Socios con WhatsApp y Excel en GymWeb'
+    alt: 'Control de socios con cobranza por WhatsApp y deudores en GymWeb'
   },
   {
     id: 'red-lan',
-    tag: 'Conectividad Multi-Dispositivo',
-    title: 'Servidor Red Local (LAN) & QR',
-    badge: '100% Offline / Wi-Fi',
-    description: 'Conexión simultánea desde celulares Android e iOS escaneando un código QR interactivo. Registra visitas, consulta reportes y cobra en tiempo real sin requerir internet.',
+    tag: 'Control desde tu Celular',
+    title: 'Conecta tu Celular o Tablet por Wi-Fi',
+    badge: '100% Sin Internet',
+    description: 'Escanea un código QR desde tu celular Android o iPhone dentro del gimnasio para registrar visitas, cobrar y revisar tu caja en vivo sin necesitar internet.',
     image: '/gym/gym-red-lan.png',
-    alt: 'Servidor de Red Local LAN y Código QR en GymWeb'
+    alt: 'Conexión desde celular por Wi-Fi y código QR en GymWeb'
   }
 ];
 
@@ -90,7 +90,7 @@ export default function Gym3DFeatureCards({ isDetailPage = false }: Gym3DFeature
         <div className="inline-flex items-center gap-2">
           <Sparkles className={`${isDetailPage ? 'w-5 h-5 text-cyan-600' : 'w-3.5 h-3.5 text-cyan-600'}`} />
           <h3 className={`${isDetailPage ? 'text-lg sm:text-2xl font-extrabold text-slate-900 tracking-tight' : 'text-xs sm:text-sm font-bold text-slate-800'}`}>
-            Nuevas Funciones Implementadas
+            {isDetailPage ? 'Así se ve GymWeb en tu recepción' : 'Vistas Reales del Sistema'}
           </h3>
         </div>
         

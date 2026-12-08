@@ -172,7 +172,9 @@ export default function DownloadCtaCard({
       ? `Hola, acabo de descargar el "${sistemaNombre}". Quisiera consultarles una duda / soporte sobre el sistema.`
       : isMiCartera
       ? `Hola, descargué "Mi cartera" (App Android) y quiero información para activar mi licencia vitalicia ($1,500.00 MXN pago único).`
-      : `Hola, acabo de descargar el "${sistemaNombre}". Quisiera solicitar mi clave de prueba gratuita por 7 días para comenzar a evaluar el sistema en mi ${isGym ? 'gimnasio' : 'taller'}.`
+      : isGym
+      ? `Hola, descargué GymWeb (Plan Gratis hasta 20 socios) y quiero que me ayudes a instalarlo gratis por WhatsApp en 10 min en mi gimnasio.`
+      : `Hola, acabo de descargar el "${sistemaNombre}". Quisiera solicitar mi clave de prueba gratuita por 7 días para comenzar a evaluar el sistema en mi taller.`
   );
   const whatsappPruebaUrl = `https://wa.me/529611209361?text=${whatsappPruebaMsg}`;
 
@@ -202,6 +204,8 @@ export default function DownloadCtaCard({
             ? `¿Listo para transformar la imagen de tu negocio con ${sistemaNombre}?`
             : isTallerSystem
             ? `¿Listo para ordenar tu taller técnico con ${sistemaNombre}?`
+            : isGym
+            ? 'Empieza GRATIS hoy y evita que entren socios sin pagar'
             : `¿Listo para potenciar y transformar tu negocio con ${sistemaNombre}?`}
         </h2>
 
@@ -276,10 +280,10 @@ export default function DownloadCtaCard({
                   ? "Prueba FixPOS Pro Gratis por 7 Días con todas sus funciones habilitadas."
                   : isMiCartera
                   ? "Prueba Gratuita de 30 Días con Todas las Funciones Activas"
-                  : "Prueba Gratuita de 7 Días con Todas las Funciones Activas"}
+                  : "Úsalo GRATIS hasta 20 socios — Sin fecha límite"}
               </h4>
               <span className="text-xs font-bold text-blue-700 bg-blue-100/90 px-2.5 py-0.5 rounded-full border border-blue-200 font-mono flex items-center gap-1">
-                <Clock className="w-3.5 h-3.5" /> {isMiCartera ? 'Acceso Total 30 Días' : 'Acceso Total 7 Días'}
+                <Clock className="w-3.5 h-3.5" /> {isMiCartera ? 'Acceso Total 30 Días' : isGym ? 'Sin Fecha Límite' : 'Acceso Total 7 Días'}
               </span>
             </div>
             <p className="text-slate-700 text-xs sm:text-sm leading-relaxed">
@@ -293,7 +297,7 @@ export default function DownloadCtaCard({
                 </>
               ) : (
                 <>
-                  Prueba el sistema completo durante 7 días con todas las funciones activas. <strong className="text-slate-900 font-semibold">Registra socios, gestiona membresías, vende en la tienda POS y controla asistencias</strong> para comprobar con total tranquilidad que se adapta al 100% a tu gimnasio antes de adquirir la licencia vitalicia.
+                  Descarga GymWeb y úsalo gratis con hasta <strong className="text-slate-900 font-semibold">20 socios activos sin límite de tiempo</strong>, sin tarjeta y sin pedir claves. <strong className="text-slate-900 font-semibold">Controla entradas con lector de huella USB, manda cobros por WhatsApp y cuadra tu caja diaria</strong>; cuando necesites socios ilimitados, activas tu Licencia Vitalicia ($2,000.00 MXN pago único) conservando todos tus registros.
                 </>
               )}
             </p>
@@ -319,6 +323,8 @@ export default function DownloadCtaCard({
                   ? "Descargar Cotizador Gratis"
                   : isMiCartera
                   ? "Descargar Mi cartera APK"
+                  : isGym
+                  ? "Descargar Gratis (hasta 20 socios)"
                   : "Descargar Instalador"}
               </span>
             </button>
@@ -347,9 +353,9 @@ export default function DownloadCtaCard({
             </div>
           )}
 
-          {/* CTA 2: WhatsApp para Clave de Prueba o Compra */}
+          {/* CTA 2: WhatsApp */}
           <a
-            href={isTallerSystem ? whatsappPruebaUrl : whatsappUrl}
+            href={isTallerSystem || isGym ? whatsappPruebaUrl : whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="flex-1 sm:flex-initial min-w-[220px] sm:min-w-[250px] min-h-[58px] inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl font-bold text-white bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 shadow-lg shadow-emerald-600/25 hover:shadow-emerald-600/35 transition-all text-sm sm:text-base text-center"
@@ -360,6 +366,8 @@ export default function DownloadCtaCard({
                 ? "Soporte por WhatsApp"
                 : isMiCartera
                 ? "Activar Licencia por WhatsApp"
+                : isGym
+                ? "Te lo instalo gratis por WhatsApp en 10 min"
                 : isTallerSystem
                 ? "Solicitar Clave de Prueba"
                 : "Solicitar Prueba o Demo"}

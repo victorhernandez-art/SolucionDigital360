@@ -1,6 +1,19 @@
 # 📜 Historial de Cambios y Registro de Versiones (Changelog)
 ## Solución Digital 360 — Plataforma Web SaaS
 
+## 📌 Versión 1.5.19 — Diciembre 2026: Rediseño de Conversión en Página de Venta de GymWeb (Plan Gratis hasta 20 Socios)
+- **🎯 Hero Arriba del Pliegue Orientado a Conversión (`app/sistemas/[slug]/page.tsx`):**
+  - Nuevo titular principal (H1) enfocado en el dolor del dueño de gimnasio (*"Evita que entren socios sin pagar: control con lector de huella y cobros por WhatsApp. Pago único, sin mensualidades."*).
+  - Video demostrativo de YouTube movido directamente arriba del pliegue junto al H1 con texto inicial conciso y nota compacta de `V.2.6.7`.
+  - Reemplazo total de la prueba de 7 días / clave de prueba por **"Úsalo GRATIS hasta 20 socios — Sin fecha límite"** con dos CTA claros: *"Descargar Gratis (hasta 20 socios)"* y *"Te lo instalo gratis por WhatsApp en 10 min"*.
+- **🧩 Nuevos Bloques de Venta y Confianza:**
+  - `components/GymCoreBenefits.tsx`: Los 3 beneficios clave en los primeros segundos (*Lector de Huella USB*, *Cobranza Automática por WhatsApp* y *Control de Caja y Cero Robos*).
+  - `components/GymPricingPlans.tsx`: Dos tarjetas de plan claras (*Plan Gratis $0 hasta 20 socios sin fecha límite* y *Licencia Vitalicia $2,000 MXN pago único con socios ilimitados y módulos opcionales como Balance Mensual*).
+  - `components/GymVsSaasComparison.tsx`: Tabla comparativa *Otros sistemas con mensualidad ($7,200–$14,400/año y dependen de internet)* vs. *GymWeb ($2,000 MXN pago único, 100% offline)*.
+  - `components/GymTestimonialsSection.tsx`: Sección de prueba social preparada para 3 testimonios reales de gimnasios.
+- **🧹 Limpieza de Jerga Técnica y Consistencia (`components/Gym3DFeatureCards.tsx`, `components/DownloadCtaCard.tsx`, `data/sistemas.ts`):**
+  - Eliminación de jerga técnica (*Glassmorphism*, *Autenticación corporativa*, *BCrypt*, *POS e-commerce*) y actualización de las preguntas frecuentes y CTA final al nuevo Plan Gratis hasta 20 socios, conservando el selector interactivo de 20 países.
+
 ## 📌 Versión 1.5.18 — Diciembre 2026: Actualización de Precio de GymWeb a $2,000.00 MXN
 - **💰 Actualización de Tarifa en Catálogo, Detalle y FAQ (`data/sistemas.ts`):**
   - Se actualizó el precio vigente de **GymWeb — Sistema de Control y Gestión de Gimnasios** de `$1,500.00 MXN` a **`$2,000.00 MXN`** (pago único, licencia vitalicia), reflejándose en la tarjeta del catálogo principal, encabezado del detalle, tarjeta CTA inferior y sección de preguntas frecuentes.

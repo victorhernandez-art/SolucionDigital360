@@ -86,53 +86,53 @@ export const sistemas: Sistema[] = [
     precio: "$2,000.00 MXN",
     precioAnterior: "$3,500.00 MXN",
     etiquetaPrecio: "Solo por este mes",
-    descripcionCorta: "Software empresarial 100% Offline para gestión de membresías, control de asistencias, POS estilo e-commerce, envío de tickets por WhatsApp, ventas a crédito con reporte individual por socio y configuración multi-país automática (20 países con moneda local y LADA). Licencia vitalicia, sin mensualidades.",
+    descripcionCorta: "Evita que entren socios sin pagar: control con lector de huella USB, cobros y tickets por WhatsApp en 1 clic, corte de caja diario sin fugas y soporte para 20 países. Úsalo GRATIS hasta 20 socios sin fecha límite o adquiere tu Licencia Vitalicia ($2,000 MXN pago único, 100% offline).",
     videoYoutubeId: "bkRAztASgNY",
     canalYoutubeUrl: "https://www.youtube.com/@Soluci%C3%B3nDigital360",
     downloadUrl: "https://github.com/victorhernandez-art/sistema-gimnasio/releases/download/v2.6.7/Instalador_GymWeb_Windows_v2.6.zip",
-    problemaQueResuelve: "Los gimnasios pierden ingresos por socios morosos, caos en recepción y falta de control en las ventas a crédito o compras en tienda. A diferencia de plataformas SaaS que cobran mensualidades y quedan inservibles sin internet, GymWeb opera 100% offline: automatiza el registro de asistencias, envía tickets de comprobante de pago o venta directamente por WhatsApp, permite dar a crédito productos o membresías generando reportes de la cuenta individual por cada socio, y se adapta en automático a 20 países asignando el símbolo real de la moneda local y su LADA telefónica oficial.",
+    problemaQueResuelve: "Muchos gimnasios pierden miles de pesos al mes por socios que entrenan con la mensualidad vencida, cuentas en libreta y dinero que no cuadra al final del turno. GymWeb resuelve eso sin cobrarte rentas mensuales y sin depender de internet: controla entradas con lector de huella USB, envía cobros y comprobantes por WhatsApp en 1 clic y cuadra tu caja diaria con usuarios separados para dueño y recepción.",
     funciones: [
-      "Módulo 1 — Gestión de Socios y Expediente Digital: Alta de socios en menos de 1 minuto con foto tomada en vivo desde la webcam. Ficha 360° con historial completo de asistencias, pagos y compras en tienda. Buscador reactivo por nombre, folio o teléfono.",
-      "Módulo 2 — Control de Asistencias y Visitas de Día: Registro rápido de entrada de socios por búsqueda o código de barras. Historial de visitas con fechas y horas. Botón express para cobrar e ingresar pases de día a clientes esporádicos sumando automáticamente el monto en la caja.",
-      "Módulo 3 — Planes y Membresías Flexibles: Configura planes por día, semana, quincena, mes, trimestre, semestre o año. Planes para estudiantes, parejas, horario matutino o pases VIP. Renovación inteligente que suma vigencias sin robarle días al socio. Activa o desactiva paquetes con un solo interruptor.",
-      "Módulo 4 — Cobranza, Tickets por WhatsApp y Ventas a Crédito: Cobra membresías en efectivo, tarjeta o transferencia SPEI. Envío de ticket digital de comprobante de pago de membresía o de venta de producto directamente por WhatsApp al socio con 1 clic. Opción de dar a crédito productos de la tienda o membresías, llevando el saldo pendiente y generando un reporte detallado de la cuenta individual por cada socio (estado de cuenta individual y lista de socios deudores). Impresión de tickets en miniprinter térmica 58mm/80mm con logo del gimnasio.",
-      "Módulo 5 — Tienda POS e-Commerce (v2.2): Catálogo visual con tarjetas estilizadas, badges automáticos (Más vendido, Stock bajo, Agotado) y buscador con atajo Ctrl+K. Categorías: Bebidas, Suplementos, Ropa Deportiva y Accesorios. Carrito reactivo con descuentos, soporte de ventas de contado o a crédito asignadas a la cuenta del socio, y checkout con calculadora de cambio por denominaciones.",
-      "Módulo 6 — Arqueo de Caja y Reportes Financieros: Dashboard en tiempo real (socios activos, ingresos del día, visitas, cuentas por cobrar). Corte diario (Arqueo X/Z) unificando membresías + tienda + visitas de día, desglosado por método de pago y créditos otorgados. Exportación completa a CSV/Excel.",
-      "Módulo 7 — Configuración Multi-País y Multimoneda Automática (20 Países): Compatible con 20 países (México, Argentina, Colombia, Chile, Perú, Ecuador, Guatemala, Costa Rica, Panamá, Honduras, El Salvador, Nicaragua, República Dominicana, Bolivia, Paraguay, Uruguay, Venezuela, Puerto Rico, España y Estados Unidos). Al seleccionar tu país en el apartado de Configuración, el sistema muestra de forma automática el símbolo real de tu moneda local ($ MXN, $ ARS, $ COP, $ CLP, S/ PEN, $ USD, Q GTQ, ₡ CRC, B/. PAB, L HNL, C$ NIO, RD$ DOP, Bs BOB, ₲ PYG, $U UYU, Bs. VES, € EUR) y la LADA telefónica internacional correspondiente para los envíos de tickets por WhatsApp.",
-      "Módulo 8 — Marca Propia, Seguridad y Modo Autónomo: 6 temas de color corporativos (Cian, Esmeralda, Naranja, Púrpura, Rojo y Oro). Sube tu logo, nombre comercial y leyendas para tickets. Perfiles de acceso (Recepcionista vs. Administrador) con contraseñas encriptadas BCrypt. Respaldo completo en 1 clic para USB, Google Drive u OneDrive.",
-      "Módulo 9 — Red Local (LAN) y Sincronización en Tiempo Real: Conecta otros dispositivos (celulares, tablets u otras computadoras) a la misma red Wi-Fi escaneando un código QR o abriendo la dirección de acceso de tu red desde el apartado Configuración → Red LAN (Móvil). Desde cualquier dispositivo conectado puedes realizar cambios, registrar visitas, consultar reportes o realizar cobros, y todo lo que hagan se guarda en tiempo real en la página principal del sistema (PC principal), sin necesidad de internet. Instálalo como aplicación en la pantalla de inicio de Android (Chrome) o iPhone/iPad (Safari)."
+      "Módulo 1 — Control de Entradas con Lector de Huella USB: Cada socio registra su entrada poniendo su dedo en el lector USB (o con código/búsqueda). Al instante te indica en pantalla si está al corriente o vencido, evitando que entren socios sin pagar.",
+      "Módulo 2 — Cobranza Automática y Tickets por WhatsApp: Envía comprobantes de pago y recordatorios a socios por vencer o morosos directo a su WhatsApp en 1 clic, con el nombre y logo de tu gimnasio. También imprime tickets en miniprinter térmica de 58mm u 80mm.",
+      "Módulo 3 — Control de Caja, Ventas y Cero Robos: Unifica en un solo corte diario las mensualidades, visitas de día, ventas de bebidas/suplementos y gastos, separado por efectivo, tarjeta o transferencia y con registro del empleado que cobró.",
+      "Módulo 4 — Expediente de Socios con Foto y Visitas de Día: Da de alta a un socio en menos de 1 minuto tomando su foto con la webcam. Botón rápido para cobrar pases de día a visitantes ocasionales sumando directo a la caja.",
+      "Módulo 5 — Planes Flexibles, Créditos y Abonos: Configura membresías por día, semana, quincena, mes, trimestre o año (estudiantes, parejas, VIP). Permite dar productos o mensualidades a crédito con saldo pendiente y estado de cuenta por socio.",
+      "Módulo 6 — Tienda en Recepción (Bebidas y Suplementos): Vende agua, proteínas, guantes y accesorios con control de existencias, alerta de stock bajo y calculadora de cambio rápida para tu recepcionista.",
+      "Módulo 7 — Balance Mensual y Ganancia Neta (Módulo Opcional): Registra los gastos mensuales de tu gimnasio (renta, luz, nómina, mantenimiento) y revisa en automático tu ingreso total, gastos y ganancia neta real del mes con exportación a Excel.",
+      "Módulo 8 — 20 Países, Moneda Local y LADA Automática: Selecciona tu país en Configuración (20 países de Latinoamérica, EE.UU. y España) y el sistema ajusta en automático el símbolo de tu moneda local y la LADA telefónica para WhatsApp.",
+      "Módulo 9 — Control desde tu Celular por Wi-Fi (Sin Internet) y Respaldos: Conecta tu celular o tablet dentro del gimnasio escaneando un código QR para cobrar o revisar caja en vivo. Incluye perfiles de Dueño vs. Recepcionista y respaldo completo en 1 clic para USB o Google Drive."
     ],
     requisitos: [
-      "Sistema Operativo: Windows 10 / Windows 11 (64 bits) — Procesador Intel Core i3 / AMD Ryzen 3 o superior.",
-      "Memoria RAM: Mínimo 4 GB (Recomendado 8 GB para mayor fluidez con POS e inventario simultáneos).",
-      "Almacenamiento: 500 MB de espacio disponible en disco (SSD recomendado para mayor velocidad).",
-      "Impresoras de Tickets: Miniprinters térmicas de 58mm o 80mm (USB, Bluetooth o Red) para comprobantes de pago y membresía (opcional).",
-      "Operación: 100% Offline — No requiere internet para operar. Compatible con escáner de código de barras USB/QR y cualquier cámara web USB o integrada de 720p/1080p."
+      "Computadora con Windows 10 o Windows 11 (64 bits) — Intel Core i3 / AMD Ryzen 3 o superior.",
+      "Memoria RAM: Mínimo 4 GB (Recomendado 8 GB para mayor rapidez).",
+      "Espacio libre en disco: 500 MB.",
+      "Lector de huella USB, cámara web e impresora de tickets térmica (58mm u 80mm): totalmente compatibles y opcionales.",
+      "Operación 100% Offline: funciona sin internet todo el día (solo usa internet al enviar mensajes por WhatsApp)."
     ],
     faq: [
       {
-        pregunta: "¿El pago de la licencia es único o tendré que pagar mensualidades?",
-        respuesta: "Es un pago único definitivo (Licencia Vitalicia) en precio especial de $2,000.00 MXN solo por este mes. No cobramos anualidades, mensualidades ni comisiones por transacción. El software funciona de manera permanente en tu equipo sin depender de servidores externos ni conexión a internet."
+        pregunta: "¿De verdad puedo usarlo GRATIS hasta 20 socios sin fecha límite?",
+        respuesta: "Sí. Puedes descargar GymWeb hoy mismo y usarlo totalmente gratis con hasta 20 socios activos sin límite de tiempo y sin tarjeta de crédito. Si necesitas ayuda para dejarlo listo, te lo instalamos gratis por WhatsApp en 10 minutos."
+      },
+      {
+        pregunta: "¿El pago de la Licencia Vitalicia es único o tendré que pagar mensualidades?",
+        respuesta: "Es un pago único definitivo de $2,000.00 MXN para socios ilimitados (precio especial este mes). No cobramos rentas mensuales ni anualidades; conservas el 100% de tus socios del Plan Gratis y además puedes sumar módulos opcionales como Balance Mensual."
+      },
+      {
+        pregunta: "¿Funciona con lector de huella digital USB?",
+        respuesta: "Sí. GymWeb se integra con lector de huella USB para que cada socio marque su entrada al instante. Si su membresía está vencida o tiene adeudo, el sistema alerta en recepción para evitar que entre sin pagar."
       },
       {
         pregunta: "¿Cómo funciona la configuración de país, moneda y LADA para WhatsApp?",
-        respuesta: "En el apartado de Configuración de GymWeb, seleccionas tu país (soporta 20 países de Latinoamérica, EE.UU. y España) y en automático el sistema configura el símbolo real de tu moneda local en todos los módulos y la LADA telefónica correspondiente para enviar comprobantes de pago por WhatsApp en 1 solo clic."
-      },
-      {
-        pregunta: "¿Puedo dar membresías y productos a crédito?",
-        respuesta: "Sí. El sistema permite otorgar créditos tanto en mensualidades/membresías como en productos de la tienda asignándolos a la ficha del socio. Puedes registrar abonos parciales y generar en cualquier momento el reporte de la cuenta individual por socio con el desglose exacto de su saldo deudor."
-      },
-      {
-        pregunta: "¿Puedo descargar y probar el sistema antes de pagar?",
-        respuesta: "Sí, totalmente gratis. Descarga el instalador directamente desde esta página y obtén una versión de prueba funcional durante 7 días con todas las características activas: registra tus primeros socios, gestiona membresías, realiza ventas en la tienda y controla asistencias para comprobar que se adapta 100% a tu gimnasio."
+        respuesta: "En el apartado de Configuración seleccionas tu país (compatible con 20 países de Latinoamérica, EE.UU. y España) y en automático GymWeb ajusta el símbolo real de tu moneda local y la LADA telefónica para enviar tickets y recordatorios de cobro por WhatsApp en 1 clic."
       },
       {
         pregunta: "¿Funciona sin internet? ¿Qué pasa si se va la señal?",
-        respuesta: "El sistema funciona 100% de manera local y offline. Tus socios pueden registrar su asistencia, comprar productos en la tienda y pagar su membresía sin depender de internet en ningún momento. Solo se requiere conexión al instante de enviar notificaciones por WhatsApp Web."
+        respuesta: "Funciona 100% offline en tu computadora. Puedes registrar entradas con huella, cobrar membresías, vender en tienda y hacer tu corte de caja aunque no tengas internet. Solo necesitas señal en el momento de mandar un mensaje por WhatsApp."
       },
       {
-        pregunta: "¿Cómo se respalda la información de mis socios y cobros?",
-        respuesta: "El sistema incluye un módulo de Respaldo en 1 Clic que genera una copia íntegra de socios, fotos, cobros e inventario (archivo único de base de datos) que puedes guardar en una memoria USB o subir a Google Drive / OneDrive. Tus datos siempre están protegidos y son portables."
+        pregunta: "¿Cómo protejo mis datos y evito robos en recepción?",
+        respuesta: "Cada recepcionista tiene su propio usuario con permisos limitados para cobrar sin poder borrar pagos ni modificar la caja. Además, incluye Respaldo en 1 Clic para guardar copia de todos tus socios y cobros en una memoria USB o Google Drive."
       }
     ],
     esGratis: false

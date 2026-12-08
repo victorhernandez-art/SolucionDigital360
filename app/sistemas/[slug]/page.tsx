@@ -34,6 +34,10 @@ import DownloadCtaCard from '@/components/DownloadCtaCard';
 import DemoDownloadButton from '@/components/DemoDownloadButton';
 import HeaderDownloadButton from '@/components/HeaderDownloadButton';
 import Gym3DFeatureCards from '@/components/Gym3DFeatureCards';
+import GymCoreBenefits from '@/components/GymCoreBenefits';
+import GymPricingPlans from '@/components/GymPricingPlans';
+import GymVsSaasComparison from '@/components/GymVsSaasComparison';
+import GymTestimonialsSection from '@/components/GymTestimonialsSection';
 import FixPosVsSaasComparison from '@/components/FixPosVsSaasComparison';
 import MiCarteraTutorial from '@/components/MiCarteraTutorial';
 import Inventario360Tutorial from '@/components/Inventario360Tutorial';
@@ -79,6 +83,13 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
   );
   const whatsappUrl = `https://wa.me/529611209361?text=${whatsappMensaje}`;
 
+  const whatsappGymInstallUrl = `https://wa.me/529611209361?text=${encodeURIComponent(
+    'Hola, quiero que me ayudes a instalar GymWeb GRATIS en 10 min por WhatsApp (Plan Gratis hasta 20 socios).'
+  )}`;
+  const whatsappGymBuyUrl = `https://wa.me/529611209361?text=${encodeURIComponent(
+    'Hola, quiero adquirir la Licencia Vitalicia de GymWeb ($2,000.00 MXN pago único, socios ilimitados).'
+  )}`;
+
   const isTallerSystem = sistema.slug === 'sistema-gestion-tecnicos';
   const isGymSystem = sistema.slug === 'sistema-gestion-gimnasios';
   const isMiCartera = sistema.slug === 'mi-cartera-prestamos-android';
@@ -101,6 +112,139 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
         </div>
         
         {/* Encabezado Principal y Hero */}
+        {isGymSystem ? (
+          <section className="w-full space-y-6">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+              {/* Columna Izquierda: Dolor del dueño + Plan Gratis + 2 Botones Claros */}
+              <div className="lg:col-span-6 space-y-5 text-center lg:text-left">
+                <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-indigo-100 text-indigo-800 border border-indigo-200">
+                    <Zap className="w-3.5 h-3.5 text-indigo-600" />
+                    GymWeb v2.6.7
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    <WifiOff className="w-3.5 h-3.5" /> 100% Offline
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">
+                    <ShieldCheck className="w-3.5 h-3.5" /> Pago Único · Sin Mensualidades
+                  </span>
+                </div>
+
+                <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-slate-900 tracking-tight leading-[1.15]">
+                  Evita que entren socios sin pagar: control con lector de huella y cobros por WhatsApp. Pago único, sin mensualidades.
+                </h1>
+
+                <p className="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                  Controla entradas en recepción, envía avisos y tickets por WhatsApp en 1 clic y cuadra tu caja diaria sin depender de internet.
+                </p>
+
+                {/* Banner destacado del nuevo Plan Gratis */}
+                <div className="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 px-4 py-2.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm font-extrabold shadow-sm">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <span>Úsalo GRATIS hasta 20 socios — Sin fecha límite</span>
+                </div>
+
+                {/* 2 Botones Claros de Conversión */}
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3 pt-1">
+                  {sistema.downloadUrl && (
+                    <HeaderDownloadButton
+                      downloadUrl={sistema.downloadUrl}
+                      sistemaSlug={sistema.slug}
+                      sistemaNombre={sistema.nombre}
+                      label="Descargar Gratis (hasta 20 socios)"
+                      sublabel="Instalador Windows (.zip) · v2.6.7 · Sin fecha límite"
+                      color="indigo"
+                    />
+                  )}
+                  <a
+                    href={whatsappGymInstallUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2.5 px-5 py-3.5 sm:py-4 rounded-2xl font-extrabold text-white bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 shadow-xl shadow-emerald-600/25 transition-all text-sm sm:text-base text-center"
+                  >
+                    <MessageSquare className="w-5 h-5 shrink-0" />
+                    <span className="leading-tight">Te lo instalo gratis por WhatsApp en 10 min</span>
+                  </a>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-1 text-xs text-slate-500 font-medium">
+                  <span>✓ Sin tarjeta ni vencimiento</span>
+                  <span>✓ Licencia Vitalicia $2,000 MXN (socios ilimitados)</span>
+                  <a href="#planes" className="text-indigo-600 font-bold hover:underline">
+                    Ver planes ↓
+                  </a>
+                </div>
+              </div>
+
+              {/* Columna Derecha: Video Demostrativo Arriba del Pliegue + Aviso Compacto V.2.6.7 */}
+              <div className="lg:col-span-6 space-y-3">
+                <YoutubeEmbed
+                  videoId={sistema.videoYoutubeId}
+                  channelUrl={sistema.canalYoutubeUrl}
+                  title="Demostración oficial de GymWeb — Control con huella y cobros por WhatsApp"
+                />
+
+                {/* Nota Compacta de Versión V.2.6.7 con Pesa 3D */}
+                <div className="rounded-2xl border border-indigo-200 bg-gradient-to-r from-indigo-50/90 via-sky-50/80 to-emerald-50/70 p-3.5 shadow-sm">
+                  <div className="flex items-start gap-3">
+                    <div
+                      className="relative inline-flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 border border-cyan-400/40 shrink-0 shadow-sm overflow-hidden"
+                      aria-hidden="true"
+                    >
+                      <svg
+                        viewBox="0 0 64 64"
+                        className="w-7 h-7 animate-dumbbell-3d"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <defs>
+                          <linearGradient id="dbPlateOuter" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stopColor="#67e8f9" />
+                            <stop offset="45%" stopColor="#06b6d4" />
+                            <stop offset="100%" stopColor="#1e40af" />
+                          </linearGradient>
+                          <linearGradient id="dbPlateSide" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stopColor="#0e7490" />
+                            <stop offset="100%" stopColor="#1e1b4b" />
+                          </linearGradient>
+                          <linearGradient id="dbChromeBar" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stopColor="#f8fafc" />
+                            <stop offset="45%" stopColor="#94a3b8" />
+                            <stop offset="100%" stopColor="#334155" />
+                          </linearGradient>
+                        </defs>
+                        <rect x="4" y="27" width="5" height="10" rx="2" fill="url(#dbChromeBar)" />
+                        <rect x="9" y="18" width="7" height="28" rx="3" fill="url(#dbPlateSide)" />
+                        <rect x="8" y="18" width="6" height="28" rx="3" fill="url(#dbPlateOuter)" />
+                        <rect x="16" y="13" width="8" height="38" rx="3.5" fill="url(#dbPlateSide)" />
+                        <rect x="15" y="13" width="7" height="38" rx="3.5" fill="url(#dbPlateOuter)" />
+                        <rect x="22" y="28" width="20" height="8" rx="2" fill="url(#dbChromeBar)" />
+                        <rect x="41" y="13" width="8" height="38" rx="3.5" fill="url(#dbPlateSide)" />
+                        <rect x="40" y="13" width="7" height="38" rx="3.5" fill="url(#dbPlateOuter)" />
+                        <rect x="49" y="18" width="7" height="28" rx="3" fill="url(#dbPlateSide)" />
+                        <rect x="48" y="18" width="6" height="28" rx="3" fill="url(#dbPlateOuter)" />
+                        <rect x="55" y="27" width="5" height="10" rx="2" fill="url(#dbChromeBar)" />
+                      </svg>
+                    </div>
+                    <div className="space-y-1 text-xs leading-relaxed text-slate-700 text-left">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded-full font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300">
+                          Versión Actual: V.2.6.7
+                        </span>
+                        <span className="inline-flex items-center px-2 py-0.5 rounded-full font-semibold bg-slate-200/80 text-slate-700">
+                          Video grabado en V.2.5
+                        </span>
+                      </div>
+                      <p>
+                        Hoy ya incluye <strong className="text-slate-900">Lector de Huella USB continuo</strong>, <strong className="text-slate-900">Balance Mensual (gastos y ganancia neta)</strong>, gráficas interactivas y reportes Excel.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        ) : (
         <section className="space-y-6 text-center md:text-left w-full">
           <div className="flex flex-wrap items-center justify-center md:justify-start gap-2.5">
             {sistema.esGratis ? (
@@ -330,6 +474,7 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
               </a>
             </div>
           )}</section>
+        )}
 
         {/* MUESTRA INTERACTIVA DE CAPTURAS DE PANTALLA REALES (SOLO TALLER) */}
         {isTallerSystem && (
@@ -341,15 +486,24 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
           </>
         )}
 
-        {/* COBERTURA MULTIMONEDA Y PAÍSES INTERACTIVA (GIMNASIO) */}
+        {/* BLOQUES DE CONVERSIÓN PARA GIMNASIO: 3 BENEFICIOS, PLANES, COMPARATIVA, TESTIMONIOS, CAPTURAS Y 20 PAÍSES */}
         {isGymSystem && (
           <>
+            <GymCoreBenefits />
+            <GymPricingPlans
+              downloadUrl={sistema.downloadUrl || 'https://github.com/victorhernandez-art/sistema-gimnasio/releases/download/v2.6.7/Instalador_GymWeb_Windows_v2.6.zip'}
+              whatsappInstallUrl={whatsappGymInstallUrl}
+              whatsappBuyUrl={whatsappGymBuyUrl}
+            />
+            <GymVsSaasComparison />
+            <GymTestimonialsSection />
             <Gym3DFeatureCards isDetailPage={true} />
             <CurrencySelector systemName="GymWeb" isGym={true} />
           </>
         )}
 
-        {/* DEMOSTRACIÓN Y TUTORIALES */}
+        {/* DEMOSTRACIÓN Y TUTORIALES (OTROS SISTEMAS; EN GYMWEB EL VIDEO ESTÁ ARRIBA DEL PLIEGUE) */}
+        {!isGymSystem && (
         <section className="space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
@@ -364,84 +518,6 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
           {isMiCartera && <MiCarteraTutorial downloadUrl={sistema.downloadUrl} />}
           {isInventario360 && <Inventario360Tutorial downloadUrl={sistema.downloadUrl} />}
 
-          {isGymSystem && (
-            <div className="max-w-4xl mx-auto rounded-2xl border border-indigo-200 bg-gradient-to-r from-indigo-50/90 via-sky-50/80 to-emerald-50/70 p-4 sm:p-5 shadow-sm">
-              <div className="flex flex-col sm:flex-row sm:items-start gap-4">
-                <div
-                  className="relative inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 border border-cyan-400/40 shrink-0 shadow-[0_8px_20px_-4px_rgba(79,70,229,0.4),inset_0_1px_1px_rgba(255,255,255,0.25)] overflow-hidden"
-                  aria-hidden="true"
-                >
-                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_25%,rgba(34,211,238,0.28),transparent_65%)] pointer-events-none" />
-                  <svg
-                    viewBox="0 0 64 64"
-                    className="w-8 h-8 animate-dumbbell-3d"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <defs>
-                      <linearGradient id="dbPlateOuter" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stopColor="#67e8f9" />
-                        <stop offset="45%" stopColor="#06b6d4" />
-                        <stop offset="100%" stopColor="#1e40af" />
-                      </linearGradient>
-                      <linearGradient id="dbPlateSide" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#0e7490" />
-                        <stop offset="100%" stopColor="#1e1b4b" />
-                      </linearGradient>
-                      <linearGradient id="dbChromeBar" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#f8fafc" />
-                        <stop offset="45%" stopColor="#94a3b8" />
-                        <stop offset="100%" stopColor="#334155" />
-                      </linearGradient>
-                    </defs>
-                    {/* Tope izquierdo exterior 3D */}
-                    <rect x="4" y="27" width="5" height="10" rx="2" fill="url(#dbChromeBar)" />
-                    {/* Disco exterior izquierdo (con bisel 3D) */}
-                    <rect x="9" y="18" width="7" height="28" rx="3" fill="url(#dbPlateSide)" />
-                    <rect x="8" y="18" width="6" height="28" rx="3" fill="url(#dbPlateOuter)" />
-                    <rect x="9.5" y="20" width="1.8" height="10" rx="0.9" fill="#cffafe" opacity="0.75" />
-                    {/* Disco interior izquierdo (más grande, volumen 3D) */}
-                    <rect x="16" y="13" width="8" height="38" rx="3.5" fill="url(#dbPlateSide)" />
-                    <rect x="15" y="13" width="7" height="38" rx="3.5" fill="url(#dbPlateOuter)" />
-                    <rect x="16.5" y="16" width="2" height="14" rx="1" fill="#ecfeff" opacity="0.85" />
-                    {/* Barra central cromada con moleteado */}
-                    <rect x="22" y="28" width="20" height="8" rx="2" fill="url(#dbChromeBar)" />
-                    <line x1="27" y1="28.5" x2="27" y2="35.5" stroke="#475569" strokeWidth="1" opacity="0.55" />
-                    <line x1="30" y1="28.5" x2="30" y2="35.5" stroke="#475569" strokeWidth="1" opacity="0.55" />
-                    <line x1="34" y1="28.5" x2="34" y2="35.5" stroke="#475569" strokeWidth="1" opacity="0.55" />
-                    <line x1="37" y1="28.5" x2="37" y2="35.5" stroke="#475569" strokeWidth="1" opacity="0.55" />
-                    {/* Disco interior derecho (volumen 3D) */}
-                    <rect x="41" y="13" width="8" height="38" rx="3.5" fill="url(#dbPlateSide)" />
-                    <rect x="40" y="13" width="7" height="38" rx="3.5" fill="url(#dbPlateOuter)" />
-                    <rect x="41.5" y="16" width="2" height="14" rx="1" fill="#ecfeff" opacity="0.85" />
-                    {/* Disco exterior derecho */}
-                    <rect x="49" y="18" width="7" height="28" rx="3" fill="url(#dbPlateSide)" />
-                    <rect x="48" y="18" width="6" height="28" rx="3" fill="url(#dbPlateOuter)" />
-                    <rect x="49.5" y="20" width="1.8" height="10" rx="0.9" fill="#cffafe" opacity="0.75" />
-                    {/* Tope derecho exterior 3D */}
-                    <rect x="55" y="27" width="5" height="10" rx="2" fill="url(#dbChromeBar)" />
-                  </svg>
-                </div>
-                <div className="space-y-1.5 text-sm leading-relaxed text-slate-700">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-extrabold text-indigo-950 text-sm sm:text-base">
-                      Nota Importante sobre la Versión Actual
-                    </span>
-                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300">
-                      Versión Actual: V.2.6.7
-                    </span>
-                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-200/80 text-slate-700">
-                      Video Demo: V.2.5
-                    </span>
-                  </div>
-                  <p>
-                    La demostración mostrada en este video fue grabada en la versión <strong className="text-slate-900 font-bold">V.2.5</strong>. Desde entonces, el sistema ha recibido constantes actualizaciones con muchas mejoras y nuevas herramientas; actualmente ya se encuentra en la versión <strong className="text-indigo-700 font-extrabold">V.2.6.7</strong> (incluyendo balance mensual con control de gastos y ganancia neta, Dashboard con gráficas interactivas, lector de huella USB en modo continuo, renovación automática de membresías, descuentos / mes gratis y reportes Excel personalizables).
-                  </p>
-                </div>
-              </div>
-            </div>
-          )}
-
           {!isMiCartera && !isInventario360 && (
             <YoutubeEmbed
               videoId={sistema.videoYoutubeId}
@@ -450,13 +526,15 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
             />
           )}
         </section>
+        )}
 
         {/* TABLA COMPARATIVA ESTRATÉGICA: FIXPOS PRO VS SAAS (SOLO TALLER) */}
         {isTallerSystem && (
           <FixPosVsSaasComparison />
         )}
 
-        {/* SECCIÓN: EL PROBLEMA QUE RESUELVE */}
+        {/* SECCIÓN: EL PROBLEMA QUE RESUELVE (EN GYMWEB YA SE ATACA ARRIBA CON H1 + 3 BENEFICIOS + COMPARATIVA) */}
+        {!isGymSystem && (
         <section className="relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 shadow-sm">
           {/* Barra lateral de acento */}
           <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-amber-400 via-orange-500 to-red-500" />
@@ -474,6 +552,7 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
             </p>
           </div>
         </section>
+        )}
 
         {/* SECCIÓN: FUNCIONES Y MÓDULOS PRINCIPALES */}
         <section className="space-y-8">
