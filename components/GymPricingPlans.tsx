@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { CheckCircle2, Download, MessageSquare, Sparkles, Gift, ShieldCheck } from 'lucide-react';
+import { CheckCircle2, Download, MessageSquare, Gift, ShieldCheck } from 'lucide-react';
 
 interface GymPricingPlansProps {
   downloadUrl: string;
@@ -159,7 +159,6 @@ export default function GymPricingPlans({
           <div className="space-y-5 relative z-10">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-emerald-500 text-slate-950 shadow-sm">
-                <Sparkles className="w-3.5 h-3.5" />
                 Más Elegido · Pago Único
               </span>
               <span className="text-xs font-bold text-amber-300">Solo por este mes</span>
@@ -198,7 +197,7 @@ export default function GymPricingPlans({
               </li>
               <li className="flex items-start gap-2.5">
                 <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
-                <span>Acceso a <strong className="text-white">módulos opcionales avanzados</strong> como Balance Mensual (gastos y ganancia neta).</span>
+                <span><strong className="text-white">Respaldos en 1 clic</strong>, gráficas interactivas y reportes exportables a Excel.</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />

@@ -25,7 +25,7 @@ const BENEFITS = [
     badge: 'Cuadra cada peso del día',
     title: 'Control de Caja y Cero Robos',
     description:
-      'Registra cada mensualidad, visita de día, venta de agua o suplementos y gasto con el usuario que cobró. Haz tu corte diario en segundos y evita fugas de efectivo en recepción.',
+      'Registra cada mensualidad, visita de día y venta de agua o suplementos con el usuario que cobró. Haz tu corte diario en segundos y evita fugas de efectivo en recepción.',
   },
 ];
 

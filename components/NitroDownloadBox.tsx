@@ -13,7 +13,6 @@ import {
   Youtube,
   ArrowRight,
   X,
-  Sparkles,
   Lock,
   Loader2,
 } from 'lucide-react';
@@ -440,7 +439,6 @@ export default function NitroDownloadBox({ downloadUrl }: NitroDownloadBoxProps)
             <div className="bg-gradient-to-br from-slate-900 via-slate-800 to-blue-950 text-white rounded-xl p-4 border border-slate-700/60 shadow-md space-y-2.5">
               <div className="space-y-1 text-center sm:text-left">
                 <div className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-blue-400">
-                  <Sparkles className="w-3 h-3" />
                   <span>Soluciones Empresariales</span>
                 </div>
                 <h4 className="text-sm sm:text-base font-bold text-white leading-snug">

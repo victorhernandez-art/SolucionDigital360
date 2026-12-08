@@ -13,7 +13,6 @@ import {
   Youtube,
   ArrowRight,
   X,
-  Sparkles,
   Lock,
   Loader2,
 } from 'lucide-react';
@@ -433,7 +432,6 @@ export default function FilmoraDownloadBox({ downloadUrl }: FilmoraDownloadBoxPr
                   ¿Tienes un negocio o emprendimiento?
                 </span>
                 <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-teal-600 bg-teal-50 px-2 py-0.5 rounded-full border border-teal-200">
-                  <Sparkles className="w-3 h-3" />
                   SaaS Premium
                 </span>
               </div>

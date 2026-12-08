@@ -1,6 +1,13 @@
 # 📜 Historial de Cambios y Registro de Versiones (Changelog)
 ## Solución Digital 360 — Plataforma Web SaaS
 
+## 📌 Versión 1.5.20 — Diciembre 2026: Depuración Visual y Comercial de GymWeb (Sin Balance Mensual, Sin Carrusel 3D y Sin Iconos Sparkles)
+- **🧹 Claridad Comercial en Licencia Vitalicia (`app/sistemas/[slug]/page.tsx`, `components/GymPricingPlans.tsx`, `components/GymCoreBenefits.tsx`, `data/sistemas.ts`):**
+  - Se eliminaron todas las menciones al módulo adicional *Balance Mensual* (y control de gastos/ganancia neta) de la página de GymWeb para mostrar únicamente funciones 100% incluidas dentro del pago único de `$2,000.00 MXN`.
+- **🎨 Estética Limpia y Auténtica (Sin Carrusel 3D en GymWeb ni Iconos `Sparkles`):**
+  - Se eliminó la sección de carrusel 3D (`Gym3DFeatureCards`) de `/sistemas/sistema-gestion-gimnasios` para mantener un flujo más directo y enfocado a conversión.
+  - Se eliminaron todos los iconos `Sparkles` (estrellas estilo IA) en todo el sitio (`app/` y `components/`) para una apariencia más sobria y profesional.
+
 ## 📌 Versión 1.5.19 — Diciembre 2026: Rediseño de Conversión en Página de Venta de GymWeb (Plan Gratis hasta 20 Socios)
 - **🎯 Hero Arriba del Pliegue Orientado a Conversión (`app/sistemas/[slug]/page.tsx`):**
   - Nuevo titular principal (H1) enfocado en el dolor del dueño de gimnasio (*"Evita que entren socios sin pagar: control con lector de huella y cobros por WhatsApp. Pago único, sin mensualidades."*).

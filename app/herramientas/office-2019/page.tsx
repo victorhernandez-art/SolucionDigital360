@@ -9,7 +9,6 @@ import {
   CheckCircle2,
   AppWindow,
   ArrowLeft,
-  Sparkles,
   Check,
   FileSpreadsheet,
   FileText,
@@ -132,7 +131,6 @@ export default function Office2019Page() {
         <section aria-labelledby="apps-incluidas-titulo" className="space-y-6">
           <div className="text-center sm:text-left space-y-2">
             <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blue-600">
-              <Sparkles className="w-4 h-4" />
               <span>Paquetería Completa</span>
             </div>
             <h2 id="apps-incluidas-titulo" className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">

@@ -19,7 +19,6 @@ import {
   Wrench,
   Usb,
   Moon,
-  Sparkles,
   FolderDown,
   PlayCircle,
 } from 'lucide-react';
@@ -209,7 +208,6 @@ export default function TechKitPage() {
         <section aria-labelledby="modulos-techkit-titulo" className="space-y-6">
           <div className="text-center sm:text-left space-y-2">
             <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blue-600">
-              <Sparkles className="w-4 h-4" />
               <span>9 Módulos Integrados</span>
             </div>
             <h2 id="modulos-techkit-titulo" className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">

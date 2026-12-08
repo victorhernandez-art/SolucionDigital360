@@ -94,11 +94,11 @@ export const sistemas: Sistema[] = [
     funciones: [
       "Módulo 1 — Control de Entradas con Lector de Huella USB: Cada socio registra su entrada poniendo su dedo en el lector USB (o con código/búsqueda). Al instante te indica en pantalla si está al corriente o vencido, evitando que entren socios sin pagar.",
       "Módulo 2 — Cobranza Automática y Tickets por WhatsApp: Envía comprobantes de pago y recordatorios a socios por vencer o morosos directo a su WhatsApp en 1 clic, con el nombre y logo de tu gimnasio. También imprime tickets en miniprinter térmica de 58mm u 80mm.",
-      "Módulo 3 — Control de Caja, Ventas y Cero Robos: Unifica en un solo corte diario las mensualidades, visitas de día, ventas de bebidas/suplementos y gastos, separado por efectivo, tarjeta o transferencia y con registro del empleado que cobró.",
+      "Módulo 3 — Control de Caja, Ventas y Cero Robos: Unifica en un solo corte diario las mensualidades, visitas de día y ventas de bebidas/suplementos, separado por efectivo, tarjeta o transferencia y con registro del empleado que cobró.",
       "Módulo 4 — Expediente de Socios con Foto y Visitas de Día: Da de alta a un socio en menos de 1 minuto tomando su foto con la webcam. Botón rápido para cobrar pases de día a visitantes ocasionales sumando directo a la caja.",
       "Módulo 5 — Planes Flexibles, Créditos y Abonos: Configura membresías por día, semana, quincena, mes, trimestre o año (estudiantes, parejas, VIP). Permite dar productos o mensualidades a crédito con saldo pendiente y estado de cuenta por socio.",
       "Módulo 6 — Tienda en Recepción (Bebidas y Suplementos): Vende agua, proteínas, guantes y accesorios con control de existencias, alerta de stock bajo y calculadora de cambio rápida para tu recepcionista.",
-      "Módulo 7 — Balance Mensual y Ganancia Neta (Módulo Opcional): Registra los gastos mensuales de tu gimnasio (renta, luz, nómina, mantenimiento) y revisa en automático tu ingreso total, gastos y ganancia neta real del mes con exportación a Excel.",
+      "Módulo 7 — Gráficas Interactivas y Reportes en Excel: Visualiza en tiempo real tus socios activos, ingresos del día, visitas y socios deudores en un panel con gráficas interactivas, y exporta tus reportes y cortes directamente a Excel.",
       "Módulo 8 — 20 Países, Moneda Local y LADA Automática: Selecciona tu país en Configuración (20 países de Latinoamérica, EE.UU. y España) y el sistema ajusta en automático el símbolo de tu moneda local y la LADA telefónica para WhatsApp.",
       "Módulo 9 — Control desde tu Celular por Wi-Fi (Sin Internet) y Respaldos: Conecta tu celular o tablet dentro del gimnasio escaneando un código QR para cobrar o revisar caja en vivo. Incluye perfiles de Dueño vs. Recepcionista y respaldo completo en 1 clic para USB o Google Drive."
     ],
@@ -116,7 +116,7 @@ export const sistemas: Sistema[] = [
       },
       {
         pregunta: "¿El pago de la Licencia Vitalicia es único o tendré que pagar mensualidades?",
-        respuesta: "Es un pago único definitivo de $2,000.00 MXN para socios ilimitados (precio especial este mes). No cobramos rentas mensuales ni anualidades; conservas el 100% de tus socios del Plan Gratis y además puedes sumar módulos opcionales como Balance Mensual."
+        respuesta: "Es un pago único definitivo de $2,000.00 MXN para socios ilimitados (precio especial este mes). No cobramos rentas mensuales ni anualidades y conservas el 100% de tus socios del Plan Gratis sin pagos recurrentes."
       },
       {
         pregunta: "¿Funciona con lector de huella digital USB?",

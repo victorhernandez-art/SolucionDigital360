@@ -4,7 +4,6 @@ import { useState } from 'react';
 import { 
   Download, 
   ShieldCheck, 
-  Sparkles, 
   CheckCircle2, 
   MessageSquare, 
   Monitor, 

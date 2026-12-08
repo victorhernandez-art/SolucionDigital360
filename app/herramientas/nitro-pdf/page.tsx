@@ -14,7 +14,6 @@ import {
   FileSignature,
   RefreshCw,
   Lock,
-  Sparkles,
   Check,
 } from 'lucide-react';
 
@@ -150,7 +149,6 @@ export default function NitroPdfPage() {
         <section aria-labelledby="funciones-nitro-titulo" className="space-y-6">
           <div className="text-center sm:text-left space-y-2">
             <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-orange-600">
-              <Sparkles className="w-4 h-4" />
               <span>Herramientas & Funcionalidades</span>
             </div>
             <h2 id="funciones-nitro-titulo" className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">

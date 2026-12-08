@@ -13,7 +13,6 @@ import {
   Youtube,
   FolderDown,
   Layers,
-  Sparkles,
   ShieldCheck,
   Check,
   Zap,
@@ -144,7 +143,7 @@ export default function YTDownloaderPage() {
                 3 Ranuras de descarga simultáneas
               </span>
               <span className="flex items-center gap-1.5">
-                <Sparkles className="w-4 h-4 text-purple-600" />
+                <Sliders className="w-4 h-4 text-purple-600" />
                 Modos visuales: Rock, Norteño, Pop, Urbano & Auto
               </span>
             </div>
@@ -167,7 +166,6 @@ export default function YTDownloaderPage() {
         <section aria-labelledby="caracteristicas-especiales-titulo" className="space-y-6">
           <div className="text-center sm:text-left space-y-2">
             <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-600">
-              <Sparkles className="w-4 h-4" />
               <span>Funciones Exclusivas v2.0</span>
             </div>
             <h2 id="caracteristicas-especiales-titulo" className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">

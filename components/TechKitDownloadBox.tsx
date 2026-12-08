@@ -12,7 +12,6 @@ import {
   Youtube,
   ArrowRight,
   X,
-  Sparkles,
   Lock,
   Loader2,
   Wrench,
@@ -429,7 +428,6 @@ export default function TechKitDownloadBox({ downloadUrl }: TechKitDownloadBoxPr
                   ¿Tienes un negocio o emprendimiento?
                 </span>
                 <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-full border border-indigo-200">
-                  <Sparkles className="w-3 h-3" />
                   SaaS Premium
                 </span>
               </div>

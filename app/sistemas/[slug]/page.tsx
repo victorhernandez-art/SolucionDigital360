@@ -8,7 +8,6 @@ import {
   Terminal, 
   MessageSquare, 
   ShoppingBag, 
-  Sparkles,
   ArrowLeft,
   ShieldCheck,
   Zap,
@@ -33,7 +32,6 @@ import LanAndRolesSection from '@/components/LanAndRolesSection';
 import DownloadCtaCard from '@/components/DownloadCtaCard';
 import DemoDownloadButton from '@/components/DemoDownloadButton';
 import HeaderDownloadButton from '@/components/HeaderDownloadButton';
-import Gym3DFeatureCards from '@/components/Gym3DFeatureCards';
 import GymCoreBenefits from '@/components/GymCoreBenefits';
 import GymPricingPlans from '@/components/GymPricingPlans';
 import GymVsSaasComparison from '@/components/GymVsSaasComparison';
@@ -236,7 +234,7 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
                         </span>
                       </div>
                       <p>
-                        Hoy ya incluye <strong className="text-slate-900">Lector de Huella USB continuo</strong>, <strong className="text-slate-900">Balance Mensual (gastos y ganancia neta)</strong>, gráficas interactivas y reportes Excel.
+                        Hoy ya incluye <strong className="text-slate-900">Lector de Huella USB continuo</strong>, <strong className="text-slate-900">renovación automática de membresías</strong>, gráficas interactivas y reportes Excel.
                       </p>
                     </div>
                   </div>
@@ -497,7 +495,6 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
             />
             <GymVsSaasComparison />
             <GymTestimonialsSection />
-            <Gym3DFeatureCards isDetailPage={true} />
             <CurrencySelector systemName="GymWeb" isGym={true} />
           </>
         )}

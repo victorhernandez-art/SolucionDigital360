@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
-import { Maximize2, X, Sparkles, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Maximize2, X, ChevronLeft, ChevronRight } from 'lucide-react';
 
 export interface GymFeatureCard {
   id: string;
@@ -88,7 +88,6 @@ export default function Gym3DFeatureCards({ isDetailPage = false }: Gym3DFeature
       {/* Encabezado elegante y espacioso */}
       <div className="flex items-center justify-between mb-4 md:mb-6 px-1 sm:px-2">
         <div className="inline-flex items-center gap-2">
-          <Sparkles className={`${isDetailPage ? 'w-5 h-5 text-cyan-600' : 'w-3.5 h-3.5 text-cyan-600'}`} />
           <h3 className={`${isDetailPage ? 'text-lg sm:text-2xl font-extrabold text-slate-900 tracking-tight' : 'text-xs sm:text-sm font-bold text-slate-800'}`}>
             {isDetailPage ? 'Así se ve GymWeb en tu recepción' : 'Vistas Reales del Sistema'}
           </h3>
