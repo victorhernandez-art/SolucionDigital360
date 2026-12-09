@@ -34,7 +34,7 @@ export default function Navbar() {
               priority
             />
           </div>
-          <span className="font-extrabold text-xl sm:text-2xl text-slate-900 tracking-tight">
+          <span className="font-heading font-bold text-xl sm:text-2xl text-slate-900 tracking-[-0.01em]">
             Solución Digital <span className="text-blue-600">360</span>
           </span>
         </Link>

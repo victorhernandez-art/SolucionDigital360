@@ -130,7 +130,7 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
                   </span>
                 </div>
 
-                <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-slate-900 tracking-tight leading-[1.15]">
+                <h1 className="text-2xl sm:text-3xl lg:text-[36px] font-bold text-slate-900 tracking-[-0.01em] leading-[1.28]">
                   Evita que entren socios sin pagar: control con lector de huella y cobros por WhatsApp. Pago único, sin mensualidades.
                 </h1>
 

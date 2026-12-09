@@ -156,7 +156,11 @@ Cualquier desarrollador o agente que retome el proyecto puede añadir un nuevo s
 
 ## 📝 Control de Modificaciones del Sistema (Changelog)
 
-### 📌 Versión 1.5.26 — Diciembre 2026 (Actualización Reciente)
+### 📌 Versión 1.5.27 — Diciembre 2026 (Actualización Reciente)
+- **✍️ Tipografía Global Legible para Títulos (`app/layout.tsx`, `tailwind.config.js`, `app/globals.css`, `components/Navbar.tsx`, `app/sistemas/[slug]/page.tsx`):**
+  - Integración de **`Plus Jakarta Sans`** (títulos) e **`Inter`** (textos) con `next/font/google`, ajustando peso (`700`), interlineado (`1.26`–`1.36`) y `letter-spacing` (`-0.008em`) en todos los encabezados del sitio para evitar letras e interlineados pegados.
+
+### 📌 Versión 1.5.26 — Diciembre 2026
 - **🎬 Video Demo Oficial Nativo (MP4) en GymWeb (`app/sistemas/[slug]/page.tsx`, `public/gym/demo-gymweb.mp4`):**
   - Reemplazo del video de YouTube por reproductor HTML5 nativo sin anuncios con el nuevo demo oficial (`V.2.6.8`) optimizado con `faststart` y portada generada automáticamente.
 

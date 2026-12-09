@@ -1,6 +1,12 @@
 # 📜 Historial de Cambios y Registro de Versiones (Changelog)
 ## Solución Digital 360 — Plataforma Web SaaS
 
+## 📌 Versión 1.5.27 — Diciembre 2026: Mejora Tipográfica Global (Plus Jakarta Sans + Inter) y Legibilidad de Títulos
+- **✍️ Tipografía Moderna y Aireada en Todo el Sitio (`app/layout.tsx`, `tailwind.config.js`, `app/globals.css`, `components/Navbar.tsx`, `app/sistemas/[slug]/page.tsx`):**
+  - Se integraron las fuentes oficiales **`Plus Jakarta Sans`** (para todos los títulos `h1`–`h4` y marca) e **`Inter`** (para cuerpo de texto y UI) mediante `next/font/google` (autoalojadas en el build, sin depender de `Segoe UI Black` en Windows).
+  - Se ajustó globalmente el peso (`700`), el interlineado (`1.26`–`1.36`) y el espaciado entre letras (`-0.008em`) de todos los títulos para eliminar el efecto de líneas y letras pegadas.
+  - Se refinó el tamaño y espaciado del titular principal `H1` de **GymWeb** para una lectura clara y balanceada en escritorio y móvil.
+
 ## 📌 Versión 1.5.26 — Diciembre 2026: Reemplazo de Video YouTube por Video Demo Oficial Nativo (MP4) en GymWeb
 - **🎬 Reproductor Nativo HTML5 Sin Anuncios (`app/sistemas/[slug]/page.tsx`, `public/gym/demo-gymweb.mp4`):**
   - Se reemplazó el iframe de YouTube antiguo (`V.2.5`) en `/sistemas/sistema-gestion-gimnasios` por el nuevo video demostrativo oficial `Video_Demo_YouTube_GymWeb_16x9.mp4` optimizado para reproducción web inmediata (`H.264 + faststart` + imagen de portada `demo-gymweb-poster.jpg`).
