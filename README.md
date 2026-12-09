@@ -156,7 +156,11 @@ Cualquier desarrollador o agente que retome el proyecto puede añadir un nuevo s
 
 ## 📝 Control de Modificaciones del Sistema (Changelog)
 
-### 📌 Versión 1.5.25 — Diciembre 2026 (Actualización Reciente)
+### 📌 Versión 1.5.26 — Diciembre 2026 (Actualización Reciente)
+- **🎬 Video Demo Oficial Nativo (MP4) en GymWeb (`app/sistemas/[slug]/page.tsx`, `public/gym/demo-gymweb.mp4`):**
+  - Reemplazo del video de YouTube por reproductor HTML5 nativo sin anuncios con el nuevo demo oficial (`V.2.6.8`) optimizado con `faststart` y portada generada automáticamente.
+
+### 📌 Versión 1.5.25 — Diciembre 2026
 - **📊 Tarjeta de Importación Masiva desde Excel (`.xlsx`) en GymWeb (`components/GymExcelMigrationCard.tsx`, `app/sistemas/[slug]/page.tsx`):**
   - Bloque destacado de migración rápida para gimnasios con 100–200+ socios en Excel: importación en 3 pasos con plantillas oficiales, vista previa inteligente de duplicados/errores y respaldo automático de seguridad.
 

@@ -176,13 +176,36 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
                 </div>
               </div>
 
-              {/* Columna Derecha: Video Demostrativo Arriba del Pliegue + Aviso Compacto V.2.6.8 */}
+              {/* Columna Derecha: Video Demostrativo Oficial Nativo (MP4) Arriba del Pliegue */}
               <div className="lg:col-span-6 space-y-3">
-                <YoutubeEmbed
-                  videoId={sistema.videoYoutubeId}
-                  channelUrl={sistema.canalYoutubeUrl}
-                  title="Demostración oficial de GymWeb — Control con huella y cobros por WhatsApp"
-                />
+                <div className="relative bg-slate-950 rounded-2xl p-2 shadow-xl border border-slate-800 overflow-hidden">
+                  <div className="flex items-center justify-between px-2.5 py-1.5 border-b border-slate-800/80 mb-2">
+                    <div className="flex items-center gap-1.5">
+                      <span className="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block" />
+                      <span className="ml-1.5 text-[11px] font-mono text-slate-300 truncate">
+                        Demo Oficial GymWeb v2.6.8
+                      </span>
+                    </div>
+                    <span className="text-[11px] font-semibold text-emerald-400 bg-emerald-950/80 border border-emerald-800/60 px-2 py-0.5 rounded-full shrink-0">
+                      HD · Sin Anuncios
+                    </span>
+                  </div>
+
+                  <div className="relative aspect-video w-full rounded-xl overflow-hidden bg-black">
+                    <video
+                      controls
+                      playsInline
+                      preload="metadata"
+                      poster="/gym/demo-gymweb-poster.jpg"
+                      className="w-full h-full object-contain bg-black focus:outline-none"
+                    >
+                      <source src="/gym/demo-gymweb.mp4" type="video/mp4" />
+                      Tu navegador no soporta la reproducción de video HTML5.
+                    </video>
+                  </div>
+                </div>
 
                 {/* Nota Compacta de Versión V.2.6.8 con Pesa 3D */}
                 <div className="rounded-2xl border border-indigo-200 bg-gradient-to-r from-indigo-50/90 via-sky-50/80 to-emerald-50/70 p-3.5 shadow-sm">
@@ -231,12 +254,12 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
                         <span className="inline-flex items-center px-2 py-0.5 rounded-full font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300">
                           Versión Actual: V.2.6.8
                         </span>
-                        <span className="inline-flex items-center px-2 py-0.5 rounded-full font-semibold bg-slate-200/80 text-slate-700">
-                          Video grabado en V.2.5
+                        <span className="inline-flex items-center px-2 py-0.5 rounded-full font-semibold bg-indigo-100 text-indigo-800 border border-indigo-200">
+                          Video Demo Actualizado
                         </span>
                       </div>
                       <p>
-                        Hoy ya incluye <strong className="text-slate-900">Lector de Huella USB continuo</strong>, <strong className="text-slate-900">renovación automática de membresías</strong>, gráficas interactivas y reportes Excel.
+                        Incluye <strong className="text-slate-900">Lector de Huella USB continuo</strong>, <strong className="text-slate-900">Importación Masiva desde Excel</strong>, renovación automática de membresías y reportes Excel.
                       </p>
                     </div>
                   </div>

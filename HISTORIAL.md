@@ -1,6 +1,11 @@
 # 📜 Historial de Cambios y Registro de Versiones (Changelog)
 ## Solución Digital 360 — Plataforma Web SaaS
 
+## 📌 Versión 1.5.26 — Diciembre 2026: Reemplazo de Video YouTube por Video Demo Oficial Nativo (MP4) en GymWeb
+- **🎬 Reproductor Nativo HTML5 Sin Anuncios (`app/sistemas/[slug]/page.tsx`, `public/gym/demo-gymweb.mp4`):**
+  - Se reemplazó el iframe de YouTube antiguo (`V.2.5`) en `/sistemas/sistema-gestion-gimnasios` por el nuevo video demostrativo oficial `Video_Demo_YouTube_GymWeb_16x9.mp4` optimizado para reproducción web inmediata (`H.264 + faststart` + imagen de portada `demo-gymweb-poster.jpg`).
+  - Se actualizó la insignia compacta bajo el reproductor a **`Versión Actual: V.2.6.8 · Video Demo Actualizado`**.
+
 ## 📌 Versión 1.5.25 — Diciembre 2026: Bloque Destacado de Importación Masiva desde Excel (.xlsx) en GymWeb
 - **📊 Nueva Tarjeta de Migración Rápida (`components/GymExcelMigrationCard.tsx` y `app/sistemas/[slug]/page.tsx`):**
   - Se agregó un bloque breve y destacado en `/sistemas/sistema-gestion-gimnasios` orientado a dueños de gimnasios que ya llevan su base en hojas de cálculo, destacando la importación masiva desde Excel (`.xlsx`) en 3 pasos (socios, membresías, inventario e historial de pagos), vista previa con detección de duplicados y respaldo automático de seguridad.
