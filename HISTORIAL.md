@@ -1,6 +1,10 @@
 # 📜 Historial de Cambios y Registro de Versiones (Changelog)
 ## Solución Digital 360 — Plataforma Web SaaS
 
+## 📌 Versión 1.5.25 — Diciembre 2026: Bloque Destacado de Importación Masiva desde Excel (.xlsx) en GymWeb
+- **📊 Nueva Tarjeta de Migración Rápida (`components/GymExcelMigrationCard.tsx` y `app/sistemas/[slug]/page.tsx`):**
+  - Se agregó un bloque breve y destacado en `/sistemas/sistema-gestion-gimnasios` orientado a dueños de gimnasios que ya llevan su base en hojas de cálculo, destacando la importación masiva desde Excel (`.xlsx`) en 3 pasos (socios, membresías, inventario e historial de pagos), vista previa con detección de duplicados y respaldo automático de seguridad.
+
 ## 📌 Versión 1.5.24 — Diciembre 2026: Actualización del Instalador Oficial de GymWeb a v2.6.8
 - **📦 Nuevo Instalador Oficial de GymWeb (`data/sistemas.ts` y `app/sistemas/[slug]/page.tsx`):**
   - Actualizado `downloadUrl` al nuevo release **`v2.6.8`**: `https://github.com/victorhernandez-art/sistema-gimnasio/releases/download/v2.6.8/Instalador_GymWeb_Windows_v2.6.8.zip` (`206.55 MB`, SHA-256 `a9a962b0cf595d2ecf0f994e30914fe00463e0657f5f3aceea31ef2390603de2`, HTTP 200 OK verificado).

@@ -156,7 +156,11 @@ Cualquier desarrollador o agente que retome el proyecto puede añadir un nuevo s
 
 ## 📝 Control de Modificaciones del Sistema (Changelog)
 
-### 📌 Versión 1.5.24 — Diciembre 2026 (Actualización Reciente)
+### 📌 Versión 1.5.25 — Diciembre 2026 (Actualización Reciente)
+- **📊 Tarjeta de Importación Masiva desde Excel (`.xlsx`) en GymWeb (`components/GymExcelMigrationCard.tsx`, `app/sistemas/[slug]/page.tsx`):**
+  - Bloque destacado de migración rápida para gimnasios con 100–200+ socios en Excel: importación en 3 pasos con plantillas oficiales, vista previa inteligente de duplicados/errores y respaldo automático de seguridad.
+
+### 📌 Versión 1.5.24 — Diciembre 2026
 - **📦 Instalador Oficial de GymWeb Actualizado a `v2.6.8` (`data/sistemas.ts`, `app/sistemas/[slug]/page.tsx`):**
   - Todos los botones de descarga y badges de versión en `/sistemas/sistema-gestion-gimnasios` ahora apuntan al release **`v2.6.8`** (`Instalador_GymWeb_Windows_v2.6.8.zip`, 206.55 MB, SHA-256 verificado).
 

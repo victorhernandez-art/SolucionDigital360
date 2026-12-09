@@ -34,6 +34,7 @@ import DownloadCtaCard from '@/components/DownloadCtaCard';
 import DemoDownloadButton from '@/components/DemoDownloadButton';
 import HeaderDownloadButton from '@/components/HeaderDownloadButton';
 import GymCoreBenefits from '@/components/GymCoreBenefits';
+import GymExcelMigrationCard from '@/components/GymExcelMigrationCard';
 import GymPricingPlans from '@/components/GymPricingPlans';
 import GymVsSaasComparison from '@/components/GymVsSaasComparison';
 import GymTestimonialsSection from '@/components/GymTestimonialsSection';
@@ -505,10 +506,11 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
           </>
         )}
 
-        {/* BLOQUES DE CONVERSIÓN PARA GIMNASIO: 3 BENEFICIOS, PLANES, COMPARATIVA, TESTIMONIOS, CAPTURAS Y 20 PAÍSES */}
+        {/* BLOQUES DE CONVERSIÓN PARA GIMNASIO: 3 BENEFICIOS, IMPORTACIÓN EXCEL, PLANES, COMPARATIVA, TESTIMONIOS Y 20 PAÍSES */}
         {isGymSystem && (
           <>
             <GymCoreBenefits />
+            <GymExcelMigrationCard />
             <GymPricingPlans
               downloadUrl={sistema.downloadUrl || 'https://github.com/victorhernandez-art/sistema-gimnasio/releases/download/v2.6.8/Instalador_GymWeb_Windows_v2.6.8.zip'}
               whatsappInstallUrl={whatsappGymInstallUrl}
