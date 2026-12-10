@@ -1,6 +1,11 @@
 # 📜 Historial de Cambios y Registro de Versiones (Changelog)
 ## Solución Digital 360 — Plataforma Web SaaS
 
+## 📌 Versión 1.5.29 — Diciembre 2026: Actualización del Instalador Oficial de GymWeb a v2.7.0
+- **📦 Nuevo Enlace Oficial del Instalador (`data/sistemas.ts`, `app/sistemas/[slug]/page.tsx`):**
+  - Se reemplazó `downloadUrl` en todos los botones de descarga de GymWeb (encabezado, tarjeta de Plan Gratis y CTA inferior) por `https://github.com/victorhernandez-art/sistema-gimnasio/releases/download/v2.6.9/Instalador_GymWeb_Windows_v2.7.0.zip` (`206.6 MB`, SHA-256 `5cbb38f65882b674b8630c943d76b790ed0bdf3a5753c2aab909ba97bd929702`, HTTP `200 OK` verificado).
+  - Se actualizaron las etiquetas visibles de versión en `/sistemas/sistema-gestion-gimnasios` de `v2.6.8` a **`v2.7.0`**.
+
 ## 📌 Versión 1.5.28 — Diciembre 2026: Etiqueta de Video Tutorial de Instalación en YouTube en GymWeb
 - **▶️ Acceso Directo al Tutorial Completo (`app/sistemas/[slug]/page.tsx`):**
   - Se agregó una tarjeta/etiqueta destacada de YouTube justo debajo del video demo oficial en `/sistemas/sistema-gestion-gimnasios`, enlazando al video paso a paso de instalación y funcionamiento detallado (`https://www.youtube.com/watch?v=bkRAztASgNY`).

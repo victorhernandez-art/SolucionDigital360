@@ -120,7 +120,7 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
                 <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2">
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-indigo-100 text-indigo-800 border border-indigo-200">
                     <Zap className="w-3.5 h-3.5 text-indigo-600" />
-                    GymWeb v2.6.8
+                    GymWeb v2.7.0
                   </span>
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
                     <WifiOff className="w-3.5 h-3.5" /> 100% Offline
@@ -152,7 +152,7 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
                       sistemaSlug={sistema.slug}
                       sistemaNombre={sistema.nombre}
                       label="Descargar Gratis (hasta 20 socios)"
-                      sublabel="Instalador Windows (.zip) · v2.6.8 · Sin fecha límite"
+                      sublabel="Instalador Windows (.zip) · v2.7.0 · Sin fecha límite"
                       color="indigo"
                     />
                   )}
@@ -185,7 +185,7 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
                       <span className="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block" />
                       <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block" />
                       <span className="ml-1.5 text-[11px] font-mono text-slate-300 truncate">
-                        Demo Oficial GymWeb v2.6.8
+                        Demo Oficial GymWeb v2.7.0
                       </span>
                     </div>
                     <span className="text-[11px] font-semibold text-emerald-400 bg-emerald-950/80 border border-emerald-800/60 px-2 py-0.5 rounded-full shrink-0">
@@ -235,7 +235,7 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
                   </span>
                 </a>
 
-                {/* Nota Compacta de Versión V.2.6.8 con Pesa 3D */}
+                {/* Nota Compacta de Versión V.2.7.0 con Pesa 3D */}
                 <div className="rounded-2xl border border-indigo-200 bg-gradient-to-r from-indigo-50/90 via-sky-50/80 to-emerald-50/70 p-3.5 shadow-sm">
                   <div className="flex items-start gap-3">
                     <div
@@ -280,7 +280,7 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
                     <div className="space-y-1 text-xs leading-relaxed text-slate-700 text-left">
                       <div className="flex flex-wrap items-center gap-1.5">
                         <span className="inline-flex items-center px-2 py-0.5 rounded-full font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300">
-                          Versión Actual: V.2.6.8
+                          Versión Actual: V.2.7.0
                         </span>
                         <span className="inline-flex items-center px-2 py-0.5 rounded-full font-semibold bg-indigo-100 text-indigo-800 border border-indigo-200">
                           Video Demo Actualizado
@@ -400,7 +400,7 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
                         ? "Instalador Windows (.exe) · Prueba 7 Días"
                         : isMiCartera
                         ? "App Android (.apk) · Prueba 30 Días Gratis"
-                        : "Instalador Windows (.zip) · v2.6.8 · Sin fecha límite"
+                        : "Instalador Windows (.zip) · v2.7.0 · Sin fecha límite"
                     }
                     color="indigo"
                   />
@@ -563,7 +563,7 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
             <GymCoreBenefits />
             <GymExcelMigrationCard />
             <GymPricingPlans
-              downloadUrl={sistema.downloadUrl || 'https://github.com/victorhernandez-art/sistema-gimnasio/releases/download/v2.6.8/Instalador_GymWeb_Windows_v2.6.8.zip'}
+              downloadUrl={sistema.downloadUrl || 'https://github.com/victorhernandez-art/sistema-gimnasio/releases/download/v2.6.9/Instalador_GymWeb_Windows_v2.7.0.zip'}
               whatsappInstallUrl={whatsappGymInstallUrl}
               whatsappBuyUrl={whatsappGymBuyUrl}
             />

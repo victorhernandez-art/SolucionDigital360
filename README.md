@@ -156,7 +156,11 @@ Cualquier desarrollador o agente que retome el proyecto puede añadir un nuevo s
 
 ## 📝 Control de Modificaciones del Sistema (Changelog)
 
-### 📌 Versión 1.5.28 — Diciembre 2026 (Actualización Reciente)
+### 📌 Versión 1.5.29 — Diciembre 2026 (Actualización Reciente)
+- **📦 Instalador Oficial de GymWeb Actualizado a `v2.7.0` (`data/sistemas.ts`, `app/sistemas/[slug]/page.tsx`):**
+  - Actualizada la URL de descarga en todos los botones de GymWeb a `Instalador_GymWeb_Windows_v2.7.0.zip` (release `v2.6.9`, 206.6 MB, SHA-256 `5cbb38f65882b674b8630c943d76b790ed0bdf3a5753c2aab909ba97bd929702`, HTTP 200 OK verificado) y etiquetas de versión a **`v2.7.0`**.
+
+### 📌 Versión 1.5.28 — Diciembre 2026
 - **▶️ Etiqueta de Tutorial de Instalación en YouTube en GymWeb (`app/sistemas/[slug]/page.tsx`):**
   - Se añadió debajo del reproductor demo un acceso directo en estilo YouTube hacia el video oficial de instalación paso a paso y funcionamiento detallado (`https://www.youtube.com/watch?v=bkRAztASgNY`).
 
