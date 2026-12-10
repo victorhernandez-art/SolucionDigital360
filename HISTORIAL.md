@@ -1,6 +1,10 @@
 # 📜 Historial de Cambios y Registro de Versiones (Changelog)
 ## Solución Digital 360 — Plataforma Web SaaS
 
+## 📌 Versión 1.5.28 — Diciembre 2026: Etiqueta de Video Tutorial de Instalación en YouTube en GymWeb
+- **▶️ Acceso Directo al Tutorial Completo (`app/sistemas/[slug]/page.tsx`):**
+  - Se agregó una tarjeta/etiqueta destacada de YouTube justo debajo del video demo oficial en `/sistemas/sistema-gestion-gimnasios`, enlazando al video paso a paso de instalación y funcionamiento detallado (`https://www.youtube.com/watch?v=bkRAztASgNY`).
+
 ## 📌 Versión 1.5.27 — Diciembre 2026: Mejora Tipográfica Global (Plus Jakarta Sans + Inter) y Legibilidad de Títulos
 - **✍️ Tipografía Moderna y Aireada en Todo el Sitio (`app/layout.tsx`, `tailwind.config.js`, `app/globals.css`, `components/Navbar.tsx`, `app/sistemas/[slug]/page.tsx`):**
   - Se integraron las fuentes oficiales **`Plus Jakarta Sans`** (para todos los títulos `h1`–`h4` y marca) e **`Inter`** (para cuerpo de texto y UI) mediante `next/font/google` (autoalojadas en el build, sin depender de `Segoe UI Black` en Windows).

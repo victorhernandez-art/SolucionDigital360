@@ -207,6 +207,34 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
                   </div>
                 </div>
 
+                {/* Etiqueta YouTube: Video tutorial de instalación y funcionamiento detallado */}
+                <a
+                  href="https://www.youtube.com/watch?v=bkRAztASgNY"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 px-4 py-3 rounded-2xl bg-red-50/90 hover:bg-red-100/80 border border-red-200/90 shadow-sm transition-all"
+                >
+                  <div className="flex items-center gap-3 text-left min-w-0">
+                    <span className="w-9 h-9 rounded-xl bg-red-600 text-white flex items-center justify-center shrink-0 shadow-sm group-hover:scale-105 transition-transform">
+                      <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                      </svg>
+                    </span>
+                    <div className="text-xs leading-snug">
+                      <p className="font-bold text-slate-900">
+                        ¿Quieres ver la instalación paso a paso y el funcionamiento a detalle?
+                      </p>
+                      <p className="text-red-700 font-medium">
+                        Mira el video tutorial completo en nuestro canal de YouTube
+                      </p>
+                    </div>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-red-600 group-hover:bg-red-700 text-white text-xs font-bold shrink-0 shadow-sm transition-colors">
+                    <span>Ver en YouTube</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </span>
+                </a>
+
                 {/* Nota Compacta de Versión V.2.6.8 con Pesa 3D */}
                 <div className="rounded-2xl border border-indigo-200 bg-gradient-to-r from-indigo-50/90 via-sky-50/80 to-emerald-50/70 p-3.5 shadow-sm">
                   <div className="flex items-start gap-3">
