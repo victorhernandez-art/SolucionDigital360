@@ -87,10 +87,19 @@ export default function OfficeDownloadBox({ downloadUrl }: OfficeDownloadBoxProp
   // Escuchar eventos globales de incremento para actualizar el marcador en tiempo real
   useEffect(() => {
     const handleExternalIncrement = (e: Event) => {
-      const customEvent = e as CustomEvent<{ sistema?: string; count?: number }>;
+      const customEvent = e as CustomEvent<{ sistema?: string; count?: number; delta?: number; authoritative?: boolean }>;
       if (!customEvent.detail?.sistema || customEvent.detail.sistema === 'office-2019') {
         setDownloadCount((prev) => {
-          const updated = customEvent.detail?.count ? Math.max(prev + 1, customEvent.detail.count) : prev + 1;
+          let updated = prev;
+          if (customEvent.detail?.authoritative && typeof customEvent.detail?.count === 'number') {
+            updated = customEvent.detail.count;
+          } else if (typeof customEvent.detail?.count === 'number') {
+            updated = Math.max(prev, customEvent.detail.count);
+          } else if (typeof customEvent.detail?.delta === 'number') {
+            updated = prev + customEvent.detail.delta;
+          } else {
+            updated = prev + 1;
+          }
           try {
             localStorage.setItem(storageKey, updated.toString());
           } catch {}
@@ -104,13 +113,11 @@ export default function OfficeDownloadBox({ downloadUrl }: OfficeDownloadBoxProp
 
   // Sincronizar contador de descargas
   useEffect(() => {
-    let localSavedVal = baseCount;
     try {
       const stored = localStorage.getItem(storageKey);
       if (stored) {
         const parsed = parseInt(stored, 10);
         if (!isNaN(parsed) && parsed >= baseCount) {
-          localSavedVal = parsed;
           setDownloadCount(parsed);
         }
       }
@@ -120,10 +127,9 @@ export default function OfficeDownloadBox({ downloadUrl }: OfficeDownloadBoxProp
       .then((res) => res.json())
       .then((data) => {
         if (data && typeof data.count === 'number') {
-          const highest = Math.max(data.count, localSavedVal);
-          setDownloadCount(highest);
+          setDownloadCount(data.count);
           try {
-            localStorage.setItem(storageKey, highest.toString());
+            localStorage.setItem(storageKey, data.count.toString());
           } catch {}
         }
       })
@@ -184,10 +190,9 @@ export default function OfficeDownloadBox({ downloadUrl }: OfficeDownloadBoxProp
       });
       const data = await res.json();
       if (data && typeof data.count === 'number') {
-        const finalCount = Math.max(data.count, nextCount);
-        setDownloadCount(finalCount);
+        setDownloadCount(data.count);
         try {
-          localStorage.setItem(storageKey, finalCount.toString());
+          localStorage.setItem(storageKey, data.count.toString());
         } catch {}
       }
     } catch (err) {

@@ -71,11 +71,17 @@ export default function HeaderDownloadButton({
     const isCotizador = sistemaSlug.includes('cotiza');
     const isGym = sistemaSlug.includes('gimnasio') || sistemaSlug.includes('gym');
     const isTaller = sistemaSlug.includes('tecnico') || sistemaSlug.includes('taller');
+    const isMiCartera = sistemaSlug === 'mi-cartera-prestamos-android';
+    const isInventario360 = sistemaSlug === 'inventario-360-android';
 
     const storageKey = isGym
       ? 'sd360_downloads_gym'
       : isCotizador
       ? 'sd360_downloads_cotizador'
+      : isMiCartera
+      ? 'sd360_downloads_micartera'
+      : isInventario360
+      ? 'sd360_downloads_inventario360'
       : isTaller
       ? 'sd360_downloads_taller'
       : `sd360_downloads_${sistemaSlug}`;
@@ -88,22 +94,27 @@ export default function HeaderDownloadButton({
       ? 'sistema-gestion-tecnicos'
       : sistemaSlug;
 
-    let nextCount = 1;
+    let optimisticCount: number | null = null;
     try {
       const stored = localStorage.getItem(storageKey);
-      const parsed = stored ? parseInt(stored, 10) : 0;
-      nextCount = parsed + 1;
-      localStorage.setItem(storageKey, nextCount.toString());
+      const parsed = stored ? parseInt(stored, 10) : NaN;
+      if (!isNaN(parsed)) {
+        optimisticCount = parsed + 1;
+        localStorage.setItem(storageKey, optimisticCount.toString());
+      }
     } catch {}
 
-    // Notificar en tiempo real a todos los componentes que muestren el marcador
+    // Notificar incremento optimista (+1 exacto)
     window.dispatchEvent(
       new CustomEvent('sd360_download_incremented', {
-        detail: { sistema: slugParam, count: nextCount },
+        detail:
+          optimisticCount !== null
+            ? { sistema: slugParam, count: optimisticCount }
+            : { sistema: slugParam, delta: 1 },
       })
     );
 
-    // 3. Registrar en backend
+    // 3. Registrar en backend y sincronizar el conteo real del servidor
     try {
       const res = await fetch('/api/downloads', {
         method: 'POST',
@@ -112,13 +123,12 @@ export default function HeaderDownloadButton({
       });
       const data = await res.json();
       if (data && typeof data.count === 'number') {
-        const finalCount = Math.max(data.count, nextCount);
         try {
-          localStorage.setItem(storageKey, finalCount.toString());
+          localStorage.setItem(storageKey, data.count.toString());
         } catch {}
         window.dispatchEvent(
           new CustomEvent('sd360_download_incremented', {
-            detail: { sistema: slugParam, count: finalCount },
+            detail: { sistema: slugParam, count: data.count, authoritative: true },
           })
         );
       }

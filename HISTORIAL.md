@@ -1,6 +1,11 @@
 # 📜 Historial de Cambios y Registro de Versiones (Changelog)
 ## Solución Digital 360 — Plataforma Web SaaS
 
+## 📌 Versión 1.5.30 — Diciembre 2026: Corrección de Doble Conteo (+2) en Marcadores de Descargas
+- **🔢 Incremento Exacto (+1 por clic) en Todo el Sitio (`DownloadCtaCard.tsx`, `HeaderDownloadButton.tsx`, `GymPricingPlans.tsx` y cajas de herramientas):**
+  - Se corrigió el error en el listener `sd360_download_incremented` que aplicaba `Math.max(prev + 1, count)` tanto al recibir su propio evento como al recibir la segunda notificación tras la respuesta del servidor, causando que cada descarga sumara `+2` en pantalla y en `localStorage`.
+  - Ahora el listener aplica el valor recibido de forma idempotente (`Math.max(prev, count)` para actualización optimista y valor exacto `authoritative` del backend tras `POST /api/downloads`), y la sincronización inicial (`GET /api/downloads`) toma el conteo real del servidor como fuente de verdad para corregir cualquier caché previa inflada.
+
 ## 📌 Versión 1.5.29 — Diciembre 2026: Actualización del Instalador Oficial de GymWeb a v2.7.0
 - **📦 Nuevo Enlace Oficial del Instalador (`data/sistemas.ts`, `app/sistemas/[slug]/page.tsx`):**
   - Se reemplazó `downloadUrl` en todos los botones de descarga de GymWeb (encabezado, tarjeta de Plan Gratis y CTA inferior) por `https://github.com/victorhernandez-art/sistema-gimnasio/releases/download/v2.6.9/Instalador_GymWeb_Windows_v2.7.0.zip` (`206.6 MB`, SHA-256 `5cbb38f65882b674b8630c943d76b790ed0bdf3a5753c2aab909ba97bd929702`, HTTP `200 OK` verificado).

@@ -55,22 +55,18 @@ export default function DownloadCtaCard({
 
   // Sincronizar contador: primero desde localStorage local y luego validando con servidor
   useEffect(() => {
-    let localSavedVal = baseCount;
     try {
       const stored = localStorage.getItem(storageKey);
       if (stored) {
         const parsed = parseInt(stored, 10);
         if (isCotizador && (parsed > 0 || isNaN(parsed))) {
           localStorage.removeItem(storageKey);
-          localSavedVal = 0;
           setDownloadCount(0);
         } else if (!isGym && !isCotizador && !isMiCartera && !isInventario360 && (parsed > 100 || isNaN(parsed) || parsed < 30)) {
           // Limpiar caché vieja de 540 para FixPOS Pro e inicializar en la base oficial de 30
           localStorage.setItem(storageKey, '30');
-          localSavedVal = 30;
           setDownloadCount(30);
         } else if (!isNaN(parsed) && parsed >= baseCount) {
-          localSavedVal = parsed;
           setDownloadCount(parsed);
         }
       }
@@ -83,10 +79,9 @@ export default function DownloadCtaCard({
       .then((res) => res.json())
       .then((data) => {
         if (data && typeof data.count === 'number') {
-          const highest = Math.max(data.count, localSavedVal);
-          setDownloadCount(highest);
+          setDownloadCount(data.count);
           try {
-            localStorage.setItem(storageKey, highest.toString());
+            localStorage.setItem(storageKey, data.count.toString());
           } catch {}
         }
       })
@@ -98,11 +93,25 @@ export default function DownloadCtaCard({
   // Escuchar eventos globales de incremento (ej. clic en el botón superior del encabezado)
   useEffect(() => {
     const handleExternalDownload = (e: Event) => {
-      const customEvent = e as CustomEvent<{ sistema?: string; count?: number }>;
+      const customEvent = e as CustomEvent<{
+        sistema?: string;
+        count?: number;
+        delta?: number;
+        authoritative?: boolean;
+      }>;
       const targetSlug = isCotizador ? 'cotizador' : (sistemaSlug || (isGym ? 'sistema-gestion-gimnasios' : 'sistema-gestion-tecnicos'));
       if (!customEvent.detail?.sistema || customEvent.detail.sistema === targetSlug) {
         setDownloadCount((prev) => {
-          const updated = customEvent.detail?.count ? Math.max(prev + 1, customEvent.detail.count) : prev + 1;
+          let updated = prev;
+          if (customEvent.detail?.authoritative && typeof customEvent.detail?.count === 'number') {
+            updated = customEvent.detail.count;
+          } else if (typeof customEvent.detail?.count === 'number') {
+            updated = Math.max(prev, customEvent.detail.count);
+          } else if (typeof customEvent.detail?.delta === 'number') {
+            updated = prev + customEvent.detail.delta;
+          } else {
+            updated = prev + 1;
+          }
           try {
             localStorage.setItem(storageKey, updated.toString());
           } catch {}
@@ -150,10 +159,9 @@ export default function DownloadCtaCard({
       });
       const data = await res.json();
       if (data && typeof data.count === 'number') {
-        const finalCount = Math.max(data.count, nextCount);
-        setDownloadCount(finalCount);
+        setDownloadCount(data.count);
         try {
-          localStorage.setItem(storageKey, finalCount.toString());
+          localStorage.setItem(storageKey, data.count.toString());
         } catch {}
       }
     } catch (err) {

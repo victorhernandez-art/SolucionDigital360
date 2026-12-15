@@ -156,7 +156,11 @@ Cualquier desarrollador o agente que retome el proyecto puede añadir un nuevo s
 
 ## 📝 Control de Modificaciones del Sistema (Changelog)
 
-### 📌 Versión 1.5.29 — Diciembre 2026 (Actualización Reciente)
+### 📌 Versión 1.5.30 — Diciembre 2026 (Actualización Reciente)
+- **🔢 Corrección de Doble Conteo en Descargas (`DownloadCtaCard.tsx`, `HeaderDownloadButton.tsx`, `GymPricingPlans.tsx` y cajas de herramientas):**
+  - Se eliminó el incremento doble (`+2` por clic) en el evento `sd360_download_incremented`, garantizando exactamente **`+1` por descarga** desde cualquier botón (superior, planes o CTA inferior) y sincronizando el marcador con el valor real del servidor.
+
+### 📌 Versión 1.5.29 — Diciembre 2026
 - **📦 Instalador Oficial de GymWeb Actualizado a `v2.7.0` (`data/sistemas.ts`, `app/sistemas/[slug]/page.tsx`):**
   - Actualizada la URL de descarga en todos los botones de GymWeb a `Instalador_GymWeb_Windows_v2.7.0.zip` (release `v2.6.9`, 206.6 MB, SHA-256 `5cbb38f65882b674b8630c943d76b790ed0bdf3a5753c2aab909ba97bd929702`, HTTP 200 OK verificado) y etiquetas de versión a **`v2.7.0`**.
 

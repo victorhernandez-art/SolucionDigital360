@@ -91,11 +91,23 @@ export default function OfficeDualDownloadBox({
   // Escuchar eventos globales de incremento para actualizar los marcadores en tiempo real
   useEffect(() => {
     const handleExternalIncrement = (e: Event) => {
-      const customEvent = e as CustomEvent<{ sistema?: string; count?: number }>;
+      const customEvent = e as CustomEvent<{ sistema?: string; count?: number; delta?: number; authoritative?: boolean }>;
       const sistema = customEvent.detail?.sistema;
+      const computeNext = (prev: number) => {
+        if (customEvent.detail?.authoritative && typeof customEvent.detail?.count === 'number') {
+          return customEvent.detail.count;
+        }
+        if (typeof customEvent.detail?.count === 'number') {
+          return Math.max(prev, customEvent.detail.count);
+        }
+        if (typeof customEvent.detail?.delta === 'number') {
+          return prev + customEvent.detail.delta;
+        }
+        return prev + 1;
+      };
       if (sistema === 'office-2016' || sistema === 'office_2016') {
         setCount2016((prev) => {
-          const updated = customEvent.detail?.count ? Math.max(prev + 1, customEvent.detail.count) : prev + 1;
+          const updated = computeNext(prev);
           try {
             localStorage.setItem(storageKey2016, updated.toString());
           } catch {}
@@ -103,7 +115,7 @@ export default function OfficeDualDownloadBox({
         });
       } else if (sistema === 'office-2013' || sistema === 'office_2013') {
         setCount2013((prev) => {
-          const updated = customEvent.detail?.count ? Math.max(prev + 1, customEvent.detail.count) : prev + 1;
+          const updated = computeNext(prev);
           try {
             localStorage.setItem(storageKey2013, updated.toString());
           } catch {}
@@ -118,14 +130,11 @@ export default function OfficeDualDownloadBox({
 
   // Sincronizar contadores de ambas versiones
   useEffect(() => {
-    let localVal2016 = baseCount2016;
-    let localVal2013 = baseCount2013;
     try {
       const s16 = localStorage.getItem(storageKey2016);
       if (s16) {
         const p16 = parseInt(s16, 10);
         if (!isNaN(p16) && p16 >= baseCount2016) {
-          localVal2016 = p16;
           setCount2016(p16);
         }
       }
@@ -133,7 +142,6 @@ export default function OfficeDualDownloadBox({
       if (s13) {
         const p13 = parseInt(s13, 10);
         if (!isNaN(p13) && p13 >= baseCount2013) {
-          localVal2013 = p13;
           setCount2013(p13);
         }
       }
@@ -144,10 +152,9 @@ export default function OfficeDualDownloadBox({
       .then((res) => res.json())
       .then((data) => {
         if (data && typeof data.count === 'number') {
-          const highest = Math.max(data.count, localVal2016);
-          setCount2016(highest);
+          setCount2016(data.count);
           try {
-            localStorage.setItem(storageKey2016, highest.toString());
+            localStorage.setItem(storageKey2016, data.count.toString());
           } catch {}
         }
       })
@@ -158,10 +165,9 @@ export default function OfficeDualDownloadBox({
       .then((res) => res.json())
       .then((data) => {
         if (data && typeof data.count === 'number') {
-          const highest = Math.max(data.count, localVal2013);
-          setCount2013(highest);
+          setCount2013(data.count);
           try {
-            localStorage.setItem(storageKey2013, highest.toString());
+            localStorage.setItem(storageKey2013, data.count.toString());
           } catch {}
         }
       })
@@ -231,14 +237,13 @@ export default function OfficeDualDownloadBox({
       });
       const data = await res.json();
       if (data && typeof data.count === 'number') {
-        const finalCount = Math.max(data.count, nextCount);
         if (is16) {
-          setCount2016(finalCount);
+          setCount2016(data.count);
         } else {
-          setCount2013(finalCount);
+          setCount2013(data.count);
         }
         try {
-          localStorage.setItem(activeStorageKey, finalCount.toString());
+          localStorage.setItem(activeStorageKey, data.count.toString());
         } catch {}
       }
     } catch (err) {

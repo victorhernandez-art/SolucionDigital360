@@ -25,17 +25,22 @@ export default function GymPricingPlans({
     const storageKey = 'sd360_downloads_gym';
     const slugParam = 'sistema-gestion-gimnasios';
 
-    let nextCount = 376;
+    let optimisticCount: number | null = null;
     try {
       const stored = localStorage.getItem(storageKey);
-      const parsed = stored ? parseInt(stored, 10) : 375;
-      nextCount = (isNaN(parsed) ? 375 : parsed) + 1;
-      localStorage.setItem(storageKey, nextCount.toString());
+      const parsed = stored ? parseInt(stored, 10) : NaN;
+      if (!isNaN(parsed)) {
+        optimisticCount = parsed + 1;
+        localStorage.setItem(storageKey, optimisticCount.toString());
+      }
     } catch {}
 
     window.dispatchEvent(
       new CustomEvent('sd360_download_incremented', {
-        detail: { sistema: slugParam, count: nextCount },
+        detail:
+          optimisticCount !== null
+            ? { sistema: slugParam, count: optimisticCount }
+            : { sistema: slugParam, delta: 1 },
       }),
     );
 
@@ -47,13 +52,12 @@ export default function GymPricingPlans({
       });
       const data = await res.json();
       if (data && typeof data.count === 'number') {
-        const finalCount = Math.max(data.count, nextCount);
         try {
-          localStorage.setItem(storageKey, finalCount.toString());
+          localStorage.setItem(storageKey, data.count.toString());
         } catch {}
         window.dispatchEvent(
           new CustomEvent('sd360_download_incremented', {
-            detail: { sistema: slugParam, count: finalCount },
+            detail: { sistema: slugParam, count: data.count, authoritative: true },
           }),
         );
       }
