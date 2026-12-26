@@ -1,6 +1,11 @@
 # 📜 Historial de Cambios y Registro de Versiones (Changelog)
 ## Solución Digital 360 — Plataforma Web SaaS
 
+## 📌 Versión 1.5.31 — Diciembre 2026: Cambio de Contraseña y Validación Segura SHA-256 en `/admin/metricas`
+- **🔐 Autenticación Centralizada Sin Texto Plano (`lib/adminAuth.ts`, `app/api/app-ping/route.ts`, `app/api/gym-cloud/route.ts`, `app/api/gym-licenses/route.ts`):**
+  - Se reemplazó la contraseña predeterminada anterior del panel `/admin/metricas` por la nueva clave configurada por el administrador, validada mediante hash `SHA-256` con sal y comparación en tiempo constante (`crypto.timingSafeEqual`) para evitar exponerla en texto plano dentro del repositorio.
+  - Se mantiene soporte prioritario para la variable de entorno `METRICS_ADMIN_KEY` en servidor.
+
 ## 📌 Versión 1.5.30 — Diciembre 2026: Corrección de Doble Conteo (+2) en Marcadores de Descargas
 - **🔢 Incremento Exacto (+1 por clic) en Todo el Sitio (`DownloadCtaCard.tsx`, `HeaderDownloadButton.tsx`, `GymPricingPlans.tsx` y cajas de herramientas):**
   - Se corrigió el error en el listener `sd360_download_incremented` que aplicaba `Math.max(prev + 1, count)` tanto al recibir su propio evento como al recibir la segunda notificación tras la respuesta del servidor, causando que cada descarga sumara `+2` en pantalla y en `localStorage`.

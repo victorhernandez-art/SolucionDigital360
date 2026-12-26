@@ -156,7 +156,11 @@ Cualquier desarrollador o agente que retome el proyecto puede añadir un nuevo s
 
 ## 📝 Control de Modificaciones del Sistema (Changelog)
 
-### 📌 Versión 1.5.30 — Diciembre 2026 (Actualización Reciente)
+### 📌 Versión 1.5.31 — Diciembre 2026 (Actualización Reciente)
+- **🔐 Actualización de Clave de Administrador de `/admin/metricas` (`lib/adminAuth.ts`, `/api/app-ping`, `/api/gym-cloud`, `/api/gym-licenses`):**
+  - Cambio de contraseña administrativa con validación centralizada mediante hash `SHA-256` + `timingSafeEqual` (sin contraseña en texto plano en el repositorio).
+
+### 📌 Versión 1.5.30 — Diciembre 2026
 - **🔢 Corrección de Doble Conteo en Descargas (`DownloadCtaCard.tsx`, `HeaderDownloadButton.tsx`, `GymPricingPlans.tsx` y cajas de herramientas):**
   - Se eliminó el incremento doble (`+2` por clic) en el evento `sd360_download_incremented`, garantizando exactamente **`+1` por descarga** desde cualquier botón (superior, planes o CTA inferior) y sincronizando el marcador con el valor real del servidor.
 

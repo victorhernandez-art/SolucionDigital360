@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { supabase } from '@/lib/supabase';
+import { isValidAdminKey } from '@/lib/adminAuth';
 
 export const dynamic = 'force-dynamic';
 
-const ADMIN_KEY = process.env.METRICS_ADMIN_KEY || 'sd360-metricas';
 const SELECT_COLS =
   'pc_id, gym_nombre, version, activo, fecha_vencimiento, dias_gracia, ultimo_respaldo, ultimo_archivo, tamano_bytes, ultima_conexion, notas';
 
@@ -135,7 +135,7 @@ function enrichRow(raw: GymCloudRow, today: string): GymCloudComputed {
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
   const key = searchParams.get('key') || '';
-  if (key !== ADMIN_KEY) {
+  if (!isValidAdminKey(key)) {
     return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
   }
 
@@ -190,7 +190,7 @@ export async function GET(request: NextRequest) {
 export async function PATCH(request: NextRequest) {
   const { searchParams } = new URL(request.url);
   const key = searchParams.get('key') || '';
-  if (key !== ADMIN_KEY) {
+  if (!isValidAdminKey(key)) {
     return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
   }
 

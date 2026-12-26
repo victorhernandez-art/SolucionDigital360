@@ -2,11 +2,11 @@ import { NextRequest, NextResponse } from 'next/server';
 import fs from 'node:fs';
 import path from 'node:path';
 import { supabase } from '@/lib/supabase';
+import { isValidAdminKey } from '@/lib/adminAuth';
 
 export const dynamic = 'force-dynamic';
 
 const LOCAL_FILE = path.join(process.cwd(), 'data', 'app_installations.json');
-const ADMIN_KEY = process.env.METRICS_ADMIN_KEY || 'sd360-metricas';
 const DEFAULT_BLOCK_MSG =
   'El acceso a esta aplicación ha sido suspendido. Contacta a Solución Digital 360 por WhatsApp para reactivarla.';
 
@@ -210,7 +210,7 @@ export async function POST(request: NextRequest) {
 export async function PATCH(request: NextRequest) {
   const { searchParams } = new URL(request.url);
   const key = searchParams.get('key') || '';
-  if (key !== ADMIN_KEY) {
+  if (!isValidAdminKey(key)) {
     return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
   }
   try {
@@ -257,7 +257,7 @@ export async function PATCH(request: NextRequest) {
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
   const key = searchParams.get('key') || '';
-  if (key !== ADMIN_KEY) {
+  if (!isValidAdminKey(key)) {
     return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
   }
 

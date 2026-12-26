@@ -3,10 +3,10 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { supabase } from '@/lib/supabase';
+import { isValidAdminKey } from '@/lib/adminAuth';
 
 export const dynamic = 'force-dynamic';
 
-const ADMIN_KEY = process.env.METRICS_ADMIN_KEY || 'sd360-metricas';
 const GYMPRO_HMAC_SECRET = process.env.GYMPRO_HMAC_SECRET || 'SistemaGymPro2025-OficialSalt!XZ9k';
 const LOCAL_HISTORY_FILE = path.join(process.cwd(), 'data', 'gym_licenses_history.json');
 
@@ -202,7 +202,7 @@ async function loadHistory(): Promise<{ source: 'supabase' | 'local'; records: L
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
   const key = searchParams.get('key') || '';
-  if (key !== ADMIN_KEY) {
+  if (!isValidAdminKey(key)) {
     return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
   }
 
@@ -221,7 +221,7 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
   const { searchParams } = new URL(request.url);
   const key = searchParams.get('key') || '';
-  if (key !== ADMIN_KEY) {
+  if (!isValidAdminKey(key)) {
     return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
   }
 
@@ -382,7 +382,7 @@ export async function DELETE(request: NextRequest) {
   const key = searchParams.get('key') || '';
   const id = searchParams.get('id') || '';
 
-  if (key !== ADMIN_KEY) {
+  if (!isValidAdminKey(key)) {
     return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
   }
   if (!id) {
