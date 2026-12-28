@@ -1,6 +1,11 @@
 # 📜 Historial de Cambios y Registro de Versiones (Changelog)
 ## Solución Digital 360 — Plataforma Web SaaS
 
+## 📌 Versión 1.5.33 — Diciembre 2026: Nueva Estrategia Comercial Freemium de GymWeb (Sistema Gratis Hasta 20 Socios Sin Precio Visible)
+- **🎁 Posicionamiento 100% Gratuito para Empezar (`data/sistemas.ts`, `app/sistemas/[slug]/page.tsx`, `components/GymPricingPlans.tsx`, `components/GymVsSaasComparison.tsx`, `components/GymCashShiftCard.tsx`, `components/DownloadCtaCard.tsx`):**
+  - Se eliminó por completo la referencia visible al precio de `$2,000.00 MXN` y `$3,500.00 MXN` en el catálogo principal y en toda la página de GymWeb (`/sistemas/sistema-gestion-gimnasios`).
+  - GymWeb ahora se presenta en el catálogo principal con insignia **`Gratis`** (`esGratis: true`, `precio: "Gratis"`) para maximizar descargas y adopción real con hasta 20 socios sin límite de tiempo; el escalamiento a socios ilimitados se cotiza directamente por WhatsApp cuando el cliente ya domina el sistema.
+
 ## 📌 Versión 1.5.32 — Diciembre 2026: Actualización Oficial de GymWeb a v2.7.2 (Turnos de Caja con Arqueo Ciego + Soporte Dual DigitalPersona y ZKTeco ZK9500)
 - **📦 Nuevo Instalador Oficial v2.7.2 (`data/sistemas.ts`, `app/sistemas/[slug]/page.tsx`, `components/GymPricingPlans.tsx`):**
   - Actualizado `downloadUrl` al release oficial `v.2.7.2` (`Instalador_GymWeb_Windows_v2.7.2.zip`, `216.81 MB`, SHA-256 `f9df01608f92e993d1ba8b2ac321a24a2708b79d8fd3ab1af56b4d63e82ce121`).

@@ -29,9 +29,9 @@ const COMPARISON_ROWS: GymComparisonRow[] = [
     otros: '$7,200 a $14,400 MXN cada año ($600 – $1,200/mes).',
     otrosDetalle:
       'Pagas renta de por vida. Si un mes no pagas la suscripción, te bloquean el acceso a tu negocio.',
-    gymweb: '$2,000 MXN pago único (o $0 hasta 20 socios).',
+    gymweb: 'Gratis hasta 20 socios (sin fecha límite ni mensualidades).',
     gymwebDetalle:
-      'Un solo pago definitivo sin mensualidades. Ahorras entre $5,200 y $12,400 MXN desde el primer año.',
+      'Empieza sin pagar nada y sin tarjeta. Cuando superes 20 socios, activas licencia definitiva de pago único sin rentas mensuales.',
   },
   {
     criterio: 'Si se cae el internet',
@@ -59,7 +59,7 @@ const COMPARISON_ROWS: GymComparisonRow[] = [
     otros: 'Solo corte general o exigen planes Pro mucho más caros.',
     otrosDetalle:
       'Muestran el total esperado al empleado o te obligan a subir a suscripciones mensuales más costosas para controlar turnos.',
-    gymweb: 'Incluido gratis en el pago único — con arqueo ciego y corte por WhatsApp.',
+    gymweb: 'Incluido gratis desde el día 1 — con arqueo ciego y corte por WhatsApp.',
     gymwebDetalle:
       'Arqueo ciego para recepcionistas, desglose automático Efectivo/Tarjeta/Transferencia, retiros de caja y corte visual con tu logotipo directo al WhatsApp del dueño (y desactivable en 1 clic desde Configuración si atiendes tú solo).',
   },
@@ -119,7 +119,7 @@ export default function GymVsSaasComparison() {
                 Otros sistemas ($7,200 – $14,400/año)
               </th>
               <th className="py-4 px-6 text-sm font-bold uppercase tracking-wider w-[37.5%] bg-indigo-950 text-emerald-400">
-                GymWeb ($2,000 MXN pago único)
+                GymWeb (Gratis para empezar · Sin mensualidades)
               </th>
             </tr>
           </thead>
@@ -193,7 +193,7 @@ export default function GymVsSaasComparison() {
 
               <div className="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3.5 space-y-1">
                 <span className="text-[11px] font-bold text-emerald-800 uppercase tracking-wider block">
-                  GymWeb (Pago único · 100% Offline)
+                  GymWeb (Gratis para empezar · 100% Offline)
                 </span>
                 <div className="flex items-start gap-2 text-emerald-950 text-xs sm:text-sm font-bold">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
@@ -214,10 +214,10 @@ export default function GymVsSaasComparison() {
           </div>
           <div>
             <h4 className="text-sm sm:text-base font-extrabold text-indigo-950">
-              Se paga solo en menos de 2 meses y después todo es ahorro
+              Empieza gratis hoy mismo y comprueba el ahorro en tu recepción
             </h4>
             <p className="text-xs sm:text-sm text-indigo-900/80">
-              Con evitar apenas 4 o 5 entradas de socios vencidos al mes, GymWeb ya recuperó por completo tu inversión única de $2,000 MXN.
+              Instálalo sin costo ni tarjeta, evita desde el primer día entradas de socios vencidos y olvídate de pagar $7,200 a $14,400 MXN al año en rentas mensuales.
             </p>
           </div>
         </div>

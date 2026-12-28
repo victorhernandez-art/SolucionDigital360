@@ -156,7 +156,11 @@ Cualquier desarrollador o agente que retome el proyecto puede añadir un nuevo s
 
 ## 📝 Control de Modificaciones del Sistema (Changelog)
 
-### 📌 Versión 1.5.32 — Diciembre 2026 (Actualización Reciente)
+### 📌 Versión 1.5.33 — Diciembre 2026 (Actualización Reciente)
+- **🎁 Estrategia Freemium en GymWeb (`data/sistemas.ts`, `app/sistemas/[slug]/page.tsx`, `components/GymPricingPlans.tsx`, `components/GymVsSaasComparison.tsx`, `components/GymCashShiftCard.tsx`, `components/DownloadCtaCard.tsx`):**
+  - Se eliminó el precio visible de `$2,000 MXN` en catálogo y ficha de producto para presentar **GymWeb** como sistema **`Gratis`** para empezar (hasta 20 socios sin fecha límite), derivando la activación de socios ilimitados directamente a WhatsApp.
+
+### 📌 Versión 1.5.32 — Diciembre 2026
 - **🏋️ Actualización Oficial de GymWeb v2.7.2 (`data/sistemas.ts`, `app/sistemas/[slug]/page.tsx`, `components/GymCoreBenefits.tsx`, `components/GymVsSaasComparison.tsx`, `components/GymCashShiftCard.tsx`, `components/GymPricingPlans.tsx`):**
   - Nuevo instalador oficial `v2.7.2` con soporte biométrico nativo incluido para **HID DigitalPersona U.are.U 4500** y **ZKTeco ZK9500** (detección automática en menos de 1 segundo) y nuevo módulo gratuito **Turnos de Caja con Arqueo Ciego** (desglose Efectivo/Tarjeta/Transferencia, retiros de caja, ticket con logotipo por WhatsApp y opción de desactivarlo en 1 clic desde Configuración).
 

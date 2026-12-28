@@ -52,7 +52,7 @@ export default function GymCashShiftCard() {
           <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-2 pt-1">
             <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-bold">
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-              <span>Incluido gratis en Plan Gratis y Licencia Vitalicia ($2,000 MXN)</span>
+              <span>Incluido 100% gratis desde el día 1 (sin planes Pro ni cobros extra)</span>
             </span>
             <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 text-xs font-semibold">
               <SlidersHorizontal className="w-3.5 h-3.5 text-slate-500 shrink-0" />

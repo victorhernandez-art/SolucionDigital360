@@ -88,7 +88,7 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
     'Hola, quiero que me ayudes a instalar GymWeb GRATIS en 10 min por WhatsApp (Plan Gratis hasta 20 socios).'
   )}`;
   const whatsappGymBuyUrl = `https://wa.me/529611209361?text=${encodeURIComponent(
-    'Hola, quiero adquirir la Licencia Vitalicia de GymWeb ($2,000.00 MXN pago único, socios ilimitados).'
+    'Hola, ya estoy usando GymWeb gratis y quiero información para activar socios ilimitados en mi gimnasio.'
   )}`;
 
   const isTallerSystem = sistema.slug === 'sistema-gestion-tecnicos';
@@ -127,22 +127,22 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
                     <WifiOff className="w-3.5 h-3.5" /> 100% Offline
                   </span>
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">
-                    <ShieldCheck className="w-3.5 h-3.5" /> Pago Único · Sin Mensualidades
+                    <ShieldCheck className="w-3.5 h-3.5" /> Gratis para Empezar · Sin Mensualidades
                   </span>
                 </div>
 
                 <h1 className="text-2xl sm:text-3xl lg:text-[36px] font-bold text-slate-900 tracking-[-0.01em] leading-[1.28]">
-                  Evita que entren socios sin pagar: control con lector de huella y cobros por WhatsApp. Pago único, sin mensualidades.
+                  Evita que entren socios sin pagar: control con lector de huella y cobros por WhatsApp. Gratis para empezar, sin mensualidades.
                 </h1>
 
                 <p className="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
                   Controla entradas en recepción, envía avisos y tickets por WhatsApp en 1 clic y cuadra tu caja diaria sin depender de internet.
                 </p>
 
-                {/* Banner destacado del nuevo Plan Gratis */}
+                {/* Banner destacado del Plan Gratis */}
                 <div className="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 px-4 py-2.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm font-extrabold shadow-sm">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>Úsalo GRATIS hasta 20 socios — Sin fecha límite</span>
+                  <span>Úsalo GRATIS sin fecha límite — Descarga y empieza hoy</span>
                 </div>
 
                 {/* 2 Botones Claros de Conversión */}
@@ -152,7 +152,7 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
                       downloadUrl={sistema.downloadUrl}
                       sistemaSlug={sistema.slug}
                       sistemaNombre={sistema.nombre}
-                      label="Descargar Gratis (hasta 20 socios)"
+                      label="Descargar GymWeb Gratis"
                       sublabel="Instalador Windows (.zip) · v2.7.2 · Sin fecha límite"
                       color="indigo"
                     />
@@ -170,9 +170,9 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
 
                 <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-1 text-xs text-slate-500 font-medium">
                   <span>✓ Sin tarjeta ni vencimiento</span>
-                  <span>✓ Licencia Vitalicia $2,000 MXN (socios ilimitados)</span>
+                  <span>✓ Todas las funciones activas desde el día 1</span>
                   <a href="#planes" className="text-indigo-600 font-bold hover:underline">
-                    Ver planes ↓
+                    Ver qué incluye gratis ↓
                   </a>
                 </div>
               </div>

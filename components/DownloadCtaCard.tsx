@@ -176,12 +176,12 @@ export default function DownloadCtaCard({
   const hasDirectDownload = !!downloadUrl || isTallerSystem;
 
   const whatsappPruebaMsg = encodeURIComponent(
-    esGratis 
+    isGym
+      ? `Hola, descargué GymWeb (Plan Gratis hasta 20 socios) y quiero que me ayudes a instalarlo gratis por WhatsApp en 10 min en mi gimnasio.`
+      : esGratis 
       ? `Hola, acabo de descargar el "${sistemaNombre}". Quisiera consultarles una duda / soporte sobre el sistema.`
       : isMiCartera
       ? `Hola, descargué "Mi cartera" (App Android) y quiero información para activar mi licencia vitalicia ($1,500.00 MXN pago único).`
-      : isGym
-      ? `Hola, descargué GymWeb (Plan Gratis hasta 20 socios) y quiero que me ayudes a instalarlo gratis por WhatsApp en 10 min en mi gimnasio.`
       : `Hola, acabo de descargar el "${sistemaNombre}". Quisiera solicitar mi clave de prueba gratuita por 7 días para comenzar a evaluar el sistema en mi taller.`
   );
   const whatsappPruebaUrl = `https://wa.me/529611209361?text=${whatsappPruebaMsg}`;
@@ -223,13 +223,19 @@ export default function DownloadCtaCard({
             <div>
               <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 flex flex-wrap items-center gap-2">
                 <Gift className="w-5 h-5 text-emerald-600 shrink-0" />
-                <span>Software 100% Gratuito y Libre de Licencias:</span>
+                <span>
+                  {isGym
+                    ? 'Sistema Gratuito para Empezar:'
+                    : 'Software 100% Gratuito y Libre de Licencias:'}
+                </span>
                 <span className="text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-lg font-bold text-base sm:text-lg border border-emerald-200">
-                  Descarga Gratuita Oficial
+                  {isGym ? 'Gratis Sin Fecha Límite' : 'Descarga Gratuita Oficial'}
                 </span>
               </h3>
               <p className="text-slate-600 text-xs sm:text-sm mt-1.5 font-medium">
-                Obsequio exclusivo cortesía de Solución Digital 360. Sin rentas mensuales, suscripciones ni costos ocultos.
+                {isGym
+                  ? 'Descárgalo y úsalo gratis con todas las funciones activas. Sin tarjeta, sin claves y sin mensualidades.'
+                  : 'Obsequio exclusivo cortesía de Solución Digital 360. Sin rentas mensuales, suscripciones ni costos ocultos.'}
               </p>
             </div>
           </div>
@@ -260,16 +266,22 @@ export default function DownloadCtaCard({
           <div className="bg-blue-50/80 border border-blue-200 rounded-2xl p-5 text-left space-y-2 shadow-sm mt-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h4 className="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight">
-                {isInventario360
+                {isGym
+                  ? 'Descarga y úsalo GRATIS — Sin fecha límite'
+                  : isInventario360
                   ? 'App Android Oficial (.apk) — Lista para Vender sin Internet'
                   : 'Instalador Autónomo para Windows (Listo para Cotizar)'}
               </h4>
               <span className="text-xs font-bold text-blue-700 bg-blue-100/90 px-2.5 py-0.5 rounded-full border border-blue-200 font-mono flex items-center gap-1">
-                <Clock className="w-3.5 h-3.5" /> Uso Permanente e Ilimitado
+                <Clock className="w-3.5 h-3.5" /> {isGym ? 'Sin Fecha Límite' : 'Uso Permanente e Ilimitado'}
               </span>
             </div>
             <p className="text-slate-700 text-xs sm:text-sm leading-relaxed">
-              {isInventario360 ? (
+              {isGym ? (
+                <>
+                  Descarga GymWeb y úsalo gratis con hasta <strong className="text-slate-900 font-semibold">20 socios activos sin límite de tiempo</strong>, sin tarjeta y sin pedir claves. <strong className="text-slate-900 font-semibold">Controla entradas con lector de huella USB, manda cobros por WhatsApp y cuadra tu caja diaria con Turnos de Caja y Arqueo Ciego</strong>; cuando necesites socios ilimitados, solo nos escribes por WhatsApp conservando todos tus registros.
+                </>
+              ) : isInventario360 ? (
                 <>
                   Descarga el archivo APK oficial firmado por Solución Digital 360 directamente en tu celular Android. <strong className="text-slate-900 font-semibold">Controla inventario, vende en 1 toque sin códigos, lleva créditos y abonos por dependencia, y comparte tickets y estados de cuenta en imagen PNG con tu logotipo y datos bancarios por WhatsApp.</strong>
                 </>
@@ -305,7 +317,7 @@ export default function DownloadCtaCard({
                 </>
               ) : (
                 <>
-                  Descarga GymWeb y úsalo gratis con hasta <strong className="text-slate-900 font-semibold">20 socios activos sin límite de tiempo</strong>, sin tarjeta y sin pedir claves. <strong className="text-slate-900 font-semibold">Controla entradas con lector de huella USB, manda cobros por WhatsApp y cuadra tu caja diaria</strong>; cuando necesites socios ilimitados, activas tu Licencia Vitalicia ($2,000.00 MXN pago único) conservando todos tus registros.
+                  Descarga GymWeb y úsalo gratis con hasta <strong className="text-slate-900 font-semibold">20 socios activos sin límite de tiempo</strong>, sin tarjeta y sin pedir claves. <strong className="text-slate-900 font-semibold">Controla entradas con lector de huella USB, manda cobros por WhatsApp y cuadra tu caja diaria</strong>; cuando necesites socios ilimitados, solo nos escribes por WhatsApp conservando todos tus registros.
                 </>
               )}
             </p>
@@ -325,14 +337,14 @@ export default function DownloadCtaCard({
             >
               <Download className={`w-5 h-5 shrink-0 ${isDownloading ? 'animate-bounce' : 'group-hover:translate-y-0.5'} transition-transform`} />
               <span className="leading-tight">
-                {isInventario360
+                {isGym
+                  ? "Descargar GymWeb Gratis"
+                  : isInventario360
                   ? "Descargar INVENTARIO 360 APK"
                   : esGratis
                   ? "Descargar Cotizador Gratis"
                   : isMiCartera
                   ? "Descargar Mi cartera APK"
-                  : isGym
-                  ? "Descargar Gratis (hasta 20 socios)"
                   : "Descargar Instalador"}
               </span>
             </button>
@@ -370,12 +382,12 @@ export default function DownloadCtaCard({
           >
             <MessageSquare className="w-5 h-5 shrink-0" />
             <span className="leading-tight">
-              {esGratis
+              {isGym
+                ? "Te lo instalo gratis por WhatsApp en 10 min"
+                : esGratis
                 ? "Soporte por WhatsApp"
                 : isMiCartera
                 ? "Activar Licencia por WhatsApp"
-                : isGym
-                ? "Te lo instalo gratis por WhatsApp en 10 min"
                 : isTallerSystem
                 ? "Solicitar Clave de Prueba"
                 : "Solicitar Prueba o Demo"}

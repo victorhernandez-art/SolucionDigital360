@@ -83,10 +83,8 @@ export const sistemas: Sistema[] = [
   {
     slug: "sistema-gestion-gimnasios",
     nombre: "GymWeb — Sistema de Control y Gestión de Gimnasios",
-    precio: "$2,000.00 MXN",
-    precioAnterior: "$3,500.00 MXN",
-    etiquetaPrecio: "Solo por este mes",
-    descripcionCorta: "Evita que entren socios sin pagar: control con lector de huella USB, cobros y tickets por WhatsApp en 1 clic, corte de caja diario sin fugas y soporte para 20 países. Úsalo GRATIS hasta 20 socios sin fecha límite o adquiere tu Licencia Vitalicia ($2,000 MXN pago único, 100% offline).",
+    precio: "Gratis",
+    descripcionCorta: "Sistema gratis para empezar sin fecha límite: control con lector de huella USB, cobros y tickets por WhatsApp en 1 clic, Turnos de Caja con Arqueo Ciego y soporte para 20 países. 100% offline, sin rentas mensuales ni tarjeta.",
     videoYoutubeId: "bkRAztASgNY",
     canalYoutubeUrl: "https://www.youtube.com/@Soluci%C3%B3nDigital360",
     downloadUrl: "https://github.com/victorhernandez-art/sistema-gimnasio/releases/download/v.2.7.2/Instalador_GymWeb_Windows_v2.7.2.zip",
@@ -115,8 +113,8 @@ export const sistemas: Sistema[] = [
         respuesta: "Sí. Puedes descargar GymWeb hoy mismo y usarlo totalmente gratis con hasta 20 socios activos sin límite de tiempo y sin tarjeta de crédito. Si necesitas ayuda para dejarlo listo, te lo instalamos gratis por WhatsApp en 10 minutos."
       },
       {
-        pregunta: "¿El pago de la Licencia Vitalicia es único o tendré que pagar mensualidades?",
-        respuesta: "Es un pago único definitivo de $2,000.00 MXN para socios ilimitados (precio especial este mes). No cobramos rentas mensuales ni anualidades y conservas el 100% de tus socios del Plan Gratis sin pagos recurrentes."
+        pregunta: "¿Qué pasa cuando mi gimnasio supere los 20 socios activos?",
+        respuesta: "Puedes usar GymWeb totalmente gratis sin límite de tiempo mientras tengas hasta 20 socios activos. Cuando tu gimnasio crezca y necesites socios ilimitados, solo nos escribes por WhatsApp para activar tu licencia definitiva de pago único (sin rentas mensuales ni anualidades), conservando el 100% de tus socios e historial."
       },
       {
         pregunta: "¿Funciona con lector de huella digital USB?",
@@ -135,7 +133,7 @@ export const sistemas: Sistema[] = [
         respuesta: "Cada recepcionista tiene su propio usuario con permisos limitados para cobrar sin poder borrar pagos ni modificar la caja. Además, incluye Respaldo en 1 Clic para guardar copia de todos tus socios y cobros en una memoria USB o Google Drive."
       }
     ],
-    esGratis: false
+    esGratis: true
   },
   {
     slug: "generador-cotizaciones-pdf",

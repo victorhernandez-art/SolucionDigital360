@@ -79,20 +79,20 @@ export default function GymPricingPlans({
           id="gym-planes-titulo"
           className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight"
         >
-          Elige el plan ideal para tu gimnasio
+          Descárgalo y úsalo gratis hoy mismo
         </h2>
         <p className="text-slate-600 text-sm sm:text-base">
-          Empieza con el <strong className="text-slate-900">Plan Gratis sin fecha límite</strong> y, cuando tu gimnasio crezca, pásate a la Licencia Vitalicia con un solo pago conservando todos tus socios e historial.
+          Empieza con el <strong className="text-slate-900">Plan Gratis sin fecha límite (hasta 20 socios)</strong> con todas las funciones activas. Cuando tu gimnasio crezca, activas socios ilimitados conservando el 100% de tus datos.
         </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-5xl mx-auto items-stretch">
-        {/* TARJETA 1: PLAN GRATIS */}
-        <div className="bg-white border-2 border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col justify-between space-y-6">
+        {/* TARJETA 1: PLAN GRATIS (PROTAGONISTA) */}
+        <div className="bg-white border-2 border-emerald-400/90 rounded-3xl p-6 sm:p-8 shadow-lg shadow-emerald-950/5 flex flex-col justify-between space-y-6">
           <div className="space-y-5">
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200">
-                Sin fecha límite
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-emerald-500 text-white shadow-sm">
+                Empieza Aquí · Gratis
               </span>
               <span className="text-xs font-semibold text-slate-500">Sin tarjeta · Sin clave</span>
             </div>
@@ -100,7 +100,7 @@ export default function GymPricingPlans({
             <div>
               <h3 className="text-2xl font-extrabold text-slate-900">Plan Gratis</h3>
               <p className="text-sm text-slate-600 mt-1">
-                Ideal para probarlo con calma o arrancar un gimnasio pequeño.
+                Descarga, instala y prueba el sistema real en tu recepción sin pagar nada y sin límite de tiempo.
               </p>
             </div>
 
@@ -141,7 +141,7 @@ export default function GymPricingPlans({
               className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-indigo-600/25 transition-all cursor-pointer disabled:opacity-80"
             >
               <Download className={`w-5 h-5 shrink-0 ${isDownloading ? 'animate-bounce' : ''}`} />
-              <span>{isDownloading ? 'Iniciando Descarga...' : 'Descargar Gratis (hasta 20 socios)'}</span>
+              <span>{isDownloading ? 'Iniciando Descarga...' : 'Descargar GymWeb Gratis'}</span>
             </button>
 
             <a
@@ -156,33 +156,36 @@ export default function GymPricingPlans({
           </div>
         </div>
 
-        {/* TARJETA 2: LICENCIA VITALICIA */}
+        {/* TARJETA 2: ESCALA A SOCIOS ILIMITADOS CUANDO CREZCAS */}
         <div className="relative bg-gradient-to-b from-slate-900 via-indigo-950 to-slate-900 text-white border-2 border-indigo-500/60 rounded-3xl p-6 sm:p-8 shadow-xl shadow-indigo-950/20 flex flex-col justify-between space-y-6 overflow-hidden">
           <div className="absolute top-0 right-0 -mt-12 -mr-12 w-56 h-56 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none" />
 
           <div className="space-y-5 relative z-10">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-emerald-500 text-slate-950 shadow-sm">
-                Más Elegido · Pago Único
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-indigo-500/30 text-indigo-200 border border-indigo-400/40">
+                Para Gimnasios en Crecimiento
               </span>
-              <span className="text-xs font-bold text-amber-300">Solo por este mes</span>
+              <span className="text-xs font-bold text-emerald-300">Sin mensualidades</span>
             </div>
 
             <div>
-              <h3 className="text-2xl font-extrabold text-white">Licencia Vitalicia</h3>
+              <h3 className="text-2xl font-extrabold text-white">Socios Ilimitados</h3>
               <p className="text-sm text-slate-300 mt-1">
-                Para gimnasios en operación que quieren control total sin rentas mensuales.
+                ¿Ya superaste los 20 socios activos? Activa tu licencia definitiva cuando estés listo, sin perder un solo registro.
               </p>
             </div>
 
             <div className="pb-4 border-b border-white/10">
               <div className="flex items-baseline gap-2.5 flex-wrap">
-                <span className="text-lg text-slate-400 line-through font-semibold">$3,500.00</span>
-                <span className="text-4xl sm:text-5xl font-extrabold text-white tracking-tight">$2,000</span>
-                <span className="text-sm font-bold text-emerald-400">MXN · Pago único</span>
+                <span className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                  Licencia Definitiva
+                </span>
+                <span className="text-xs font-bold text-emerald-400 uppercase tracking-wider">
+                  Pago único · Sin rentas
+                </span>
               </div>
               <p className="text-xs text-slate-300 mt-1">
-                Sin mensualidades, sin anualidades y tuyo de por vida.
+                Cotiza directamente por WhatsApp cuando tu gimnasio necesite superar los 20 socios.
               </p>
             </div>
 
@@ -218,7 +221,7 @@ export default function GymPricingPlans({
               className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 active:bg-emerald-600 text-slate-950 font-extrabold text-sm sm:text-base shadow-lg shadow-emerald-500/25 transition-all"
             >
               <ShieldCheck className="w-5 h-5 shrink-0" />
-              <span>Activar Licencia Vitalicia ($2,000 MXN)</span>
+              <span>Consultar activación ilimitada por WhatsApp</span>
             </a>
 
             <a
