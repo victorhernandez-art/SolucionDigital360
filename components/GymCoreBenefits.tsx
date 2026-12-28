@@ -9,7 +9,7 @@ const BENEFITS = [
     badge: 'Cero colados en entrada',
     title: 'Lector de Huella USB',
     description:
-      'Cada socio pone su dedo al entrar y el sistema te avisa al instante si está al corriente o tiene membresía vencida. Se acabaron los "ahorita te pago" y los accesos sin registrar.',
+      'Cada socio pone su dedo al entrar y el sistema te avisa al instante si está al corriente o tiene membresía vencida. Ya incluye controladores oficiales listos para usar con HID DigitalPersona U.are.U 4500 y ZKTeco ZK9500 (detección automática en menos de 1 segundo).',
   },
   {
     icon: MessageCircle,
@@ -25,7 +25,7 @@ const BENEFITS = [
     badge: 'Cuadra cada peso del día',
     title: 'Control de Caja y Cero Robos',
     description:
-      'Registra cada mensualidad, visita de día y venta de agua o suplementos con el usuario que cobró. Haz tu corte diario en segundos y evita fugas de efectivo en recepción.',
+      'Destaca con los nuevos Turnos de Caja con Arqueo Ciego: separación automática de Efectivo, Tarjeta y Transferencia, registro de retiros de caja y envío del ticket de corte con logotipo directo al WhatsApp del dueño.',
   },
 ];
 

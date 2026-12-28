@@ -34,6 +34,7 @@ import DownloadCtaCard from '@/components/DownloadCtaCard';
 import DemoDownloadButton from '@/components/DemoDownloadButton';
 import HeaderDownloadButton from '@/components/HeaderDownloadButton';
 import GymCoreBenefits from '@/components/GymCoreBenefits';
+import GymCashShiftCard from '@/components/GymCashShiftCard';
 import GymExcelMigrationCard from '@/components/GymExcelMigrationCard';
 import GymPricingPlans from '@/components/GymPricingPlans';
 import GymVsSaasComparison from '@/components/GymVsSaasComparison';
@@ -557,10 +558,11 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
           </>
         )}
 
-        {/* BLOQUES DE CONVERSIÓN PARA GIMNASIO: 3 BENEFICIOS, IMPORTACIÓN EXCEL, PLANES, COMPARATIVA, TESTIMONIOS Y 20 PAÍSES */}
+        {/* BLOQUES DE CONVERSIÓN PARA GIMNASIO: 3 BENEFICIOS, TURNOS DE CAJA, IMPORTACIÓN EXCEL, PLANES, COMPARATIVA, TESTIMONIOS Y 20 PAÍSES */}
         {isGymSystem && (
           <>
             <GymCoreBenefits />
+            <GymCashShiftCard />
             <GymExcelMigrationCard />
             <GymPricingPlans
               downloadUrl={sistema.downloadUrl || 'https://github.com/victorhernandez-art/sistema-gimnasio/releases/download/v2.6.9/Instalador_GymWeb_Windows_v2.7.0.zip'}

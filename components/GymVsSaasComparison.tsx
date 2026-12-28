@@ -5,6 +5,7 @@ import {
   DollarSign,
   WifiOff,
   Fingerprint,
+  Receipt,
   MessageCircle,
   Lock,
   ShieldCheck,
@@ -48,9 +49,19 @@ const COMPARISON_ROWS: GymComparisonRow[] = [
     otros: 'Cobra cuotas extra o exige equipos costosos.',
     otrosDetalle:
       'Muchos sistemas cobran licencias adicionales para conectar lector biométrico o torniquete.',
-    gymweb: 'Incluido con cualquier lector USB compatible.',
+    gymweb: 'Compatibilidad nativa incluida: DigitalPersona U.are.U 4500 y ZKTeco ZK9500 sin cuotas extra.',
     gymwebDetalle:
-      'Detecta vencidos al instante en recepción y evita que entren socios sin pagar su mensualidad.',
+      'Controladores oficiales ya incluidos con detección automática en menos de 1 segundo para frenar accesos de socios vencidos.',
+  },
+  {
+    criterio: 'Turnos de Caja y Arqueo Ciego',
+    icono: Receipt,
+    otros: 'Solo corte general o exigen planes Pro mucho más caros.',
+    otrosDetalle:
+      'Muestran el total esperado al empleado o te obligan a subir a suscripciones mensuales más costosas para controlar turnos.',
+    gymweb: 'Incluido gratis en el pago único — con arqueo ciego y corte por WhatsApp.',
+    gymwebDetalle:
+      'Arqueo ciego para recepcionistas, desglose automático Efectivo/Tarjeta/Transferencia, retiros de caja y corte visual con tu logotipo directo al WhatsApp del dueño (y desactivable en 1 clic desde Configuración si atiendes tú solo).',
   },
   {
     criterio: 'Cobranza por WhatsApp',

@@ -5,6 +5,10 @@
 - **📦 Nuevo Instalador Oficial v2.7.2 (`data/sistemas.ts`, `app/sistemas/[slug]/page.tsx`, `components/GymPricingPlans.tsx`):**
   - Actualizado `downloadUrl` al release oficial `v.2.7.2` (`Instalador_GymWeb_Windows_v2.7.2.zip`, `216.81 MB`, SHA-256 `f9df01608f92e993d1ba8b2ac321a24a2708b79d8fd3ab1af56b4d63e82ce121`).
   - Actualizadas todas las insignias de versión a **`v2.7.2`**, destacando el nuevo módulo incluido gratis **Turnos de Caja y Arqueo Ciego** (desglose Efectivo/Tarjeta/Transferencia y ticket con logotipo por WhatsApp) y la compatibilidad dual con **HID DigitalPersona U.are.U 4500 y ZKTeco ZK9500**.
+- **✨ Actualización Completa de Conversión en `/sistemas/sistema-gestion-gimnasios` (`components/GymCoreBenefits.tsx`, `components/GymVsSaasComparison.tsx`, `components/GymCashShiftCard.tsx`, `app/sistemas/[slug]/page.tsx`):**
+  - Actualizadas las tarjetas de **Lector de Huella USB** (controladores oficiales listos para usar con DigitalPersona U.are.U 4500 y ZKTeco ZK9500 en menos de 1 segundo) y **Control de Caja y Cero Robos** (Turnos de Caja con Arqueo Ciego, desglose por método de pago, retiros y ticket con logotipo por WhatsApp).
+  - Actualizada la comparativa frente a sistemas SaaS con soporte biométrico dual incluido sin cuotas extra y nueva fila dedicada a **Turnos de Caja y Arqueo Ciego** (desactivable en 1 clic desde Configuración).
+  - Agregada la tarjeta destacada **`GymCashShiftCard.tsx`** aclarando que los Turnos de Caja con Arqueo Ciego vienen incluidos gratis en el Plan Gratis y en la Licencia Vitalicia de $2,000 MXN (y son opcionales desde Configuración).
 
 ## 📌 Versión 1.5.31 — Diciembre 2026: Cambio de Contraseña y Validación Segura SHA-256 en `/admin/metricas`
 - **🔐 Autenticación Centralizada Sin Texto Plano (`lib/adminAuth.ts`, `app/api/app-ping/route.ts`, `app/api/gym-cloud/route.ts`, `app/api/gym-licenses/route.ts`):**

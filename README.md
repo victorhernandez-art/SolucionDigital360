@@ -156,7 +156,11 @@ Cualquier desarrollador o agente que retome el proyecto puede añadir un nuevo s
 
 ## 📝 Control de Modificaciones del Sistema (Changelog)
 
-### 📌 Versión 1.5.31 — Diciembre 2026 (Actualización Reciente)
+### 📌 Versión 1.5.32 — Diciembre 2026 (Actualización Reciente)
+- **🏋️ Actualización Oficial de GymWeb v2.7.2 (`data/sistemas.ts`, `app/sistemas/[slug]/page.tsx`, `components/GymCoreBenefits.tsx`, `components/GymVsSaasComparison.tsx`, `components/GymCashShiftCard.tsx`, `components/GymPricingPlans.tsx`):**
+  - Nuevo instalador oficial `v2.7.2` con soporte biométrico nativo incluido para **HID DigitalPersona U.are.U 4500** y **ZKTeco ZK9500** (detección automática en menos de 1 segundo) y nuevo módulo gratuito **Turnos de Caja con Arqueo Ciego** (desglose Efectivo/Tarjeta/Transferencia, retiros de caja, ticket con logotipo por WhatsApp y opción de desactivarlo en 1 clic desde Configuración).
+
+### 📌 Versión 1.5.31 — Diciembre 2026
 - **🔐 Actualización de Clave de Administrador de `/admin/metricas` (`lib/adminAuth.ts`, `/api/app-ping`, `/api/gym-cloud`, `/api/gym-licenses`):**
   - Cambio de contraseña administrativa con validación centralizada mediante hash `SHA-256` + `timingSafeEqual` (sin contraseña en texto plano en el repositorio).
 
