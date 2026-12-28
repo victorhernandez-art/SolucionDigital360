@@ -89,12 +89,12 @@ export const sistemas: Sistema[] = [
     descripcionCorta: "Evita que entren socios sin pagar: control con lector de huella USB, cobros y tickets por WhatsApp en 1 clic, corte de caja diario sin fugas y soporte para 20 países. Úsalo GRATIS hasta 20 socios sin fecha límite o adquiere tu Licencia Vitalicia ($2,000 MXN pago único, 100% offline).",
     videoYoutubeId: "bkRAztASgNY",
     canalYoutubeUrl: "https://www.youtube.com/@Soluci%C3%B3nDigital360",
-    downloadUrl: "https://github.com/victorhernandez-art/sistema-gimnasio/releases/download/v2.6.9/Instalador_GymWeb_Windows_v2.7.0.zip",
+    downloadUrl: "https://github.com/victorhernandez-art/sistema-gimnasio/releases/download/v.2.7.2/Instalador_GymWeb_Windows_v2.7.2.zip",
     problemaQueResuelve: "Muchos gimnasios pierden miles de pesos al mes por socios que entrenan con la mensualidad vencida, cuentas en libreta y dinero que no cuadra al final del turno. GymWeb resuelve eso sin cobrarte rentas mensuales y sin depender de internet: controla entradas con lector de huella USB, envía cobros y comprobantes por WhatsApp en 1 clic y cuadra tu caja diaria con usuarios separados para dueño y recepción.",
     funciones: [
-      "Módulo 1 — Control de Entradas con Lector de Huella USB: Cada socio registra su entrada poniendo su dedo en el lector USB (o con código/búsqueda). Al instante te indica en pantalla si está al corriente o vencido, evitando que entren socios sin pagar.",
-      "Módulo 2 — Cobranza Automática y Tickets por WhatsApp: Envía comprobantes de pago y recordatorios a socios por vencer o morosos directo a su WhatsApp en 1 clic, con el nombre y logo de tu gimnasio. También imprime tickets en miniprinter térmica de 58mm u 80mm.",
-      "Módulo 3 — Control de Caja, Ventas y Cero Robos: Unifica en un solo corte diario las mensualidades, visitas de día y ventas de bebidas/suplementos, separado por efectivo, tarjeta o transferencia y con registro del empleado que cobró.",
+      "Módulo 1 — Control de Entradas con Lector de Huella USB (DigitalPersona y ZKTeco): Compatible de fábrica con HID DigitalPersona U.are.U 4500 y ZKTeco ZK9500 (controladores incluidos), además de PIN o código. Al instante indica si el socio está al corriente o vencido, evitando que entren sin pagar.",
+      "Módulo 2 — Cobranza Automática y Tickets con Logo por WhatsApp: Envía comprobantes de pago, cortes de turno y recordatorios a socios por vencer o morosos directo por WhatsApp en 1 clic, con el nombre y logo de tu gimnasio. También imprime tickets en miniprinter térmica de 58mm u 80mm.",
+      "Módulo 3 — Turnos de Caja, Arqueo Ciego y Cero Robos: Apertura y cierre por turno (Matutino / Vespertino) con arqueo ciego para recepcionistas, retiros de caja y desglose automático de Efectivo, Tarjeta y Transferencia. Envía el ticket de corte con logotipo directo al WhatsApp del dueño (desactivable desde Configuración si atiendes solo).",
       "Módulo 4 — Expediente de Socios con Foto y Visitas de Día: Da de alta a un socio en menos de 1 minuto tomando su foto con la webcam. Botón rápido para cobrar pases de día a visitantes ocasionales sumando directo a la caja.",
       "Módulo 5 — Planes Flexibles, Créditos y Abonos: Configura membresías por día, semana, quincena, mes, trimestre o año (estudiantes, parejas, VIP). Permite dar productos o mensualidades a crédito con saldo pendiente y estado de cuenta por socio.",
       "Módulo 6 — Tienda en Recepción (Bebidas y Suplementos): Vende agua, proteínas, guantes y accesorios con control de existencias, alerta de stock bajo y calculadora de cambio rápida para tu recepcionista.",
@@ -120,7 +120,7 @@ export const sistemas: Sistema[] = [
       },
       {
         pregunta: "¿Funciona con lector de huella digital USB?",
-        respuesta: "Sí. GymWeb se integra con lector de huella USB para que cada socio marque su entrada al instante. Si su membresía está vencida o tiene adeudo, el sistema alerta en recepción para evitar que entre sin pagar."
+        respuesta: "Sí. GymWeb ya viene programado con controladores oficiales incluidos para los lectores USB HID DigitalPersona U.are.U 4500 y ZKTeco ZK9500 (detección automática). Si la membresía está vencida o tiene adeudo, el sistema alerta al instante en recepción."
       },
       {
         pregunta: "¿Cómo funciona la configuración de país, moneda y LADA para WhatsApp?",

@@ -1,6 +1,11 @@
 # 📜 Historial de Cambios y Registro de Versiones (Changelog)
 ## Solución Digital 360 — Plataforma Web SaaS
 
+## 📌 Versión 1.5.32 — Diciembre 2026: Actualización Oficial de GymWeb a v2.7.2 (Turnos de Caja con Arqueo Ciego + Soporte Dual DigitalPersona y ZKTeco ZK9500)
+- **📦 Nuevo Instalador Oficial v2.7.2 (`data/sistemas.ts`, `app/sistemas/[slug]/page.tsx`, `components/GymPricingPlans.tsx`):**
+  - Actualizado `downloadUrl` al release oficial `v.2.7.2` (`Instalador_GymWeb_Windows_v2.7.2.zip`, `216.81 MB`, SHA-256 `f9df01608f92e993d1ba8b2ac321a24a2708b79d8fd3ab1af56b4d63e82ce121`).
+  - Actualizadas todas las insignias de versión a **`v2.7.2`**, destacando el nuevo módulo incluido gratis **Turnos de Caja y Arqueo Ciego** (desglose Efectivo/Tarjeta/Transferencia y ticket con logotipo por WhatsApp) y la compatibilidad dual con **HID DigitalPersona U.are.U 4500 y ZKTeco ZK9500**.
+
 ## 📌 Versión 1.5.31 — Diciembre 2026: Cambio de Contraseña y Validación Segura SHA-256 en `/admin/metricas`
 - **🔐 Autenticación Centralizada Sin Texto Plano (`lib/adminAuth.ts`, `app/api/app-ping/route.ts`, `app/api/gym-cloud/route.ts`, `app/api/gym-licenses/route.ts`):**
   - Se reemplazó la contraseña predeterminada anterior del panel `/admin/metricas` por la nueva clave configurada por el administrador, validada mediante hash `SHA-256` con sal y comparación en tiempo constante (`crypto.timingSafeEqual`) para evitar exponerla en texto plano dentro del repositorio.

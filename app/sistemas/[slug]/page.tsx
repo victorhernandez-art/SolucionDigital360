@@ -120,7 +120,7 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
                 <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2">
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-indigo-100 text-indigo-800 border border-indigo-200">
                     <Zap className="w-3.5 h-3.5 text-indigo-600" />
-                    GymWeb v2.7.0
+                    GymWeb v2.7.2
                   </span>
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
                     <WifiOff className="w-3.5 h-3.5" /> 100% Offline
@@ -152,7 +152,7 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
                       sistemaSlug={sistema.slug}
                       sistemaNombre={sistema.nombre}
                       label="Descargar Gratis (hasta 20 socios)"
-                      sublabel="Instalador Windows (.zip) · v2.7.0 · Sin fecha límite"
+                      sublabel="Instalador Windows (.zip) · v2.7.2 · Sin fecha límite"
                       color="indigo"
                     />
                   )}
@@ -185,7 +185,7 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
                       <span className="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block" />
                       <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block" />
                       <span className="ml-1.5 text-[11px] font-mono text-slate-300 truncate">
-                        Demo Oficial GymWeb v2.7.0
+                        Demo Oficial GymWeb v2.7.2
                       </span>
                     </div>
                     <span className="text-[11px] font-semibold text-emerald-400 bg-emerald-950/80 border border-emerald-800/60 px-2 py-0.5 rounded-full shrink-0">
@@ -280,14 +280,14 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
                     <div className="space-y-1 text-xs leading-relaxed text-slate-700 text-left">
                       <div className="flex flex-wrap items-center gap-1.5">
                         <span className="inline-flex items-center px-2 py-0.5 rounded-full font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300">
-                          Versión Actual: V.2.7.0
+                          Versión Actual: V.2.7.2
                         </span>
                         <span className="inline-flex items-center px-2 py-0.5 rounded-full font-semibold bg-indigo-100 text-indigo-800 border border-indigo-200">
                           Video Demo Actualizado
                         </span>
                       </div>
                       <p>
-                        Incluye <strong className="text-slate-900">Lector de Huella USB continuo</strong>, <strong className="text-slate-900">Importación Masiva desde Excel</strong>, renovación automática de membresías y reportes Excel.
+                        Incluye <strong className="text-slate-900">Turnos de Caja con Arqueo Ciego</strong>, <strong className="text-slate-900">Lector de Huella USB (DigitalPersona 4500 y ZKTeco ZK9500)</strong>, <strong className="text-slate-900">Importación Masiva desde Excel</strong> y tickets con logotipo por WhatsApp.
                       </p>
                     </div>
                   </div>
@@ -301,10 +301,10 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
                     </div>
                     <div className="space-y-1.5 text-xs sm:text-[13px] leading-relaxed text-slate-700 text-left">
                       <h2 className="font-extrabold text-slate-900 text-sm">
-                        Lector de Huella Recomendado (Ya programado y listo para usar):
+                        Lectores de Huella Recomendados (Ya programados y listos para usar):
                       </h2>
                       <p>
-                        <strong className="text-blue-700 font-bold">HID DigitalPersona U.are.U 4500 (USB, luz azul)</strong> — El sistema ya incluye su controlador oficial y configuración lista para registrar huellas e identificar socios en recepción en menos de 1 segundo.
+                        <strong className="text-blue-700 font-bold">HID DigitalPersona U.are.U 4500 (USB, luz azul)</strong> y <strong className="text-blue-700 font-bold">ZKTeco ZK9500 (USB)</strong> — El instalador ya incluye ambos controladores oficiales con detección automática para registrar huellas e identificar socios en recepción en menos de 1 segundo.
                       </p>
                       <p className="text-slate-600 pt-1 border-t border-slate-100">
                         <strong className="text-slate-900">¿Aún no tienes lector?</strong> Puedes empezar hoy mismo usando <strong className="text-slate-800">Clave PIN, código de barras o tarjeta RFID</strong>, y conectar el lector cuando lo adquieras.

@@ -124,7 +124,7 @@ export default function GymPricingPlans({
               </li>
               <li className="flex items-start gap-2.5">
                 <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
-                <span>Corte de caja diario, visitas de día y venta de productos en recepción.</span>
+                <span><strong className="text-slate-900">Turnos de Caja y Arqueo Ciego</strong> (Efectivo, Tarjeta, Transferencia), visitas de día y tienda en recepción.</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
@@ -197,7 +197,7 @@ export default function GymPricingPlans({
               </li>
               <li className="flex items-start gap-2.5">
                 <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
-                <span><strong className="text-white">Control de permisos por usuario</strong> (Dueño vs. Recepcionista) para evitar robos.</span>
+                <span><strong className="text-white">Turnos de Caja con Arqueo Ciego y permisos por usuario</strong> (Dueño vs. Recepcionista) para evitar robos.</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
