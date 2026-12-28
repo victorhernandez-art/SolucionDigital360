@@ -219,26 +219,37 @@ export default function DownloadCtaCard({
 
         {/* Bloque de Información de Precio y Compra Internacional */}
         {esGratis ? (
-          <div className="bg-emerald-50/90 border border-emerald-200 rounded-2xl p-5 sm:p-6 text-left shadow-sm mt-4">
-            <div>
-              <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 flex flex-wrap items-center gap-2">
-                <Gift className="w-5 h-5 text-emerald-600 shrink-0" />
-                <span>
-                  {isGym
-                    ? 'Sistema Gratuito para Empezar:'
-                    : 'Software 100% Gratuito y Libre de Licencias:'}
+          isGym ? (
+            <div className="bg-emerald-50/90 border border-emerald-200 rounded-2xl p-5 sm:p-6 text-left shadow-sm mt-4 space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 flex items-center gap-2">
+                  <Gift className="w-5 h-5 text-emerald-600 shrink-0" />
+                  <span>Empieza gratis hoy y crece a tu ritmo</span>
+                </h3>
+                <span className="text-xs font-bold text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-full border border-emerald-200 flex items-center gap-1">
+                  <Clock className="w-3.5 h-3.5" /> Sin vencimiento
                 </span>
-                <span className="text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-lg font-bold text-base sm:text-lg border border-emerald-200">
-                  {isGym ? 'Gratis Sin Fecha Límite' : 'Descarga Gratuita Oficial'}
-                </span>
-              </h3>
-              <p className="text-slate-600 text-xs sm:text-sm mt-1.5 font-medium">
-                {isGym
-                  ? 'Descárgalo y úsalo gratis con todas las funciones activas. Sin tarjeta, sin claves y sin mensualidades.'
-                  : 'Obsequio exclusivo cortesía de Solución Digital 360. Sin rentas mensuales, suscripciones ni costos ocultos.'}
+              </div>
+              <p className="text-slate-700 text-xs sm:text-sm leading-relaxed">
+                Descarga GymWeb y pruébalo con todas las funciones activas: <strong className="text-slate-900 font-semibold">lector de huella USB (DigitalPersona y ZKTeco), tickets y cobros por WhatsApp, tienda en recepción y Turnos de Caja con Arqueo Ciego</strong>. Sin tarjeta ni claves; cuando necesites socios ilimitados, activas tu licencia definitiva conservando el 100% de tus datos.
               </p>
             </div>
-          </div>
+          ) : (
+            <div className="bg-emerald-50/90 border border-emerald-200 rounded-2xl p-5 sm:p-6 text-left shadow-sm mt-4">
+              <div>
+                <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 flex flex-wrap items-center gap-2">
+                  <Gift className="w-5 h-5 text-emerald-600 shrink-0" />
+                  <span>Software 100% Gratuito y Libre de Licencias:</span>
+                  <span className="text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-lg font-bold text-base sm:text-lg border border-emerald-200">
+                    Descarga Gratuita Oficial
+                  </span>
+                </h3>
+                <p className="text-slate-600 text-xs sm:text-sm mt-1.5 font-medium">
+                  Obsequio exclusivo cortesía de Solución Digital 360. Sin rentas mensuales, suscripciones ni costos ocultos.
+                </p>
+              </div>
+            </div>
+          )
         ) : (
           <div className="bg-slate-50/90 border border-slate-200 rounded-2xl p-5 sm:p-6 text-left shadow-sm mt-4">
             <div>
@@ -261,27 +272,22 @@ export default function DownloadCtaCard({
           </div>
         )}
 
-        {/* Bloque: Prueba Gratis con Acceso Completo */}
+        {/* Bloque: Prueba Gratis con Acceso Completo (en GymWeb ya va unificado arriba para evitar repetición) */}
         {esGratis ? (
+          !isGym && (
           <div className="bg-blue-50/80 border border-blue-200 rounded-2xl p-5 text-left space-y-2 shadow-sm mt-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h4 className="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight">
-                {isGym
-                  ? 'Descarga y úsalo GRATIS — Sin fecha límite'
-                  : isInventario360
+                {isInventario360
                   ? 'App Android Oficial (.apk) — Lista para Vender sin Internet'
                   : 'Instalador Autónomo para Windows (Listo para Cotizar)'}
               </h4>
               <span className="text-xs font-bold text-blue-700 bg-blue-100/90 px-2.5 py-0.5 rounded-full border border-blue-200 font-mono flex items-center gap-1">
-                <Clock className="w-3.5 h-3.5" /> {isGym ? 'Sin Fecha Límite' : 'Uso Permanente e Ilimitado'}
+                <Clock className="w-3.5 h-3.5" /> Uso Permanente e Ilimitado
               </span>
             </div>
             <p className="text-slate-700 text-xs sm:text-sm leading-relaxed">
-              {isGym ? (
-                <>
-                  Descarga GymWeb y úsalo gratis con hasta <strong className="text-slate-900 font-semibold">20 socios activos sin límite de tiempo</strong>, sin tarjeta y sin pedir claves. <strong className="text-slate-900 font-semibold">Controla entradas con lector de huella USB, manda cobros por WhatsApp y cuadra tu caja diaria con Turnos de Caja y Arqueo Ciego</strong>; cuando necesites socios ilimitados, solo nos escribes por WhatsApp conservando todos tus registros.
-                </>
-              ) : isInventario360 ? (
+              {isInventario360 ? (
                 <>
                   Descarga el archivo APK oficial firmado por Solución Digital 360 directamente en tu celular Android. <strong className="text-slate-900 font-semibold">Controla inventario, vende en 1 toque sin códigos, lleva créditos y abonos por dependencia, y comparte tickets y estados de cuenta en imagen PNG con tu logotipo y datos bancarios por WhatsApp.</strong>
                 </>
@@ -292,6 +298,7 @@ export default function DownloadCtaCard({
               )}
             </p>
           </div>
+          )
         ) : (
           <div className="bg-blue-50/80 border border-blue-200 rounded-2xl p-5 text-left space-y-2 shadow-sm mt-3">
             <div className="flex flex-wrap items-center justify-between gap-2">

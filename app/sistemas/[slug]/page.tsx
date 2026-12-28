@@ -36,8 +36,6 @@ import HeaderDownloadButton from '@/components/HeaderDownloadButton';
 import GymCoreBenefits from '@/components/GymCoreBenefits';
 import GymCashShiftCard from '@/components/GymCashShiftCard';
 import GymExcelMigrationCard from '@/components/GymExcelMigrationCard';
-import GymPricingPlans from '@/components/GymPricingPlans';
-import GymVsSaasComparison from '@/components/GymVsSaasComparison';
 import GymTestimonialsSection from '@/components/GymTestimonialsSection';
 import FixPosVsSaasComparison from '@/components/FixPosVsSaasComparison';
 import MiCarteraTutorial from '@/components/MiCarteraTutorial';
@@ -127,12 +125,12 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
                     <WifiOff className="w-3.5 h-3.5" /> 100% Offline
                   </span>
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">
-                    <ShieldCheck className="w-3.5 h-3.5" /> Gratis para Empezar · Sin Mensualidades
+                    <ShieldCheck className="w-3.5 h-3.5" /> Gratis para Empezar
                   </span>
                 </div>
 
                 <h1 className="text-2xl sm:text-3xl lg:text-[36px] font-bold text-slate-900 tracking-[-0.01em] leading-[1.28]">
-                  Evita que entren socios sin pagar: control con lector de huella y cobros por WhatsApp. Gratis para empezar, sin mensualidades.
+                  Evita que entren socios sin pagar: control con lector de huella, cobros por WhatsApp y caja por turnos.
                 </h1>
 
                 <p className="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
@@ -142,7 +140,7 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
                 {/* Banner destacado del Plan Gratis */}
                 <div className="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2 px-4 py-2.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm font-extrabold shadow-sm">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>Úsalo GRATIS sin fecha límite — Descarga y empieza hoy</span>
+                  <span>Descárgalo GRATIS y empieza hoy mismo en tu recepción</span>
                 </div>
 
                 {/* 2 Botones Claros de Conversión */}
@@ -153,7 +151,7 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
                       sistemaSlug={sistema.slug}
                       sistemaNombre={sistema.nombre}
                       label="Descargar GymWeb Gratis"
-                      sublabel="Instalador Windows (.zip) · v2.7.2 · Sin fecha límite"
+                      sublabel="Instalador Windows (.zip) · v2.7.2"
                       color="indigo"
                     />
                   )}
@@ -171,9 +169,6 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
                 <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-1 text-xs text-slate-500 font-medium">
                   <span>✓ Sin tarjeta ni vencimiento</span>
                   <span>✓ Todas las funciones activas desde el día 1</span>
-                  <a href="#planes" className="text-indigo-600 font-bold hover:underline">
-                    Ver qué incluye gratis ↓
-                  </a>
                 </div>
               </div>
 
@@ -564,12 +559,6 @@ export default function SistemaDetailPage({ params }: SistemaPageProps) {
             <GymCoreBenefits />
             <GymCashShiftCard />
             <GymExcelMigrationCard />
-            <GymPricingPlans
-              downloadUrl={sistema.downloadUrl || 'https://github.com/victorhernandez-art/sistema-gimnasio/releases/download/v2.6.9/Instalador_GymWeb_Windows_v2.7.0.zip'}
-              whatsappInstallUrl={whatsappGymInstallUrl}
-              whatsappBuyUrl={whatsappGymBuyUrl}
-            />
-            <GymVsSaasComparison />
             <GymTestimonialsSection />
             <CurrencySelector systemName="GymWeb" isGym={true} />
           </>

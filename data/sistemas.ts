@@ -109,12 +109,8 @@ export const sistemas: Sistema[] = [
     ],
     faq: [
       {
-        pregunta: "¿De verdad puedo usarlo GRATIS hasta 20 socios sin fecha límite?",
-        respuesta: "Sí. Puedes descargar GymWeb hoy mismo y usarlo totalmente gratis con hasta 20 socios activos sin límite de tiempo y sin tarjeta de crédito. Si necesitas ayuda para dejarlo listo, te lo instalamos gratis por WhatsApp en 10 minutos."
-      },
-      {
-        pregunta: "¿Qué pasa cuando mi gimnasio supere los 20 socios activos?",
-        respuesta: "Puedes usar GymWeb totalmente gratis sin límite de tiempo mientras tengas hasta 20 socios activos. Cuando tu gimnasio crezca y necesites socios ilimitados, solo nos escribes por WhatsApp para activar tu licencia definitiva de pago único (sin rentas mensuales ni anualidades), conservando el 100% de tus socios e historial."
+        pregunta: "¿Cómo funciona la versión gratuita y qué pasa cuando mi gimnasio crezca?",
+        respuesta: "Puedes descargar GymWeb hoy mismo y usarlo gratis con hasta 20 socios activos, sin vencimiento ni tarjeta de crédito (si necesitas ayuda, te lo instalamos gratis por WhatsApp en 10 minutos). Cuando superes ese límite y necesites socios ilimitados, activas tu licencia definitiva de pago único conservando el 100% de tus socios e historial."
       },
       {
         pregunta: "¿Funciona con lector de huella digital USB?",
